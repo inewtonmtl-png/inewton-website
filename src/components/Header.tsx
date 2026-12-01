@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/lib/cart";
 
@@ -12,8 +13,8 @@ export default function Header() {
       </div>
       <div className="site-header">
         <div className="container header-inner">
-          <Link href="/" className="logo">
-            i<span>Newton</span>
+          <Link href="/" className="logo" aria-label="iNewton — home">
+            <Image src="/logo.png" alt="iNewton" width={977} height={268} priority />
           </Link>
           <nav className="nav">
             <Link href="/">Home</Link>
