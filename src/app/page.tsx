@@ -52,7 +52,7 @@ export default function HomePage() {
         <div className="cat-grid">
           {home.categories.map((c) => (
             <Link key={c.name} href={`/shop?cat=${encodeURIComponent(c.name)}`} className="cat-card">
-              <Image src={c.image} alt={c.name} width={800} height={600} loading="lazy" />
+              <Image src={c.image} alt={c.name} width={800} height={600} loading="lazy" style={{ width: "100%", height: "auto", aspectRatio: "4 / 3", objectFit: "cover" }} />
               <div className="label">
                 <b>{c.name}</b>
                 <span>{c.count} designs</span>
@@ -73,7 +73,7 @@ export default function HomePage() {
             const cheapest = Math.min(...b.options.map((o) => o.price));
             return (
               <Link key={b.key} href={`/products/${b.options[0].handle}`} className="bundle">
-                <Image src={b.image} alt={b.name} width={600} height={600} loading="lazy" />
+                <Image src={b.image} alt={b.name} width={600} height={600} loading="lazy" style={{ width: "100%", height: "auto", aspectRatio: "1", objectFit: "cover" }} />
                 <div className="b-body">
                   <b>{b.name}</b>
                   <div>
