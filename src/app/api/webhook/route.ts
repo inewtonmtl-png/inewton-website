@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 
-// NOTE: paid orders are fulfilled from the Stripe Dashboard until an order
-// store is added. This webhook only verifies the event and logs it —
-// it makes no external calls and writes nothing anywhere.
+// NOTE: paid orders are fulfilled from the /admin store manager. This
+// webhook verifies the event, logs it, and stamps new paid orders as
+// "pending" in the Checkout Session metadata so the manager can pick
+// them up. It writes nothing else anywhere.
 export async function POST(req: Request) {
   const secret = process.env.STRIPE_SECRET_KEY;
   const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
@@ -36,6 +37,17 @@ export async function POST(req: Request) {
       customerEmail: session.customer_details?.email ?? session.customer_email ?? null,
       skus: session.metadata?.skus ?? null,
     });
+    // Stamp the order "pending" so /admin lists it as To ship. Never fail
+    // the webhook over this — the manager defaults missing status to pending.
+    if (!session.metadata?.fulfillment_status) {
+      try {
+        await stripe.checkout.sessions.update(session.id, {
+          metadata: { fulfillment_status: "pending" },
+        });
+      } catch (err) {
+        console.error("Could not stamp order status:", err);
+      }
+    }
   }
 
   return NextResponse.json({ received: true });
