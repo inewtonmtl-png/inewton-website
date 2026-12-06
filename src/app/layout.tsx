@@ -28,6 +28,7 @@ export const metadata: Metadata = {
     description:
       "Canvas wall art prints, gallery-wrapped on wood frames, ready to hang. Free shipping over $75 in Canada and the US. Use code ART10 for 10% off.",
   },
+  // Site icons use the original iNewton dotted-circle logo: PNG first for Google Search, SVG for browsers.
   icons: {
     icon: [
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
