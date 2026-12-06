@@ -1,1 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111111"/><text x="32" y="43" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#C9A86A" text-anchor="middle">iN</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<circle cx="109.5" cy="234.2" r="13.8" fill="#A2D5E9"/>
+<circle cx="162.1" cy="231.3" r="12.0" fill="#A2D5E9"/>
+<circle cx="61.4" cy="213.6" r="14.3" fill="#A2D5E9"/>
+<circle cx="116.4" cy="206.1" r="10.6" fill="#7076A5"/>
+<circle cx="208.0" cy="204.5" r="14.7" fill="#A2D5E9"/>
+<circle cx="154.7" cy="203.2" r="10.6" fill="#7076A5"/>
+<circle cx="83.1" cy="191.3" r="8.7" fill="#7076A5"/>
+<circle cx="189.2" cy="184.7" r="10.1" fill="#7076A5"/>
+<circle cx="28.5" cy="172.8" r="11.0" fill="#A2D5E9"/>
+<circle cx="58.0" cy="160.9" r="10.6" fill="#7076A5"/>
+<circle cx="19.5" cy="122.1" r="11.5" fill="#A2D5E9"/>
+<circle cx="50.3" cy="121.7" r="10.6" fill="#7076A5"/>
+<circle cx="63.8" cy="88.0" r="10.6" fill="#7076A5"/>
+<circle cx="195.5" cy="79.7" r="10.6" fill="#7076A5"/>
+<circle cx="35.1" cy="72.6" r="14.3" fill="#A2D5E9"/>
+<circle cx="217.2" cy="62.0" r="13.3" fill="#A2D5E9"/>
+<circle cx="90.7" cy="61.1" r="10.6" fill="#7076A5"/>
+<circle cx="125.5" cy="47.4" r="10.6" fill="#7076A5"/>
+<circle cx="159.3" cy="38.9" r="12.0" fill="#7076A5"/>
+<circle cx="183.2" cy="38.9" r="12.0" fill="#A2D5E9"/>
+<circle cx="72.0" cy="36.3" r="12.9" fill="#A2D5E9"/>
+<circle cx="123.5" cy="20.4" r="12.4" fill="#A2D5E9"/>
+</svg>
