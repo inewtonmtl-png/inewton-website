@@ -143,3 +143,7 @@ input, select { font-family: inherit; }
   .nav::-webkit-scrollbar { display: none; }
   .nav a { flex-shrink: 0; }
 }
+@media (max-width: 640px) {
+  .header-inner { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 10px; row-gap: 8px; }
+  .nav { order: 3; flex-basis: 100%; }
+}
