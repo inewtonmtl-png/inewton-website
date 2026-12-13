@@ -70,28 +70,11 @@ export function TeeMockup({
           style={{
             position: "absolute",
             left: "50%",
-            top: "30%",
+            top: "27%",
             transform: "translateX(-50%)",
-            width: "44%",
-            aspectRatio: "12 / 20",
-            objectFit: "cover",
-            borderRadius: 3,
-            boxShadow: "0 2px 8px rgba(0,0,0,.25)",
-          }}
-        />
-        {/* iNewton logo, small, on the left chest (wearer's left) */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/logo.png"
-          alt=""
-          style={{
-            position: "absolute",
-            right: "24%",
-            top: "19%",
-            width: "11%",
-            borderRadius: "50%",
-            background: "rgba(255,255,255,.92)",
-            padding: 1,
+            width: "52%",
+            maxHeight: "62%",
+            objectFit: "contain",
           }}
         />
       </div>
@@ -142,7 +125,7 @@ export default function TshirtGallery({ tees }: { tees: Tee[] }) {
             <div style={{ padding: "10px 2px 0" }}>
               <b>{tee.name} T-Shirt</b>
               <div style={{ fontSize: 13, color: "#6f6a61" }}>
-                {color.name} · XS–3XL · iNewton logo on left chest
+                {color.name} · XS–3XL · logo + size inside neck
               </div>
               <div>
                 <span className="from">From </span>

@@ -7,7 +7,7 @@ const tees = teesData as Tee[];
 export const metadata: Metadata = {
   title: "T-Shirts — Coming Soon | iNewton",
   description:
-    "100 best-seller iNewton artworks coming soon on premium unisex T-shirts. Black, White, Navy, Heather Grey and Maroon, sizes XS to 3XL, iNewton logo on the left chest. Preview every design today.",
+    "100 subject-only iNewton artworks coming soon on premium unisex T-shirts — subject cut out, no background. Black, White, Navy, Heather Grey and Maroon, sizes XS to 3XL, logo and size printed inside the neck.",
   alternates: { canonical: "https://www.inewton.ca/tshirts" },
   openGraph: {
     title: "iNewton T-Shirts — Coming Soon",
@@ -35,10 +35,10 @@ export default function TshirtsPage() {
       </span>
       <h1 style={{ marginTop: 14 }}>iNewton T-Shirts</h1>
       <p className="sub" style={{ maxWidth: 720 }}>
-        Our 100 best-seller artworks, printed center chest on premium unisex tees with the iNewton
-        logo on the left chest. Five best-selling colors — Black, White, Navy, Heather Grey and
-        Maroon — in every size from XS to 3XL, from $34.99 CAD. Preview your favorite today;
-        ordering opens soon.
+        100 subject-only artworks — the animal or flower cut out and printed center chest, no
+        background, no rectangle. iNewton logo and size printed inside the neck like a real brand
+        label. Five best-selling colors — Black, White, Navy, Heather Grey and Maroon — XS to 3XL,
+        from $34.99 CAD. Preview your favorite today; ordering opens soon.
       </p>
       <TshirtGallery tees={tees} />
     </div>

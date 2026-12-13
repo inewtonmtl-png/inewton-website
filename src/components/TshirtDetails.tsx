@@ -30,8 +30,8 @@ export default function TshirtDetails({ tee }: { tee: Tee }) {
         </span>
         <h1 style={{ fontSize: 34, lineHeight: 1.2, marginTop: 12 }}>{tee.name} T-Shirt</h1>
         <p style={{ color: "#6f6a61" }}>
-          {tee.category} artwork printed center chest, iNewton logo small on the left chest.
-          Premium unisex fit, soft cotton blend.
+          {tee.category} subject cut out and printed center chest — no background, no rectangle.
+          iNewton logo and size printed inside the neck, like a real brand label. Premium unisex fit.
         </p>
         <div style={{ fontSize: 26, fontWeight: 800 }}>
           ${price.toFixed(2)} CAD{" "}
@@ -75,6 +75,13 @@ export default function TshirtDetails({ tee }: { tee: Tee }) {
               <span>{s === "2XL" || s === "3XL" ? "$37.99" : "$34.99"}</span>
             </button>
           ))}
+        </div>
+
+
+        <div style={{ marginTop: 22, border: "1px solid var(--line)", borderRadius: 14, padding: 16, background: color.hex, color: color.name === "White" || color.name === "Heather Grey" ? "#222" : "#fff", textAlign: "center", maxWidth: 340 }}>
+          <div style={{ fontSize: 11, letterSpacing: ".08em", opacity: 0.75, fontWeight: 700 }}>INSIDE NECK PRINT</div>
+          <div style={{ fontWeight: 800, fontSize: 20, marginTop: 6 }}>◌ iNewton</div>
+          <div style={{ fontWeight: 800, fontSize: 18 }}>{size}</div>
         </div>
 
         <p style={{ fontSize: 14, color: "#6f6a61", marginTop: 18 }}>

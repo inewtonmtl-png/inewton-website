@@ -2,601 +2,601 @@
  {
   "handle": "red-fox-portrait-canvas-wall-art",
   "name": "Red Fox Portrait",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN100_front.jpg?v=1791677914",
-  "category": "Animals & Wildlife"
- },
- {
-  "handle": "sunset-mountain-orange-peak-canvas-wall-art",
-  "name": "Sunset Mountain",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/989_front.jpg?v=1791690889",
-  "category": "Nature & Landscapes"
- },
- {
-  "handle": "starry-night-sky-canvas-wall-art",
-  "name": "Starry Night Sky",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN123_front.jpg?v=1791095895",
-  "category": "Wall Art"
- },
- {
-  "handle": "three-tabby-cats-canvas-wall-art",
-  "name": "Three Tabby Cats",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN118_front.jpg?v=1791125147",
+  "image": "/tees/red-fox-portrait-canvas-wall-art.svg",
   "category": "Animals & Wildlife"
  },
  {
   "handle": "african-elephant-canvas-wall-art",
   "name": "African Elephant",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN585_front.jpg?v=1791115422",
+  "image": "/tees/african-elephant-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "angry-panda-canvas-wall-art",
+  "name": "Angry Panda",
+  "image": "/tees/angry-panda-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "armored-war-horse-canvas-wall-art",
+  "name": "Armored War Horse",
+  "image": "/tees/armored-war-horse-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "baby-elephant-with-balloons-canvas-wall-art",
+  "name": "Baby Elephant with Balloons",
+  "image": "/tees/baby-elephant-with-balloons-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "baby-monkey-canvas-wall-art",
+  "name": "Baby Monkey",
+  "image": "/tees/baby-monkey-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "baby-parrot-canvas-wall-art",
+  "name": "Baby Parrot",
+  "image": "/tees/baby-parrot-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "baby-sea-turtle-canvas-wall-art",
+  "name": "Baby Sea Turtle",
+  "image": "/tees/baby-sea-turtle-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "bald-eagle-soaring-canvas-wall-art",
+  "name": "Bald Eagle Soaring",
+  "image": "/tees/bald-eagle-soaring-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "banded-agate-stone-canvas-wall-art",
+  "name": "Banded Agate Stone",
+  "image": "/tees/banded-agate-stone-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "barn-owl-canvas-wall-art",
+  "name": "Barn Owl",
+  "image": "/tees/barn-owl-canvas-wall-art.svg",
   "category": "Animals & Wildlife"
  },
  {
   "handle": "barn-owl-closeup-canvas-wall-art",
   "name": "Barn Owl Closeup",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN974_front.jpg?v=1791388530",
+  "image": "/tees/barn-owl-closeup-canvas-wall-art.svg",
   "category": "Animals & Wildlife"
  },
  {
-  "handle": "black-panther-canvas-wall-art-in748",
+  "handle": "bear-family-canvas-wall-art",
+  "name": "Bear Family",
+  "image": "/tees/bear-family-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "bee-flower-macro-canvas-wall-art",
+  "name": "Bee Flower Macro",
+  "image": "/tees/bee-flower-macro-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "big-fish-canvas-wall-art",
+  "name": "Big Fish",
+  "image": "/tees/big-fish-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "black-backed-jackal-canvas-wall-art",
+  "name": "Black-Backed Jackal",
+  "image": "/tees/black-backed-jackal-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "black-horse-canvas-wall-art",
+  "name": "Black Horse",
+  "image": "/tees/black-horse-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "black-leopard-canvas-wall-art",
+  "name": "Black Leopard",
+  "image": "/tees/black-leopard-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "black-panther-canvas-wall-art",
   "name": "Black Panther",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN748_front.jpg?v=1791124532",
+  "image": "/tees/black-panther-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "black-stallion-canvas-wall-art",
+  "name": "Black Stallion",
+  "image": "/tees/black-stallion-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "blue-fish-canvas-wall-art",
+  "name": "Blue Fish",
+  "image": "/tees/blue-fish-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "brown-bear-canvas-wall-art",
+  "name": "Brown Bear",
+  "image": "/tees/brown-bear-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "brown-goat-canvas-wall-art",
+  "name": "Brown Goat",
+  "image": "/tees/brown-goat-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "brown-owl-canvas-wall-art",
+  "name": "Brown Owl",
+  "image": "/tees/brown-owl-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "bulldog-in-suit-canvas-wall-art",
+  "name": "Bulldog in Suit",
+  "image": "/tees/bulldog-in-suit-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "business-puppy-canvas-wall-art",
+  "name": "Business Puppy",
+  "image": "/tees/business-puppy-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "butterfly-canvas-wall-art",
+  "name": "Butterfly",
+  "image": "/tees/butterfly-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "calico-cat-canvas-wall-art",
+  "name": "Calico Cat",
+  "image": "/tees/calico-cat-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "camel-canvas-wall-art",
+  "name": "Camel",
+  "image": "/tees/camel-canvas-wall-art.svg",
   "category": "Animals & Wildlife"
  },
  {
   "handle": "cartoon-fish-canvas-wall-art",
   "name": "Cartoon Fish",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN514_front.jpg?v=1791114941",
+  "image": "/tees/cartoon-fish-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "cartoon-sea-turtle-canvas-wall-art",
+  "name": "Cartoon Sea Turtle",
+  "image": "/tees/cartoon-sea-turtle-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "carved-stone-medallion-canvas-wall-art",
+  "name": "Carved Stone Medallion",
+  "image": "/tees/carved-stone-medallion-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "cathedral-at-night-canvas-wall-art",
+  "name": "Cathedral at Night",
+  "image": "/tees/cathedral-at-night-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "cavalry-rider-canvas-wall-art",
+  "name": "Cavalry Rider",
+  "image": "/tees/cavalry-rider-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "chicken-family-canvas-wall-art",
+  "name": "Chicken Family",
+  "image": "/tees/chicken-family-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "chimpanzee-canvas-wall-art",
+  "name": "Chimpanzee",
+  "image": "/tees/chimpanzee-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "clownfish-canvas-wall-art",
+  "name": "Clownfish",
+  "image": "/tees/clownfish-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "colorful-fox-canvas-wall-art",
+  "name": "Colorful Fox",
+  "image": "/tees/colorful-fox-canvas-wall-art.svg",
   "category": "Animals & Wildlife"
  },
  {
   "handle": "colorful-parrot-canvas-wall-art-in626",
   "name": "Colorful Parrot",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN626_front.jpg?v=1791115699",
+  "image": "/tees/colorful-parrot-canvas-wall-art-in626.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "colorful-parrots-canvas-wall-art",
+  "name": "Colorful Parrots",
+  "image": "/tees/colorful-parrots-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "cowboy-horseback-canvas-wall-art",
+  "name": "Cowboy Horseback",
+  "image": "/tees/cowboy-horseback-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "cute-baby-bird-canvas-wall-art",
+  "name": "Cute Baby Bird",
+  "image": "/tees/cute-baby-bird-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "cute-puppy-canvas-wall-art",
+  "name": "Cute Puppy",
+  "image": "/tees/cute-puppy-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "deep-sea-fish-canvas-wall-art",
+  "name": "Deep Sea Fish",
+  "image": "/tees/deep-sea-fish-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "deer-herd-canvas-wall-art",
+  "name": "Deer Herd",
+  "image": "/tees/deer-herd-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "donkey-canvas-wall-art",
+  "name": "Donkey",
+  "image": "/tees/donkey-canvas-wall-art.svg",
   "category": "Animals & Wildlife"
  },
  {
   "handle": "donkey-in-a-business-suit-canvas-wall-art",
   "name": "Donkey in a Business Suit",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/INW-087-image2_zoom.jpg?v=1786848561",
+  "image": "/tees/donkey-in-a-business-suit-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "donkey-suit-canvas-wall-art",
+  "name": "Donkey Suit",
+  "image": "/tees/donkey-suit-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "dove-canvas-wall-art",
+  "name": "Dove",
+  "image": "/tees/dove-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "eagle-silhouette-canvas-wall-art",
+  "name": "Eagle Silhouette",
+  "image": "/tees/eagle-silhouette-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "eagle-skimming-water-canvas-wall-art",
+  "name": "Eagle Skimming Water",
+  "image": "/tees/eagle-skimming-water-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "elephant-family-canvas-wall-art",
+  "name": "Elephant Family",
+  "image": "/tees/elephant-family-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "elephants-canvas-wall-art",
+  "name": "Elephants",
+  "image": "/tees/elephants-canvas-wall-art.svg",
   "category": "Animals & Wildlife"
  },
  {
   "handle": "elephants-in-jungle-canvas-wall-art",
   "name": "Elephants in Jungle",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN139_front.jpg?v=1791096099",
+  "image": "/tees/elephants-in-jungle-canvas-wall-art.svg",
   "category": "Animals & Wildlife"
  },
  {
-  "handle": "flying-pigeon-canvas-wall-art-in358",
+  "handle": "falcon-in-flight-canvas-wall-art",
+  "name": "Falcon in Flight",
+  "image": "/tees/falcon-in-flight-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "fantasy-wolf-lion-creature-canvas-wall-art",
+  "name": "Fantasy Wolf-Lion Creature",
+  "image": "/tees/fantasy-wolf-lion-creature-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "fish-soldier-canvas-wall-art",
+  "name": "Fish Soldier",
+  "image": "/tees/fish-soldier-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "fishing-boats-canvas-wall-art-in544",
+  "name": "Fishing Boats",
+  "image": "/tees/fishing-boats-canvas-wall-art-in544.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "fluffy-baby-bird-in-the-garden-canvas-wall-art",
+  "name": "Fluffy Baby Bird",
+  "image": "/tees/fluffy-baby-bird-in-the-garden-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "fluffy-sheep-canvas-wall-art",
+  "name": "Fluffy Sheep",
+  "image": "/tees/fluffy-sheep-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "flying-eagle-canvas-wall-art",
+  "name": "Flying Eagle",
+  "image": "/tees/flying-eagle-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "flying-owl-canvas-wall-art",
+  "name": "Flying Owl",
+  "image": "/tees/flying-owl-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "flying-pigeon-canvas-wall-art",
   "name": "Flying Pigeon",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN358_front.jpg?v=1791126973",
+  "image": "/tees/flying-pigeon-canvas-wall-art.svg",
   "category": "Animals & Wildlife"
  },
  {
-  "handle": "goats-canvas-wall-art-in503",
+  "handle": "fox-canvas-wall-art",
+  "name": "Fox",
+  "image": "/tees/fox-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "french-bulldog-portrait-canvas-wall-art",
+  "name": "French Bulldog Portrait",
+  "image": "/tees/french-bulldog-portrait-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "galaxy-butterfly-canvas-wall-art",
+  "name": "Galaxy Butterfly",
+  "image": "/tees/galaxy-butterfly-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "galloping-horse-canvas-wall-art",
+  "name": "Galloping Horse",
+  "image": "/tees/galloping-horse-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "gentle-donkey-canvas-wall-art",
+  "name": "Gentle Donkey",
+  "image": "/tees/gentle-donkey-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "giraffe-canvas-wall-art",
+  "name": "Giraffe",
+  "image": "/tees/giraffe-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "goat-portrait-canvas-wall-art",
+  "name": "Goat Portrait",
+  "image": "/tees/goat-portrait-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "goats-canvas-wall-art",
   "name": "Goats",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN503_front.jpg?v=1791132714",
+  "image": "/tees/goats-canvas-wall-art.svg",
   "category": "Animals & Wildlife"
  },
  {
-  "handle": "hummingbird-canvas-wall-art-in490",
+  "handle": "golden-eagle-canvas-wall-art",
+  "name": "Golden Eagle",
+  "image": "/tees/golden-eagle-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "golden-koi-prosperity-canvas-wall-art",
+  "name": "Golden Koi Prosperity",
+  "image": "/tees/golden-koi-prosperity-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "golden-puppy-canvas-wall-art",
+  "name": "Golden Puppy",
+  "image": "/tees/golden-puppy-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "golden-retriever-portrait-canvas-wall-art",
+  "name": "Golden Retriever Portrait",
+  "image": "/tees/golden-retriever-portrait-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "goldfish-canvas-wall-art",
+  "name": "Goldfish",
+  "image": "/tees/goldfish-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "grazing-sheep-canvas-wall-art",
+  "name": "Grazing Sheep",
+  "image": "/tees/grazing-sheep-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "great-horned-owl-canvas-wall-art",
+  "name": "Great Horned Owl",
+  "image": "/tees/great-horned-owl-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "green-parrots-canvas-wall-art",
+  "name": "Green Parrots",
+  "image": "/tees/green-parrots-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "grey-wolf-moon-canvas-wall-art",
+  "name": "Grey Wolf Moon",
+  "image": "/tees/grey-wolf-moon-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "hawk-moth-canvas-wall-art",
+  "name": "Hawk Moth",
+  "image": "/tees/hawk-moth-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "hippo-at-the-waterhole-canvas-print",
+  "name": "Hippo at the Waterhole",
+  "image": "/tees/hippo-at-the-waterhole-canvas-print.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "honeybee-canvas-wall-art",
+  "name": "Honeybee",
+  "image": "/tees/honeybee-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "horse-canvas-wall-art",
+  "name": "Horse",
+  "image": "/tees/horse-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "horse-head-canvas-wall-art",
+  "name": "Horse Head",
+  "image": "/tees/horse-head-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "horse-rider-canvas-wall-art",
+  "name": "Horse Rider",
+  "image": "/tees/horse-rider-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "horseback-rider-canvas-wall-art",
+  "name": "Horseback Rider",
+  "image": "/tees/horseback-rider-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "hummingbird-canvas-wall-art",
   "name": "Hummingbird",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN490_front.jpg?v=1791114761",
+  "image": "/tees/hummingbird-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "hummingbird-moth-canvas-wall-art",
+  "name": "Hummingbird Moth",
+  "image": "/tees/hummingbird-moth-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "indian-curry-canvas-wall-art",
+  "name": "Indian Curry",
+  "image": "/tees/indian-curry-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "koi-fish-pond-canvas-wall-art",
+  "name": "Koi Fish Pond",
+  "image": "/tees/koi-fish-pond-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "laughing-dove-canvas-wall-art",
+  "name": "Laughing Dove",
+  "image": "/tees/laughing-dove-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "lion-businessman-canvas-wall-art",
+  "name": "Lion Businessman",
+  "image": "/tees/lion-businessman-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "lion-canvas-wall-art",
+  "name": "Lion",
+  "image": "/tees/lion-canvas-wall-art.svg",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "lion-cub-canvas-wall-art",
+  "name": "Lion Cub",
+  "image": "/tees/lion-cub-canvas-wall-art.svg",
   "category": "Animals & Wildlife"
  },
  {
   "handle": "lion-cubs-canvas-wall-art",
   "name": "Lion Cubs",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN691_front.jpg?v=1791124185",
+  "image": "/tees/lion-cubs-canvas-wall-art.svg",
   "category": "Animals & Wildlife"
  },
  {
-  "handle": "macaw-parrot-canvas-wall-art",
-  "name": "Macaw Parrot",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN686_front.jpg?v=1791129526",
+  "handle": "lion-executive-canvas-wall-art",
+  "name": "Lion Executive",
+  "image": "/tees/lion-executive-canvas-wall-art.svg",
   "category": "Animals & Wildlife"
  },
  {
-  "handle": "night-owl-canvas-wall-art",
-  "name": "Night Owl",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN646_front.jpg?v=1791129398",
+  "handle": "lion-family-canvas-wall-art",
+  "name": "Lion Family",
+  "image": "/tees/lion-family-canvas-wall-art.svg",
   "category": "Animals & Wildlife"
  },
  {
-  "handle": "rearing-horses-canvas-wall-art",
-  "name": "Rearing Horses",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN761_front.jpg?v=1791116389",
+  "handle": "lion-family-pride-canvas-wall-art",
+  "name": "Lion Family Pride",
+  "image": "/tees/lion-family-pride-canvas-wall-art.svg",
   "category": "Animals & Wildlife"
  },
  {
-  "handle": "rooster-canvas-wall-art",
-  "name": "Rooster",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN730_front.jpg?v=1791116249",
+  "handle": "lion-in-suit-canvas-wall-art",
+  "name": "Lion in Suit",
+  "image": "/tees/lion-in-suit-canvas-wall-art.svg",
   "category": "Animals & Wildlife"
- },
- {
-  "handle": "soldier-monkey-canvas-wall-art",
-  "name": "Soldier Monkey",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN237_front.jpg?v=1791125343",
-  "category": "Animals & Wildlife"
- },
- {
-  "handle": "tiger-canvas-wall-art-in120",
-  "name": "Tiger",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN120_front.jpg?v=1791130660",
-  "category": "Animals & Wildlife"
- },
- {
-  "handle": "alien-planet-canvas-wall-art",
-  "name": "Alien Planet",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN411_front.jpg?v=1791122357",
-  "category": "Nature & Landscapes"
- },
- {
-  "handle": "baby-dinosaur-in-a-meadow-canvas-wall-art",
-  "name": "Baby Dinosaur in a Meadow",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1089_front.jpg?v=1792021390",
-  "category": "Nature & Landscapes"
- },
- {
-  "handle": "boy-at-sunset-canvas-wall-art",
-  "name": "Boy at Sunset",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN345_front.jpg?v=1791113675",
-  "category": "Nature & Landscapes"
- },
- {
-  "handle": "colorful-desert-dunes-canvas-wall-art",
-  "name": "Colorful Desert Dunes",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN752_front.jpg?v=1791135420",
-  "category": "Nature & Landscapes"
- },
- {
-  "handle": "dinosaurs-on-tropical-beach-canvas-wall-art",
-  "name": "Dinosaurs on Tropical Beach",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN240_front.jpg?v=1791132109",
-  "category": "Nature & Landscapes"
- },
- {
-  "handle": "forest-sunburst-canvas-wall-art",
-  "name": "Forest Sunburst",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN371_front.jpg?v=1791122127",
-  "category": "Nature & Landscapes"
- },
- {
-  "handle": "golf-ball-sunrise-canvas-wall-art",
-  "name": "Golf Ball Sunrise",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN113_front.jpg?v=1791095724",
-  "category": "Nature & Landscapes"
- },
- {
-  "handle": "meteor-night-canvas-wall-art",
-  "name": "Meteor Night",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN529_front.jpg?v=1791115026",
-  "category": "Nature & Landscapes"
- },
- {
-  "handle": "neon-coast-city-canvas-wall-art",
-  "name": "Neon Coast City",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN294_front.jpg?v=1791126768",
-  "category": "Nature & Landscapes"
- },
- {
-  "handle": "ocean-sunset-canvas-wall-art-in753",
-  "name": "Ocean Sunset",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN753_front.jpg?v=1791116345",
-  "category": "Nature & Landscapes"
- },
- {
-  "handle": "paper-cut-sunset-canvas-wall-art",
-  "name": "Paper Cut Sunset",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN186_front.jpg?v=1791112704",
-  "category": "Nature & Landscapes"
- },
- {
-  "handle": "rainbow-beam-canvas-wall-art",
-  "name": "Rainbow Beam",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN378_front.jpg?v=1791113957",
-  "category": "Nature & Landscapes"
- },
- {
-  "handle": "rainbow-reflection-canvas-wall-art",
-  "name": "Rainbow Reflection",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN630_front.jpg?v=1791129356",
-  "category": "Nature & Landscapes"
- },
- {
-  "handle": "samurai-cave-canvas-wall-art",
-  "name": "Samurai Cave",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN271_front.jpg?v=1791131120",
-  "category": "Nature & Landscapes"
- },
- {
-  "handle": "snowy-forest-path-canvas-wall-art",
-  "name": "Snowy Forest Path",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN737_front.jpg?v=1791116273",
-  "category": "Nature & Landscapes"
- },
- {
-  "handle": "snowy-waterfall-canvas-wall-art",
-  "name": "Snowy Waterfall",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN464_front.jpg?v=1791133355",
-  "category": "Nature & Landscapes"
- },
- {
-  "handle": "sunlit-forest-canvas-wall-art",
-  "name": "Sunlit Forest",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN284_front.jpg?v=1791121838",
-  "category": "Nature & Landscapes"
- },
- {
-  "handle": "tropical-beach-leaning-palms-canvas-wall-art",
-  "name": "Tropical Beach",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN695_front.jpg?v=1791152005",
-  "category": "Nature & Landscapes"
- },
- {
-  "handle": "african-queen-canvas-wall-art",
-  "name": "African Queen",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN577_front.jpg?v=1791115369",
-  "category": "Wall Art"
- },
- {
-  "handle": "bridal-beauty-canvas-wall-art",
-  "name": "Bridal Beauty",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN462_front.jpg?v=1791128894",
-  "category": "Wall Art"
- },
- {
-  "handle": "cosmic-galaxy-canvas-wall-art",
-  "name": "Cosmic Galaxy",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN228_front.jpg?v=1791121650",
-  "category": "Wall Art"
- },
- {
-  "handle": "fairy-chimneys-canvas-wall-art",
-  "name": "Fairy Chimneys",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN774_front.jpg?v=1791130038",
-  "category": "Wall Art"
- },
- {
-  "handle": "golden-naga-serpent-canvas-wall-art",
-  "name": "Golden Naga Serpent",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN243_front.jpg?v=1791120172",
-  "category": "Wall Art"
- },
- {
-  "handle": "golf-canvas-wall-art",
-  "name": "Golf",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN426_front.jpg?v=1791114314",
-  "category": "Wall Art"
- },
- {
-  "handle": "indian-curry-canvas-wall-art-in803",
-  "name": "Indian Curry",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN803_front.jpg?v=1791124842",
-  "category": "Wall Art"
- },
- {
-  "handle": "mother-and-baby-canvas-wall-art",
-  "name": "Mother and Baby",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN822_front.jpg?v=1791130224",
-  "category": "Wall Art"
- },
- {
-  "handle": "night-city-traffic-canvas-wall-art",
-  "name": "Night City Traffic",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN583_front.jpg?v=1791132933",
-  "category": "Wall Art"
- },
- {
-  "handle": "powder-motion-dancer-canvas-wall-art",
-  "name": "Powder Motion Dancer",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/4607B568-225D-4A54-B219-B5B7CE367610.jpg?v=1788738817",
-  "category": "Wall Art"
- },
- {
-  "handle": "samurai-warrior-canvas-wall-art",
-  "name": "Samurai Warrior",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN266_front.jpg?v=1791113159",
-  "category": "Wall Art"
- },
- {
-  "handle": "spa-still-life-canvas-wall-art",
-  "name": "Spa Still Life",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN521_front.jpg?v=1791114972",
-  "category": "Wall Art"
- },
- {
-  "handle": "steampunk-airship-canvas-wall-art",
-  "name": "Steampunk Airship",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN714_front.jpg?v=1791116166",
-  "category": "Wall Art"
- },
- {
-  "handle": "abstract-brushstrokes-canvas-wall-art",
-  "name": "Abstract Brushstrokes",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN819_front.jpg?v=1791124927",
-  "category": "Abstract"
- },
- {
-  "handle": "abstract-fluid-canvas-wall-art-in542",
-  "name": "Abstract Fluid",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN542_front.jpg?v=1791129135",
-  "category": "Abstract"
- },
- {
-  "handle": "abstract-paint-splash-portrait-canvas-wall-art",
-  "name": "Abstract Paint Splash Portrait",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN559_front.jpg?v=1791132863",
-  "category": "Abstract"
- },
- {
-  "handle": "all-seeing-eye-canvas-wall-art",
-  "name": "All Seeing Eye",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN682_front.jpg?v=1791115985",
-  "category": "Abstract"
- },
- {
-  "handle": "brown-concentric-circles-canvas-wall-art",
-  "name": "Brown Concentric Circles",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN199_front.jpg?v=1791130941",
-  "category": "Abstract"
- },
- {
-  "handle": "colorful-brushstrokes-canvas-wall-art",
-  "name": "Colorful Brushstrokes",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN145_front.jpg?v=1791096174",
-  "category": "Abstract"
- },
- {
-  "handle": "falling-maple-leaves-canvas-wall-art",
-  "name": "Falling Maple Leaves",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1002_front.jpg?v=1792016970",
-  "category": "Abstract"
- },
- {
-  "handle": "geometric-tile-canvas-wall-art",
-  "name": "Geometric Tile",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN344_front.jpg?v=1791132389",
-  "category": "Abstract"
- },
- {
-  "handle": "golden-waves-triptych-canvas-wall-art",
-  "name": "Golden Waves Triptych",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN854_front.jpg?v=1790915243",
-  "category": "Abstract"
- },
- {
-  "handle": "liquid-gold-waves-canvas-wall-art",
-  "name": "Liquid Gold Waves",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN926_front.jpg?v=1791387263",
-  "category": "Abstract"
- },
- {
-  "handle": "nautilus-spiral-canvas-wall-art",
-  "name": "Nautilus Spiral",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN452_front.jpg?v=1791122849",
-  "category": "Abstract"
- },
- {
-  "handle": "purple-silk-canvas-wall-art",
-  "name": "Purple Silk",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN276_front.jpg?v=1791121813",
-  "category": "Abstract"
- },
- {
-  "handle": "antique-tulip-botanical-canvas-wall-art",
-  "name": "Antique Tulip Botanical",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1041_front.jpg?v=1792018522",
-  "category": "Floral & Botanical"
- },
- {
-  "handle": "bride-portrait-canvas-wall-art",
-  "name": "Bride Portrait",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN528_front.jpg?v=1791133513",
-  "category": "Floral & Botanical"
- },
- {
-  "handle": "dark-peony-bouquet-canvas-wall-art",
-  "name": "Dark Peony Bouquet",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1077_front.jpg?v=1792020931",
-  "category": "Floral & Botanical"
- },
- {
-  "handle": "heritage-lavender-botanical-canvas-wall-art",
-  "name": "Heritage Lavender Botanical",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1034_front.jpg?v=1792018361",
-  "category": "Floral & Botanical"
- },
- {
-  "handle": "midnight-roses-canvas-wall-art",
-  "name": "Midnight Roses",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1073_front.jpg?v=1792020729",
-  "category": "Floral & Botanical"
- },
- {
-  "handle": "pink-lily-canvas-wall-art-in232",
-  "name": "Pink Lily",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN232_front.jpg?v=1791132089",
-  "category": "Floral & Botanical"
- },
- {
-  "handle": "red-rose-canvas-wall-art",
-  "name": "Red Rose",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN281_front.jpg?v=1791113235",
-  "category": "Floral & Botanical"
- },
- {
-  "handle": "red-rose-rain-canvas-wall-art",
-  "name": "Red Rose",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN416_front.jpg?v=1791151888",
-  "category": "Floral & Botanical"
- },
- {
-  "handle": "colorful-kitchen-still-life-canvas-wall-art",
-  "name": "Colorful Kitchen Still Life",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN350_front.jpg?v=1791126945",
-  "category": "Ocean & Beach"
- },
- {
-  "handle": "four-seasons-trees-canvas-wall-art",
-  "name": "Four Seasons Trees",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/IMG-8400.png?v=1789183069",
-  "category": "Ocean & Beach"
- },
- {
-  "handle": "golden-silk-ribbons-canvas-wall-art",
-  "name": "Golden Silk Ribbons",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN930_front.jpg?v=1791387363",
-  "category": "Ocean & Beach"
- },
- {
-  "handle": "maple-leaves-and-acorns-canvas-wall-art",
-  "name": "Maple Leaves and Acorns",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1006_front.jpg?v=1792017102",
-  "category": "Ocean & Beach"
- },
- {
-  "handle": "pumpkin-patch-harvest-canvas-wall-art",
-  "name": "Pumpkin Patch Harvest",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1004_front.jpg?v=1792017031",
-  "category": "Ocean & Beach"
- },
- {
-  "handle": "frosted-pine-forest-canvas-wall-art",
-  "name": "Frosted Pine Forest",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1020_front.jpg?v=1792017270",
-  "category": "Christmas"
- },
- {
-  "handle": "african-elephant-canvas-wall-art-in111",
-  "name": "African Elephant",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN111_front.jpg?v=1791130596",
-  "category": "Animals & Wildlife"
- },
- {
-  "handle": "antelope-canyon-canvas-wall-art",
-  "name": "Antelope Canyon",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN652_detail_view.jpg?v=1791123951",
-  "category": "Nature & Landscapes"
- },
- {
-  "handle": "alien-planet-canvas-wall-art-in620",
-  "name": "Alien Planet",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN620_front.jpg?v=1791123776",
-  "category": "Wall Art"
- },
- {
-  "handle": "abstract-curves-canvas-wall-art",
-  "name": "Abstract Curves",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN372_front.jpg?v=1791122146",
-  "category": "Abstract"
- },
- {
-  "handle": "bee-on-yellow-flower-macro-canvas-print",
-  "name": "Bee on Yellow Flower",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/INW-093-image2_zoom.jpg?v=1786849039",
-  "category": "Floral & Botanical"
- },
- {
-  "handle": "cream-taupe-waves-canvas-wall-art",
-  "name": "Cream Taupe Waves",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN945_front.jpg?v=1791387718",
-  "category": "Ocean & Beach"
- },
- {
-  "handle": "gingerbread-house-snow-canvas-wall-art",
-  "name": "Gingerbread House Snow",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1013_front.jpg?v=1792017119",
-  "category": "Christmas"
- },
- {
-  "handle": "bald-eagle-mountains-canvas-wall-art",
-  "name": "Bald Eagle Mountains",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN969_front.jpg?v=1791388390",
-  "category": "Animals & Wildlife"
- },
- {
-  "handle": "autumn-kitchen-canvas-wall-art",
-  "name": "Autumn Kitchen",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN182_front.jpg?v=1791126448",
-  "category": "Nature & Landscapes"
- },
- {
-  "handle": "black-sports-car-canvas-wall-art",
-  "name": "Black Sports Car",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN022_front.jpg?v=1791093576",
-  "category": "Wall Art"
- },
- {
-  "handle": "abstract-eye-canvas-wall-art",
-  "name": "Abstract Eye",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN582_front.jpg?v=1791129239",
-  "category": "Abstract"
- },
- {
-  "handle": "beige-arch-pampas-grass-canvas-wall-art",
-  "name": "Beige Arch Pampas Grass",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1048_front.jpg?v=1792019315",
-  "category": "Floral & Botanical"
- },
- {
-  "handle": "earth-globe-canvas-wall-art",
-  "name": "Earth Globe",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN636_front.jpg?v=1791123860",
-  "category": "Ocean & Beach"
- },
- {
-  "handle": "black-leopard-canvas-wall-art",
-  "name": "Black Leopard",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN445_front.jpg?v=1791127372",
-  "category": "Animals & Wildlife"
- },
- {
-  "handle": "beach-sunset-canvas-wall-art-in214",
-  "name": "Beach Sunset",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN214_front.jpg?v=1791126542",
-  "category": "Nature & Landscapes"
- },
- {
-  "handle": "burning-tree-canvas-wall-art",
-  "name": "Burning Tree",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN037_front.jpg?v=1791094420",
-  "category": "Wall Art"
- },
- {
-  "handle": "abstract-fluid-canvas-wall-art",
-  "name": "Abstract Fluid",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN505_front.jpg?v=1791114855",
-  "category": "Abstract"
- },
- {
-  "handle": "black-and-white-rose-canvas-wall-art-in213",
-  "name": "Black and White Rose",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN213_front.jpg?v=1791125271",
-  "category": "Floral & Botanical"
- },
- {
-  "handle": "four-seasons-window-canvas-wall-art",
-  "name": "Four Seasons Window",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN831_detail_view.jpg?v=1790993830",
-  "category": "Ocean & Beach"
- },
- {
-  "handle": "northern-lights-snowy-pines-canvas-wall-art",
-  "name": "Northern Lights Snowy Pines",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1015_front.jpg?v=1792017165",
-  "category": "Christmas"
- },
- {
-  "handle": "blue-fish-canvas-wall-art",
-  "name": "Blue Fish",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN722_front.jpg?v=1791116207",
-  "category": "Animals & Wildlife"
- },
- {
-  "handle": "abstract-face-canvas-wall-art",
-  "name": "Abstract Face",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN246_front.jpg?v=1791126629",
-  "category": "Abstract"
  }
 ]

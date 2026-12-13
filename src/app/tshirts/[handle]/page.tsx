@@ -20,7 +20,7 @@ export async function generateMetadata({
   if (!tee) return {};
   return {
     title: `${tee.name} T-Shirt — Coming Soon | iNewton`,
-    description: `${tee.name} artwork on a premium unisex T-shirt with the iNewton logo on the left chest. Black, White, Navy, Heather Grey, Maroon. XS to 3XL, from $34.99 CAD. Coming soon.`,
+    description: `${tee.name} artwork on a premium unisex T-shirt with the iNewton logo and size printed inside the neck. Black, White, Navy, Heather Grey, Maroon. XS to 3XL, from $34.99 CAD. Coming soon.`,
     alternates: { canonical: `https://www.inewton.ca/tshirts/${tee.handle}` },
     openGraph: {
       title: `${tee.name} T-Shirt — Coming Soon`,
