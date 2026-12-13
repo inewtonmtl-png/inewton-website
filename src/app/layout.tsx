@@ -3,6 +3,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { CartProvider } from "@/lib/cart";
+import { CurrencyProvider } from "@/lib/currency";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SeasonalTheme from "@/components/SeasonalTheme";
@@ -44,12 +45,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className={`${inter.variable} ${playfair.variable}`}>
+        <CurrencyProvider>
         <CartProvider>
           <Header />
           <main>{children}</main>
           <Footer />
           <MysteryBox />
         </CartProvider>
+        </CurrencyProvider>
         <SeasonalTheme />
         <SpeedInsights />
       </body>

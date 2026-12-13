@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { shortPrice } from "@/lib/catalog";
+import { Price } from "@/lib/currency";
 
 export type CardProduct = {
   handle: string;
@@ -25,8 +25,8 @@ export default function ProductCard({ p }: { p: CardProduct }) {
         <h3>{p.title}</h3>
         <div>
           <span className="from">From </span>
-          <span className="price">{shortPrice(p.minPrice)}</span>
-          {p.compareAt ? <span className="compare">{shortPrice(p.compareAt)}</span> : null}
+          <span className="price"><Price cad={p.minPrice} /></span>
+          {p.compareAt ? <span className="compare"><Price cad={p.compareAt} /></span> : null}
         </div>
       </div>
     </Link>

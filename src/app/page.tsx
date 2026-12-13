@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getAllProducts, getHomeData, getProduct, shortPrice } from "@/lib/catalog";
+import { getAllProducts, getHomeData, getProduct } from "@/lib/catalog";
+import { Price } from "@/lib/currency";
 import ProductCard from "@/components/ProductCard";
 
 export default function HomePage() {
@@ -78,7 +79,7 @@ export default function HomePage() {
                   <b>{b.name}</b>
                   <div>
                     <span className="from">From </span>
-                    <span className="price">{shortPrice(cheapest)}</span>
+                    <span className="price"><Price cad={cheapest} /></span>
                   </div>
                 </div>
               </Link>
