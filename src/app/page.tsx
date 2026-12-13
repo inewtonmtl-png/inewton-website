@@ -47,6 +47,44 @@ export default function HomePage() {
         </div>
       </section>
 
+
+      <section className="section">
+        <h2>
+          iNewton T-Shirts{" "}
+          <span style={{ background: "#b03a2e", color: "#fff", fontSize: 12, fontWeight: 800, letterSpacing: ".07em", borderRadius: 99, padding: "3px 11px", verticalAlign: "middle" }}>
+            COMING SOON
+          </span>
+        </h2>
+        <p className="sub">
+          100 subject-only artworks on premium unisex tees — subject cut out and printed center
+          chest, no background. Logo and size inside the neck. Black, White, Navy, Heather Grey
+          and Maroon, XS to 3XL, from $34.99 CAD.
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 16 }}>
+          {[
+            { name: "Red Fox Portrait", img: "/tees/red-fox-portrait-canvas-wall-art.svg", color: "#161616", handle: "red-fox-portrait-canvas-wall-art" },
+            { name: "African Elephant", img: "/tees/african-elephant-canvas-wall-art.svg", color: "#5e1f24", handle: "african-elephant-canvas-wall-art" },
+            { name: "Angry Panda", img: "/tees/angry-panda-canvas-wall-art.svg", color: "#1d2a4a", handle: "angry-panda-canvas-wall-art" },
+            { name: "Armored War Horse", img: "/tees/armored-war-horse-canvas-wall-art.svg", color: "#f7f7f7", handle: "armored-war-horse-canvas-wall-art" },
+          ].map((t) => (
+            <Link key={t.handle} href={`/tshirts/${t.handle}`} style={{ textDecoration: "none", color: "inherit", border: "1px solid var(--line)", borderRadius: 16, padding: 16, background: "#fff", textAlign: "center" }}>
+              <div style={{ position: "relative", display: "inline-block", width: "100%", maxWidth: 210 }}>
+                <svg viewBox="0 0 200 200" style={{ width: "100%", height: "auto", display: "block", filter: "drop-shadow(0 12px 20px rgba(0,0,0,.28))" }} aria-hidden>
+                  <path d="M70 18 L40 30 L14 66 L44 80 L44 182 L156 182 L156 80 L186 66 L160 30 L130 18 Q100 36 70 18 Z" fill={t.color} stroke="rgba(0,0,0,.25)" strokeWidth="2" />
+                  <path d="M70 18 Q100 36 130 18 Q100 28 70 18" fill="rgba(0,0,0,.18)" />
+                </svg>
+                <Image src={t.img} alt={`${t.name} T-shirt`} width={240} height={400} loading="lazy" style={{ position: "absolute", left: "50%", top: "27%", transform: "translateX(-50%)", width: "52%", height: "auto", maxHeight: "62%", objectFit: "contain" }} />
+              </div>
+              <div style={{ fontWeight: 800, marginTop: 10 }}>{t.name} T-Shirt</div>
+              <div style={{ fontSize: 13, color: "#6f6a61" }}>XS–3XL · 5 colors · from $34.99 CAD</div>
+            </Link>
+          ))}
+        </div>
+        <p style={{ marginTop: 18 }}>
+          <Link href="/tshirts" className="btn btn-gold">Preview all 100 T-shirt designs</Link>
+        </p>
+      </section>
+
       <section className="section">
         <h2>Shop by category</h2>
         <p className="sub">Find the right piece for every wall.</p>
@@ -103,27 +141,19 @@ export default function HomePage() {
         </p>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 16 }}>
           {[
-            { name: "Red Fox Portrait", img: "/tees/red-fox-portrait-canvas-wall-art.svg", color: "#161616", handle: "red-fox-portrait-canvas-wall-art" },
-            { name: "African Elephant", img: "/tees/african-elephant-canvas-wall-art.svg", color: "#5e1f24", handle: "african-elephant-canvas-wall-art" },
-            { name: "Angry Panda", img: "/tees/angry-panda-canvas-wall-art.svg", color: "#1d2a4a", handle: "angry-panda-canvas-wall-art" },
-            { name: "Armored War Horse", img: "/tees/armored-war-horse-canvas-wall-art.svg", color: "#f7f7f7", handle: "armored-war-horse-canvas-wall-art" },
-          ].map((t) => (
-            <Link key={t.handle} href={`/tshirts/${t.handle}`} style={{ textDecoration: "none", color: "inherit", border: "1px solid var(--line)", borderRadius: 16, padding: 16, background: "#fff", textAlign: "center" }}>
-              <div style={{ position: "relative", display: "inline-block", width: "100%", maxWidth: 210 }}>
-                <svg viewBox="0 0 200 200" style={{ width: "100%", height: "auto", display: "block", filter: "drop-shadow(0 12px 20px rgba(0,0,0,.28))" }} aria-hidden>
-                  <path d="M70 18 L40 30 L14 66 L44 80 L44 182 L156 182 L156 80 L186 66 L160 30 L130 18 Q100 36 70 18 Z" fill={t.color} stroke="rgba(0,0,0,.25)" strokeWidth="2" />
-                  <path d="M70 18 Q100 36 130 18 Q100 28 70 18" fill="rgba(0,0,0,.18)" />
-                </svg>
-                <Image src={t.img} alt={`${t.name} T-shirt`} width={240} height={400} loading="lazy" style={{ position: "absolute", left: "50%", top: "27%", transform: "translateX(-50%)", width: "52%", height: "auto", maxHeight: "62%", objectFit: "contain" }} />
+            { name: "⬛ Black Floater", text: "The gallery classic — works with almost every design.", bg: "#111", img: "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN100_front.jpg?v=1791677914", alt: "Red Fox Portrait canvas in a black floating frame" },
+            { name: "⬜ White Floater", text: "Bright and airy — nurseries, coastal and light rooms.", bg: "#fafafa", img: "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN123_front.jpg?v=1791095895", alt: "Starry Night Sky canvas in a white floating frame" },
+            { name: "🟨 Gold Floater", text: "Warm luxury shine — made for religious and festive art.", bg: "linear-gradient(135deg,#a87f2d,#e8c877 45%,#a87f2d)", img: "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN001_front.jpg?v=1791092574", alt: "Golden Temple Night canvas in a gold floating frame" },
+          ].map((f) => (
+            <div key={f.name} style={{ border: "1px solid var(--line)", borderRadius: 16, padding: 18, background: "#fff", textAlign: "center" }}>
+              <div style={{ display: "inline-block", lineHeight: 0, padding: 9, background: f.bg, boxShadow: "0 14px 30px rgba(0,0,0,.3)" }}>
+                <Image src={f.img} alt={f.alt} width={396} height={660} loading="lazy" style={{ width: 132, height: "auto", aspectRatio: "12 / 20", objectFit: "cover", display: "block", boxShadow: "0 0 0 2px rgba(0,0,0,.35)" }} />
               </div>
-              <div style={{ fontWeight: 800, marginTop: 10 }}>{t.name} T-Shirt</div>
-              <div style={{ fontSize: 13, color: "#6f6a61" }}>XS–3XL · 5 colors · from $34.99 CAD</div>
-            </Link>
+              <div style={{ fontWeight: 800, marginTop: 14 }}>{f.name}</div>
+              <div style={{ fontSize: 13, color: "#6f6a61", marginTop: 3 }}>{f.text}</div>
+            </div>
           ))}
         </div>
-        <p style={{ marginTop: 18 }}>
-          <Link href="/tshirts" className="btn btn-gold">Preview all 100 T-shirt designs</Link>
-        </p>
       </section>
 
       <section className="section">
