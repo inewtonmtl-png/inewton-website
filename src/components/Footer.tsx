@@ -25,6 +25,8 @@ export default function Footer() {
           </div>
           <div>
             <h3>Help</h3>
+            <p style={{ margin: "0 0 6px" }}><Link href="/about">About iNewton</Link></p>
+            <p style={{ margin: "0 0 6px" }}><Link href="/faq">FAQ</Link></p>
             <p style={{ margin: "0 0 6px" }}><Link href="/shipping">Shipping</Link></p>
             <p style={{ margin: "0 0 6px" }}><Link href="/returns">Returns &amp; replacements</Link></p>
             <p style={{ margin: "0 0 6px" }}><Link href="/privacy">Privacy policy</Link></p>
@@ -45,7 +47,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          © 2026 iNewton · inewton.ca · Prices in CAD. Use code ART10 for 10% off.
+          © 2026 iNewton · inewton.ca · Prices in CAD (USD shown approx. for US visitors). Use code ART10 for 10% off.
           Free shipping over $75 · Secure checkout with Stripe.
         </div>
       </div>

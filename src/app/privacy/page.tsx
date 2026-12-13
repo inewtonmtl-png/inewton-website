@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy | iNewton",
+  description: "How iNewton collects, uses and protects your information.",
+  alternates: { canonical: "https://www.inewton.ca/privacy" },
+};
+
 export default function PrivacyPage() {
   return (
     <div className="container section">

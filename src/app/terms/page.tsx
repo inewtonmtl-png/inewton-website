@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Terms of Service | iNewton",
+  description: "The terms that apply when you shop at inewton.ca.",
+  alternates: { canonical: "https://www.inewton.ca/terms" },
+};
+
 export default function TermsPage() {
   return (
     <div className="container section">

@@ -13,7 +13,8 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://inewton.ca"),
+  metadataBase: new URL("https://www.inewton.ca"),
+  alternates: { canonical: "https://www.inewton.ca/" },
   title: "iNewton — Canvas Wall Art",
   description:
     "Canvas wall art prints, gallery-wrapped on wood frames, ready to hang. Free shipping over $75 in Canada and the US. Use code ART10 for 10% off.",
@@ -21,12 +22,14 @@ export const metadata: Metadata = {
     title: "iNewton — Canvas Wall Art",
     description:
       "Canvas wall art prints, gallery-wrapped on wood frames, ready to hang. Free shipping over $75 in Canada and the US. Use code ART10 for 10% off.",
-    url: "https://inewton.ca",
+    url: "https://www.inewton.ca",
     siteName: "iNewton",
+    images: [{ url: "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/mockup_fox.jpg?v=1791677462", alt: "iNewton canvas wall art — Red Fox Portrait in a living room" }],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
+    images: ["https://cdn.shopify.com/s/files/1/0950/7622/1175/files/mockup_fox.jpg?v=1791677462"],
     title: "iNewton — Canvas Wall Art",
     description:
       "Canvas wall art prints, gallery-wrapped on wood frames, ready to hang. Free shipping over $75 in Canada and the US. Use code ART10 for 10% off.",
@@ -41,10 +44,39 @@ export const metadata: Metadata = {
   },
 };
 
+
+const ORG_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.inewton.ca/#organization",
+      name: "iNewton",
+      url: "https://www.inewton.ca",
+      logo: "https://www.inewton.ca/logo.png",
+      email: "inewton.mtl@gmail.com",
+      address: { "@type": "PostalAddress", addressLocality: "Montreal", addressRegion: "QC", addressCountry: "CA" },
+      sameAs: [
+        "https://www.instagram.com/inewton.ca/",
+        "https://www.tiktok.com/@inewton.ca",
+        "https://www.facebook.com/profile.php?id=61555559154211",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.inewton.ca/#website",
+      name: "iNewton",
+      url: "https://www.inewton.ca",
+      publisher: { "@id": "https://www.inewton.ca/#organization" },
+    },
+  ],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body className={`${inter.variable} ${playfair.variable}`}>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSON_LD) }} />
         <CurrencyProvider>
         <CartProvider>
           <Header />

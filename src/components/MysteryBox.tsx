@@ -211,6 +211,7 @@ export default function MysteryBox() {
         .mb-alt{background:none;border:0;color:#fff;font-size:13px;margin-top:10px;cursor:pointer;text-decoration:underline;opacity:.92}
         .mb-fine{font-size:10.5px;opacity:.75;margin-top:12px;line-height:1.45}
         .mb-float{position:fixed;left:14px;bottom:88px;z-index:8000;border:2px solid #fbbf24;background:#991b1b;color:#fff;border-radius:99px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+        @media(max-width:760px){.mb-float{bottom:158px}}
       `}</style>
 
       {!open && showButton && (

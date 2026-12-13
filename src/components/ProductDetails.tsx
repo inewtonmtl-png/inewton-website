@@ -140,7 +140,7 @@ export default function ProductDetails({ product }: { product: Product }) {
         <div className="thumbs">
           {images.map((im, i) => (
             <button key={im.url} className={i === imgIdx ? "active" : ""} onClick={() => setImgIdx(i)} aria-label={`View image ${i + 1}`}>
-              <Image src={im.url} alt="" width={152} height={112} loading="lazy" />
+              <Image src={im.url} alt={`${product.title} — view ${i + 1}`} width={152} height={112} loading="lazy" />
             </button>
           ))}
         </div>

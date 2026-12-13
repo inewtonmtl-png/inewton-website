@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Returns & Replacements — 30 Days | iNewton",
+  description: "30-day returns on iNewton canvas wall art, and free replacement if your canvas arrives damaged.",
+  alternates: { canonical: "https://www.inewton.ca/returns" },
+};
+
 export default function ReturnsPage() {
   return (
     <div className="container section">

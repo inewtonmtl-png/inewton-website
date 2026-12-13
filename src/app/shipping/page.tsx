@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Shipping — Free Over $75 | iNewton",
+  description: "iNewton ships canvas wall art from Montreal across Canada and the US. Free shipping over $75 CAD, otherwise $9.99.",
+  alternates: { canonical: "https://www.inewton.ca/shipping" },
+};
+
 export default function ShippingPage() {
   return (
     <div className="container section">
