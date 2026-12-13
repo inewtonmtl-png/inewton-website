@@ -56,7 +56,7 @@ export default function HomePage() {
           </span>
         </h2>
         <p className="sub">
-          100 subject-only artworks on premium unisex tees — subject cut out and printed center
+          100 subject-only artworks on premium Bella+Canvas tees — buttery-soft Airlume cotton, subject cut out and printed center
           chest, no background. Logo and size inside the neck. Black, White, Navy, Heather Grey
           and Maroon, XS to 3XL, from $34.99 CAD.
         </p>
