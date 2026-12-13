@@ -25,6 +25,7 @@ export default function ProductDetails({ product }: { product: Product }) {
   const { add, items } = useCart();
   const { fmt, currency } = useCurrency();
   const [wallOpen, setWallOpen] = useState(false);
+  const [framePreview, setFramePreview] = useState<"none" | "black" | "white" | "gold">("none");
   const [buying, setBuying] = useState(false);
   const [buyError, setBuyError] = useState<string | null>(null);
   const [estimate, setEstimate] = useState<string | null>(null);
@@ -185,6 +186,62 @@ export default function ProductDetails({ product }: { product: Product }) {
             </div>
           </div>
         ))}
+
+
+        <div style={{ marginTop: 22 }}>
+          <div className="size-group">
+            Floating frame{" "}
+            <span style={{ background: "#b03a2e", color: "#fff", fontSize: 10, fontWeight: 800, letterSpacing: ".07em", borderRadius: 99, padding: "2px 8px", verticalAlign: "middle" }}>
+              COMING SOON
+            </span>
+          </div>
+          <div style={{ display: "flex", gap: 14, alignItems: "flex-start", flexWrap: "wrap" }}>
+            <div
+              aria-hidden
+              style={{
+                lineHeight: 0, transition: "all .25s",
+                padding: framePreview === "none" ? 0 : 7,
+                background:
+                  framePreview === "black" ? "#111" :
+                  framePreview === "white" ? "#fafafa" :
+                  framePreview === "gold" ? "linear-gradient(135deg,#a87f2d,#e8c877 45%,#a87f2d)" : "transparent",
+                boxShadow: "0 10px 24px rgba(0,0,0,.28)",
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={product.images[1]?.url ?? product.images[0]?.url ?? "/favicon.svg"}
+                alt=""
+                style={{ width: 104, aspectRatio: "4 / 5", objectFit: "cover", display: "block" }}
+              />
+            </div>
+            <div style={{ flex: 1, minWidth: 220 }}>
+              <div className="size-row" style={{ marginTop: 0 }}>
+                {([
+                  ["none", "No frame", "Gallery-wrapped"],
+                  ["black", "⬛ Black floater", "Coming soon"],
+                  ["white", "⬜ White floater", "Coming soon"],
+                  ["gold", "🟨 Gold floater", "Coming soon"],
+                ] as const).map(([key, label, sub]) => (
+                  <button
+                    key={key}
+                    className={`size-btn${framePreview === key ? " active" : ""}`}
+                    onClick={() => setFramePreview(key)}
+                    aria-pressed={framePreview === key}
+                  >
+                    <b>{label}</b>
+                    <span>{sub}</span>
+                  </button>
+                ))}
+              </div>
+              <p style={{ fontSize: 13, color: "#6f6a61", margin: "10px 0 0" }}>
+                {framePreview === "none"
+                  ? "Your canvas arrives gallery-wrapped and ready to hang. Floating frames are on the way — tap one to preview it on the artwork."
+                  : `Preview only: the ${framePreview} floating frame is coming soon and can't be ordered yet. Your order today is the gallery-wrapped canvas, ready to hang.`}
+              </p>
+            </div>
+          </div>
+        </div>
 
         <div style={{ display: "flex", gap: 12, marginTop: 24, alignItems: "center", flexWrap: "wrap" }}>
           <label style={{ fontSize: 14 }}>

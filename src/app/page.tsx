@@ -88,6 +88,36 @@ export default function HomePage() {
         </div>
       </section>
 
+
+      <section className="section">
+        <h2>
+          Floating frames{" "}
+          <span style={{ background: "#b03a2e", color: "#fff", fontSize: 12, fontWeight: 800, letterSpacing: ".07em", borderRadius: 99, padding: "3px 11px", verticalAlign: "middle" }}>
+            COMING SOON
+          </span>
+        </h2>
+        <p className="sub">
+          Soon you&apos;ll be able to add a slim floating frame around any canvas — the artwork
+          appears to float inside the frame for a true gallery look. Preview them today on any
+          product page.
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 16 }}>
+          {[
+            { name: "⬛ Black Floater", text: "The gallery classic — works with almost every design.", bg: "#111", img: "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN100_front.jpg?v=1791677914", alt: "Red Fox Portrait canvas in a black floating frame" },
+            { name: "⬜ White Floater", text: "Bright and airy — nurseries, coastal and light rooms.", bg: "#fafafa", img: "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN123_front.jpg?v=1791095895", alt: "Starry Night Sky canvas in a white floating frame" },
+            { name: "🟨 Gold Floater", text: "Warm luxury shine — made for religious and festive art.", bg: "linear-gradient(135deg,#a87f2d,#e8c877 45%,#a87f2d)", img: "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN001_front.jpg?v=1791092574", alt: "Golden Temple Night canvas in a gold floating frame" },
+          ].map((f) => (
+            <div key={f.name} style={{ border: "1px solid var(--line)", borderRadius: 16, padding: 18, background: "#fff", textAlign: "center" }}>
+              <div style={{ display: "inline-block", lineHeight: 0, padding: 9, background: f.bg, boxShadow: "0 14px 30px rgba(0,0,0,.3)" }}>
+                <Image src={f.img} alt={f.alt} width={360} height={450} loading="lazy" style={{ width: 150, height: "auto", aspectRatio: "4 / 5", objectFit: "cover", display: "block" }} />
+              </div>
+              <div style={{ fontWeight: 800, marginTop: 14 }}>{f.name}</div>
+              <div style={{ fontSize: 13, color: "#6f6a61", marginTop: 3 }}>{f.text}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section className="section">
         <h2>Why iNewton</h2>
         <p className="sub">

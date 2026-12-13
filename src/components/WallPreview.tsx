@@ -31,6 +31,7 @@ export default function WallPreview({ title, image, variants, selectedSku, onSel
   const [wallFt, setWallFt] = useState(12);
   const [scale, setScale] = useState(100);
   const [pos, setPos] = useState({ x: 50, y: 38 }); // % of stage
+  const [frame, setFrame] = useState<"none" | "black" | "white" | "gold">("none");
   const stageRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{ dx: number; dy: number } | null>(null);
 
@@ -132,6 +133,12 @@ export default function WallPreview({ title, image, variants, selectedSku, onSel
               cursor: "grab",
               boxShadow: "0 10px 28px rgba(0,0,0,.45)",
               border: "3px solid #fff",
+              padding: frame === "none" ? 0 : "1.2%",
+              background:
+                frame === "black" ? "#111" :
+                frame === "white" ? "#fafafa" :
+                frame === "gold" ? "linear-gradient(135deg,#a87f2d,#e8c877 45%,#a87f2d)" : "transparent",
+              boxSizing: "border-box",
             }}
           />
           <div style={{
@@ -173,6 +180,34 @@ export default function WallPreview({ title, image, variants, selectedSku, onSel
               <span>{fmt(v.price)}</span>
             </button>
           ))}
+        </div>
+
+
+        <div style={{ marginTop: 12 }}>
+          <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>
+            Floating frame{" "}
+            <span style={{ background: "#b03a2e", color: "#fff", fontSize: 10, fontWeight: 800, letterSpacing: ".07em", borderRadius: 99, padding: "2px 8px" }}>
+              COMING SOON
+            </span>
+          </div>
+          <div className="size-row" style={{ marginTop: 0 }}>
+            {([
+              ["none", "No frame"],
+              ["black", "⬛ Black"],
+              ["white", "⬜ White"],
+              ["gold", "🟨 Gold"],
+            ] as const).map(([key, label]) => (
+              <button
+                key={key}
+                className={`size-btn${frame === key ? " active" : ""}`}
+                onClick={() => setFrame(key)}
+                aria-pressed={frame === key}
+              >
+                <b>{label}</b>
+                <span>{key === "none" ? "Gallery-wrapped" : "Preview only"}</span>
+              </button>
+            ))}
+          </div>
         </div>
 
         <label style={{ display: "block", fontSize: 13, color: "#6f6a61", marginTop: 10 }}>
