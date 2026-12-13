@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import TshirtGallery, { type Tee } from "@/components/Tshirts";
+import SizeChart from "@/components/SizeChart";
 import teesData from "@/data/tshirts.json";
 
 const tees = teesData as Tee[];
@@ -41,6 +42,7 @@ export default function TshirtsPage() {
         from $34.99 CAD. Preview your favorite today; ordering opens soon.
       </p>
       <TshirtGallery tees={tees} />
+      <SizeChart />
     </div>
   );
 }

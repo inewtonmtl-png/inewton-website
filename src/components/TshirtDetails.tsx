@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { TEE_COLORS, TEE_SIZES, TeeMockup, type Tee } from "@/components/Tshirts";
+import SizeChart from "@/components/SizeChart";
 
 export default function TshirtDetails({ tee }: { tee: Tee }) {
   const [color, setColor] = useState<(typeof TEE_COLORS)[number]>(TEE_COLORS[0]);
@@ -84,6 +85,7 @@ export default function TshirtDetails({ tee }: { tee: Tee }) {
           <div style={{ fontWeight: 800, fontSize: 18 }}>{size}</div>
         </div>
 
+        <SizeChart highlight={size} />
         <p style={{ fontSize: 14, color: "#6f6a61", marginTop: 18 }}>
           Preview only: T-shirts launch soon and can&apos;t be ordered yet. Love this design today?
           It&apos;s available now as a{" "}
