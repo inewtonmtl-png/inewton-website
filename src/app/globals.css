@@ -147,3 +147,97 @@ input, select { font-family: inherit; }
   .header-inner { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 10px; row-gap: 8px; }
   .nav { order: 3; flex-basis: 100%; }
 }
+
+/* ---------- Seasonal themes (auto by date, see SeasonalTheme.tsx) ---------- */
+.season-canvas {
+  position: fixed; inset: 0; z-index: 70; pointer-events: none;
+}
+.season-decor { pointer-events: none; }
+.season-lights {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 71;
+  display: flex; justify-content: space-between; padding: 0 6px;
+  pointer-events: none;
+}
+.season-bulb {
+  width: 9px; height: 9px; border-radius: 50%; margin-top: 5px;
+  box-shadow: 0 0 8px 2px currentColor;
+  animation: season-twinkle 1.4s ease-in-out infinite alternate;
+}
+@keyframes season-twinkle { from { opacity: 0.35; } to { opacity: 1; } }
+.season-corner {
+  position: fixed; bottom: 14px; z-index: 71; font-size: 54px; line-height: 1;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
+  animation: season-bob 3s ease-in-out infinite alternate;
+}
+.season-left { left: 14px; }
+.season-right { right: 14px; animation-delay: 1.2s; }
+@keyframes season-bob { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+.season-greeting {
+  position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+  z-index: 71; white-space: nowrap; font-size: 14px; font-weight: 700;
+  padding: 9px 20px; border-radius: 999px; color: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+}
+.season-bats { position: fixed; top: 70px; left: 0; right: 0; z-index: 71; }
+.season-bat {
+  position: absolute; font-size: 30px; left: -60px;
+  animation: season-fly 22s linear infinite;
+}
+@keyframes season-fly {
+  0% { left: -60px; transform: translateY(0); }
+  25% { transform: translateY(-26px); }
+  50% { transform: translateY(10px); }
+  75% { transform: translateY(-18px); }
+  100% { left: calc(100vw + 60px); transform: translateY(0); }
+}
+@media (max-width: 640px) {
+  .season-corner { font-size: 38px; bottom: 64px; }
+  .season-greeting { font-size: 12.5px; padding: 8px 14px; max-width: 94vw; overflow: hidden; text-overflow: ellipsis; }
+  .season-bulb:nth-child(even) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-bulb, .season-corner, .season-bat { animation: none; }
+}
+
+/* Christmas: deep green + red accents */
+body[data-theme="christmas"] { --gold: #b03a2e; --gold-dark: #8e2f25; }
+body[data-theme="christmas"] .announce { background: linear-gradient(90deg, #14532d, #b03a2e, #14532d); }
+body[data-theme="christmas"] .announce b { color: #ffd97a; }
+body[data-theme="christmas"] .season-greeting { background: linear-gradient(90deg, #14532d, #b03a2e); }
+body[data-theme="christmas"] .site-footer { background: #12291c; }
+
+/* New Year: midnight + gold */
+body[data-theme="newyear"] .announce { background: linear-gradient(90deg, #0b1026, #3a2f10, #0b1026); }
+body[data-theme="newyear"] .season-greeting { background: linear-gradient(90deg, #0b1026, #8a6d2f); }
+
+/* Valentine: rose accents */
+body[data-theme="valentine"] { --gold: #db406e; --gold-dark: #b92f59; }
+body[data-theme="valentine"] .announce { background: linear-gradient(90deg, #7a1f3d, #db406e, #7a1f3d); }
+body[data-theme="valentine"] .announce b { color: #ffe3ec; }
+body[data-theme="valentine"] .season-greeting { background: linear-gradient(90deg, #7a1f3d, #db406e); }
+
+/* Halloween: full dark theme, orange accents */
+body[data-theme="halloween"] {
+  --ivory: #171310; --charcoal: #f3e9dc; --gold: #e67e22; --gold-dark: #f39c4a;
+  --muted: #b8a894; --line: #3a2f26; --white: #221b15;
+  background: #171310; color: #f3e9dc;
+}
+body[data-theme="halloween"] .announce { background: linear-gradient(90deg, #2a1503, #7a3c06, #2a1503); color: #ffe8d1; }
+body[data-theme="halloween"] .announce b { color: #ffb35c; }
+body[data-theme="halloween"] .site-header { background: rgba(23, 19, 16, 0.96); }
+body[data-theme="halloween"] .card,
+body[data-theme="halloween"] .bundle,
+body[data-theme="halloween"] .note,
+body[data-theme="halloween"] .gallery-main,
+body[data-theme="halloween"] .cart-table,
+body[data-theme="halloween"] .toolbar input[type="search"],
+body[data-theme="halloween"] .toolbar select,
+body[data-theme="halloween"] .chip,
+body[data-theme="halloween"] .size-btn,
+body[data-theme="halloween"] .cart-link,
+body[data-theme="halloween"] .qty-btn { background: #221b15; color: #f3e9dc; }
+body[data-theme="halloween"] .size-btn.active { background: #2c2118; }
+body[data-theme="halloween"] .btn { background: #e67e22; border-color: #e67e22; color: #fff; }
+body[data-theme="halloween"] .btn:hover { background: #c96a17; color: #fff; }
+body[data-theme="halloween"] .site-footer { background: #0e0b09; }
+body[data-theme="halloween"] .season-greeting { background: linear-gradient(90deg, #2a1503, #7a3c06); }
