@@ -1,0 +1,602 @@
+[
+ {
+  "handle": "red-fox-portrait-canvas-wall-art",
+  "name": "Red Fox Portrait",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN100_front.jpg?v=1791677914",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "cozy-cabin-christmas-village-canvas-wall-art",
+  "name": "Cozy Cabin Christmas Village",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1007_front.jpg?v=1792016878",
+  "category": "Christmas"
+ },
+ {
+  "handle": "goddess-lakshmi-tanjore-gold-canvas-wall-art",
+  "name": "Goddess Lakshmi Tanjore Gold",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN992_front.jpg?v=1791993495",
+  "category": "Diwali"
+ },
+ {
+  "handle": "lord-ganesha-marigold-garland-canvas-wall-art",
+  "name": "Lord Ganesha Marigold Garland",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN993_front.jpg?v=1791993523",
+  "category": "Diwali"
+ },
+ {
+  "handle": "sunset-mountain-orange-peak-canvas-wall-art",
+  "name": "Sunset Mountain",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/989_front.jpg?v=1791690889",
+  "category": "Nature & Landscapes"
+ },
+ {
+  "handle": "starry-night-sky-canvas-wall-art",
+  "name": "Starry Night Sky",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN123_front.jpg?v=1791095895",
+  "category": "Wall Art"
+ },
+ {
+  "handle": "golden-temple-night-canvas-wall-art",
+  "name": "Golden Temple Night",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN001_front.jpg?v=1791092574",
+  "category": "Wall Art"
+ },
+ {
+  "handle": "three-tabby-cats-canvas-wall-art",
+  "name": "Three Tabby Cats",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN118_front.jpg?v=1791125147",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "african-elephant-canvas-wall-art",
+  "name": "African Elephant",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN585_front.jpg?v=1791115422",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "barn-owl-closeup-canvas-wall-art",
+  "name": "Barn Owl Closeup",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN974_front.jpg?v=1791388530",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "black-panther-canvas-wall-art-in748",
+  "name": "Black Panther",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN748_front.jpg?v=1791124532",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "cartoon-fish-canvas-wall-art",
+  "name": "Cartoon Fish",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN514_front.jpg?v=1791114941",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "colorful-parrot-canvas-wall-art-in626",
+  "name": "Colorful Parrot",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN626_front.jpg?v=1791115699",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "donkey-in-a-business-suit-canvas-wall-art",
+  "name": "Donkey in a Business Suit",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/INW-087-image2_zoom.jpg?v=1786848561",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "elephants-in-jungle-canvas-wall-art",
+  "name": "Elephants in Jungle",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN139_front.jpg?v=1791096099",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "flying-pigeon-canvas-wall-art-in358",
+  "name": "Flying Pigeon",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN358_front.jpg?v=1791126973",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "goats-canvas-wall-art-in503",
+  "name": "Goats",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN503_front.jpg?v=1791132714",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "guru-gobind-singh-ji-canvas-wall-art",
+  "name": "Guru Gobind Singh Ji",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN907_front.jpg?v=1791384054",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "hummingbird-canvas-wall-art-in490",
+  "name": "Hummingbird",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN490_front.jpg?v=1791114761",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "lion-cubs-canvas-wall-art",
+  "name": "Lion Cubs",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN691_front.jpg?v=1791124185",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "macaw-parrot-canvas-wall-art",
+  "name": "Macaw Parrot",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN686_front.jpg?v=1791129526",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "night-owl-canvas-wall-art",
+  "name": "Night Owl",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN646_front.jpg?v=1791129398",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "rearing-horses-canvas-wall-art",
+  "name": "Rearing Horses",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN761_front.jpg?v=1791116389",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "rooster-canvas-wall-art",
+  "name": "Rooster",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN730_front.jpg?v=1791116249",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "soldier-monkey-canvas-wall-art",
+  "name": "Soldier Monkey",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN237_front.jpg?v=1791125343",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "tiger-canvas-wall-art-in120",
+  "name": "Tiger",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN120_front.jpg?v=1791130660",
+  "category": "Animals & Wildlife"
+ },
+ {
+  "handle": "alien-planet-canvas-wall-art",
+  "name": "Alien Planet",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN411_front.jpg?v=1791122357",
+  "category": "Nature & Landscapes"
+ },
+ {
+  "handle": "baby-dinosaur-in-a-meadow-canvas-wall-art",
+  "name": "Baby Dinosaur in a Meadow",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1089_front.jpg?v=1792021390",
+  "category": "Nature & Landscapes"
+ },
+ {
+  "handle": "boy-at-sunset-canvas-wall-art",
+  "name": "Boy at Sunset",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN345_front.jpg?v=1791113675",
+  "category": "Nature & Landscapes"
+ },
+ {
+  "handle": "cherry-blossom-branch-canvas-wall-art-in951",
+  "name": "Cherry Blossom Branch",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN951_front.jpg?v=1791387884",
+  "category": "Nature & Landscapes"
+ },
+ {
+  "handle": "colorful-desert-dunes-canvas-wall-art",
+  "name": "Colorful Desert Dunes",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN752_front.jpg?v=1791135420",
+  "category": "Nature & Landscapes"
+ },
+ {
+  "handle": "dinosaurs-on-tropical-beach-canvas-wall-art",
+  "name": "Dinosaurs on Tropical Beach",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN240_front.jpg?v=1791132109",
+  "category": "Nature & Landscapes"
+ },
+ {
+  "handle": "forest-sunburst-canvas-wall-art",
+  "name": "Forest Sunburst",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN371_front.jpg?v=1791122127",
+  "category": "Nature & Landscapes"
+ },
+ {
+  "handle": "golf-ball-sunrise-canvas-wall-art",
+  "name": "Golf Ball Sunrise",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN113_front.jpg?v=1791095724",
+  "category": "Nature & Landscapes"
+ },
+ {
+  "handle": "meteor-night-canvas-wall-art",
+  "name": "Meteor Night",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN529_front.jpg?v=1791115026",
+  "category": "Nature & Landscapes"
+ },
+ {
+  "handle": "neon-coast-city-canvas-wall-art",
+  "name": "Neon Coast City",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN294_front.jpg?v=1791126768",
+  "category": "Nature & Landscapes"
+ },
+ {
+  "handle": "ocean-sunset-canvas-wall-art-in753",
+  "name": "Ocean Sunset",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN753_front.jpg?v=1791116345",
+  "category": "Nature & Landscapes"
+ },
+ {
+  "handle": "paper-cut-sunset-canvas-wall-art",
+  "name": "Paper Cut Sunset",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN186_front.jpg?v=1791112704",
+  "category": "Nature & Landscapes"
+ },
+ {
+  "handle": "rainbow-beam-canvas-wall-art",
+  "name": "Rainbow Beam",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN378_front.jpg?v=1791113957",
+  "category": "Nature & Landscapes"
+ },
+ {
+  "handle": "rainbow-reflection-canvas-wall-art",
+  "name": "Rainbow Reflection",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN630_front.jpg?v=1791129356",
+  "category": "Nature & Landscapes"
+ },
+ {
+  "handle": "samurai-cave-canvas-wall-art",
+  "name": "Samurai Cave",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN271_front.jpg?v=1791131120",
+  "category": "Nature & Landscapes"
+ },
+ {
+  "handle": "snowy-forest-path-canvas-wall-art",
+  "name": "Snowy Forest Path",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN737_front.jpg?v=1791116273",
+  "category": "Nature & Landscapes"
+ },
+ {
+  "handle": "snowy-waterfall-canvas-wall-art",
+  "name": "Snowy Waterfall",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN464_front.jpg?v=1791133355",
+  "category": "Nature & Landscapes"
+ },
+ {
+  "handle": "sunlit-forest-canvas-wall-art",
+  "name": "Sunlit Forest",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN284_front.jpg?v=1791121838",
+  "category": "Nature & Landscapes"
+ },
+ {
+  "handle": "tropical-beach-leaning-palms-canvas-wall-art",
+  "name": "Tropical Beach",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN695_front.jpg?v=1791152005",
+  "category": "Nature & Landscapes"
+ },
+ {
+  "handle": "african-queen-canvas-wall-art",
+  "name": "African Queen",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN577_front.jpg?v=1791115369",
+  "category": "Wall Art"
+ },
+ {
+  "handle": "bridal-beauty-canvas-wall-art",
+  "name": "Bridal Beauty",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN462_front.jpg?v=1791128894",
+  "category": "Wall Art"
+ },
+ {
+  "handle": "cosmic-galaxy-canvas-wall-art",
+  "name": "Cosmic Galaxy",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN228_front.jpg?v=1791121650",
+  "category": "Wall Art"
+ },
+ {
+  "handle": "fairy-chimneys-canvas-wall-art",
+  "name": "Fairy Chimneys",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN774_front.jpg?v=1791130038",
+  "category": "Wall Art"
+ },
+ {
+  "handle": "golden-naga-serpent-canvas-wall-art",
+  "name": "Golden Naga Serpent",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN243_front.jpg?v=1791120172",
+  "category": "Wall Art"
+ },
+ {
+  "handle": "golf-canvas-wall-art",
+  "name": "Golf",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN426_front.jpg?v=1791114314",
+  "category": "Wall Art"
+ },
+ {
+  "handle": "indian-curry-canvas-wall-art-in803",
+  "name": "Indian Curry",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN803_front.jpg?v=1791124842",
+  "category": "Wall Art"
+ },
+ {
+  "handle": "mother-and-baby-canvas-wall-art",
+  "name": "Mother and Baby",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN822_front.jpg?v=1791130224",
+  "category": "Wall Art"
+ },
+ {
+  "handle": "night-city-traffic-canvas-wall-art",
+  "name": "Night City Traffic",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN583_front.jpg?v=1791132933",
+  "category": "Wall Art"
+ },
+ {
+  "handle": "powder-motion-dancer-canvas-wall-art",
+  "name": "Powder Motion Dancer",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/4607B568-225D-4A54-B219-B5B7CE367610.jpg?v=1788738817",
+  "category": "Wall Art"
+ },
+ {
+  "handle": "samurai-warrior-canvas-wall-art",
+  "name": "Samurai Warrior",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN266_front.jpg?v=1791113159",
+  "category": "Wall Art"
+ },
+ {
+  "handle": "spa-still-life-canvas-wall-art",
+  "name": "Spa Still Life",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN521_front.jpg?v=1791114972",
+  "category": "Wall Art"
+ },
+ {
+  "handle": "steampunk-airship-canvas-wall-art",
+  "name": "Steampunk Airship",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN714_front.jpg?v=1791116166",
+  "category": "Wall Art"
+ },
+ {
+  "handle": "abstract-brushstrokes-canvas-wall-art",
+  "name": "Abstract Brushstrokes",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN819_front.jpg?v=1791124927",
+  "category": "Abstract"
+ },
+ {
+  "handle": "abstract-fluid-canvas-wall-art-in542",
+  "name": "Abstract Fluid",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN542_front.jpg?v=1791129135",
+  "category": "Abstract"
+ },
+ {
+  "handle": "abstract-paint-splash-portrait-canvas-wall-art",
+  "name": "Abstract Paint Splash Portrait",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN559_front.jpg?v=1791132863",
+  "category": "Abstract"
+ },
+ {
+  "handle": "all-seeing-eye-canvas-wall-art",
+  "name": "All Seeing Eye",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN682_front.jpg?v=1791115985",
+  "category": "Abstract"
+ },
+ {
+  "handle": "brown-concentric-circles-canvas-wall-art",
+  "name": "Brown Concentric Circles",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN199_front.jpg?v=1791130941",
+  "category": "Abstract"
+ },
+ {
+  "handle": "colorful-brushstrokes-canvas-wall-art",
+  "name": "Colorful Brushstrokes",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN145_front.jpg?v=1791096174",
+  "category": "Abstract"
+ },
+ {
+  "handle": "falling-maple-leaves-canvas-wall-art",
+  "name": "Falling Maple Leaves",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1002_front.jpg?v=1792016970",
+  "category": "Abstract"
+ },
+ {
+  "handle": "geometric-tile-canvas-wall-art",
+  "name": "Geometric Tile",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN344_front.jpg?v=1791132389",
+  "category": "Abstract"
+ },
+ {
+  "handle": "golden-waves-triptych-canvas-wall-art",
+  "name": "Golden Waves Triptych",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN854_front.jpg?v=1790915243",
+  "category": "Abstract"
+ },
+ {
+  "handle": "liquid-gold-waves-canvas-wall-art",
+  "name": "Liquid Gold Waves",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN926_front.jpg?v=1791387263",
+  "category": "Abstract"
+ },
+ {
+  "handle": "nautilus-spiral-canvas-wall-art",
+  "name": "Nautilus Spiral",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN452_front.jpg?v=1791122849",
+  "category": "Abstract"
+ },
+ {
+  "handle": "purple-silk-canvas-wall-art",
+  "name": "Purple Silk",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN276_front.jpg?v=1791121813",
+  "category": "Abstract"
+ },
+ {
+  "handle": "abstract-symmetry-canvas-wall-art",
+  "name": "Abstract Symmetry",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN815_front.jpg?v=1791134410",
+  "category": "Religious & Spiritual"
+ },
+ {
+  "handle": "angel-wings-portal-canvas-wall-art",
+  "name": "Angel Wings Portal",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN614_front.jpg?v=1791129318",
+  "category": "Religious & Spiritual"
+ },
+ {
+  "handle": "baby-krishna-canvas-wall-art-in019",
+  "name": "Baby Krishna",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN019_front.jpg?v=1791099404",
+  "category": "Religious & Spiritual"
+ },
+ {
+  "handle": "blue-agate-stone-canvas-wall-art-in326",
+  "name": "Blue Agate Stone",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN326_front.jpg?v=1791126872",
+  "category": "Religious & Spiritual"
+ },
+ {
+  "handle": "crown-of-thorns-faith-canvas-wall-art",
+  "name": "Crown of Thorns",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN611_front.jpg?v=1791151953",
+  "category": "Religious & Spiritual"
+ },
+ {
+  "handle": "empty-tomb-at-dawn-canvas-wall-art",
+  "name": "Empty Tomb at Dawn",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1085_front.jpg?v=1792020936",
+  "category": "Religious & Spiritual"
+ },
+ {
+  "handle": "golden-temple-canvas-wall-art-in510",
+  "name": "Golden Temple",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN510_front.jpg?v=1791129041",
+  "category": "Religious & Spiritual"
+ },
+ {
+  "handle": "jesus-christ-portrait-canvas-wall-art",
+  "name": "Jesus Christ Portrait",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN916_front.jpg?v=1791386971",
+  "category": "Religious & Spiritual"
+ },
+ {
+  "handle": "lord-shiva-canvas-wall-art",
+  "name": "Lord Shiva",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN839_front_0be75ed6-85ea-4059-842a-1dea152dbad0.jpg?v=1790948404",
+  "category": "Religious & Spiritual"
+ },
+ {
+  "handle": "moose-canvas-wall-art-in438",
+  "name": "Moose",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN438_front.jpg?v=1791128828",
+  "category": "Religious & Spiritual"
+ },
+ {
+  "handle": "praying-hands-with-rosary-canvas-wall-art",
+  "name": "Praying Hands with Rosary",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1082_front.jpg?v=1792020839",
+  "category": "Religious & Spiritual"
+ },
+ {
+  "handle": "radha-krishna-garden-canvas-wall-art",
+  "name": "Radha Krishna Garden",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN895_front.jpg?v=1791383844",
+  "category": "Religious & Spiritual"
+ },
+ {
+  "handle": "antique-tulip-botanical-canvas-wall-art",
+  "name": "Antique Tulip Botanical",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1041_front.jpg?v=1792018522",
+  "category": "Floral & Botanical"
+ },
+ {
+  "handle": "bride-portrait-canvas-wall-art",
+  "name": "Bride Portrait",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN528_front.jpg?v=1791133513",
+  "category": "Floral & Botanical"
+ },
+ {
+  "handle": "dark-peony-bouquet-canvas-wall-art",
+  "name": "Dark Peony Bouquet",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1077_front.jpg?v=1792020931",
+  "category": "Floral & Botanical"
+ },
+ {
+  "handle": "heritage-lavender-botanical-canvas-wall-art",
+  "name": "Heritage Lavender Botanical",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1034_front.jpg?v=1792018361",
+  "category": "Floral & Botanical"
+ },
+ {
+  "handle": "midnight-roses-canvas-wall-art",
+  "name": "Midnight Roses",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1073_front.jpg?v=1792020729",
+  "category": "Floral & Botanical"
+ },
+ {
+  "handle": "pink-lily-canvas-wall-art-in232",
+  "name": "Pink Lily",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN232_front.jpg?v=1791132089",
+  "category": "Floral & Botanical"
+ },
+ {
+  "handle": "red-rose-canvas-wall-art",
+  "name": "Red Rose",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN281_front.jpg?v=1791113235",
+  "category": "Floral & Botanical"
+ },
+ {
+  "handle": "red-rose-rain-canvas-wall-art",
+  "name": "Red Rose",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN416_front.jpg?v=1791151888",
+  "category": "Floral & Botanical"
+ },
+ {
+  "handle": "colorful-kitchen-still-life-canvas-wall-art",
+  "name": "Colorful Kitchen Still Life",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN350_front.jpg?v=1791126945",
+  "category": "Ocean & Beach"
+ },
+ {
+  "handle": "four-seasons-trees-canvas-wall-art",
+  "name": "Four Seasons Trees",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/IMG-8400.png?v=1789183069",
+  "category": "Ocean & Beach"
+ },
+ {
+  "handle": "golden-silk-ribbons-canvas-wall-art",
+  "name": "Golden Silk Ribbons",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN930_front.jpg?v=1791387363",
+  "category": "Ocean & Beach"
+ },
+ {
+  "handle": "maple-leaves-and-acorns-canvas-wall-art",
+  "name": "Maple Leaves and Acorns",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1006_front.jpg?v=1792017102",
+  "category": "Ocean & Beach"
+ },
+ {
+  "handle": "pumpkin-patch-harvest-canvas-wall-art",
+  "name": "Pumpkin Patch Harvest",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1004_front.jpg?v=1792017031",
+  "category": "Ocean & Beach"
+ },
+ {
+  "handle": "baby-ganesha-canvas-wall-art",
+  "name": "Baby Ganesha",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN016_front.jpg?v=1791093286",
+  "category": "Diwali"
+ },
+ {
+  "handle": "lord-ganesha-canvas-wall-art-in637",
+  "name": "Lord Ganesha",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN637_front.jpg?v=1791127991",
+  "category": "Diwali"
+ },
+ {
+  "handle": "angel-announcing-to-shepherds-canvas-wall-art",
+  "name": "Angel Announcing to Shepherds",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1080_front.jpg?v=1792020772",
+  "category": "Christmas"
+ },
+ {
+  "handle": "frosted-pine-forest-canvas-wall-art",
+  "name": "Frosted Pine Forest",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1020_front.jpg?v=1792017270",
+  "category": "Christmas"
+ },
+ {
+  "handle": "minimalist-line-art-christmas-tree-canvas-wall-art",
+  "name": "Minimalist Line Art Christmas Tree",
+  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1009_front.jpg?v=1792017313",
+  "category": "Christmas"
+ }
+]

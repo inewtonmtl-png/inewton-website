@@ -73,6 +73,7 @@ export default function Header() {
             <Link href="/shop?cat=Christmas">Christmas</Link>
             <Link href="/shop?cat=Religious%20%26%20Spiritual">Religious</Link>
             <Link href="/shop?cat=Animals%20%26%20Wildlife">Animals</Link>
+            <Link href="/tshirts">T-Shirts 🔜</Link>
           </nav>
           <div className="header-right">
             <span

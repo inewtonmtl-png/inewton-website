@@ -19,6 +19,7 @@ export default function Footer() {
           <div>
             <h3>Shop</h3>
             <p style={{ margin: "0 0 6px" }}><Link href="/shop">All canvas art</Link></p>
+            <p style={{ margin: "0 0 6px" }}><Link href="/tshirts">T-Shirts — Coming soon</Link></p>
             <p style={{ margin: "0 0 6px" }}><Link href="/shop?cat=Diwali">Diwali collection</Link></p>
             <p style={{ margin: "0 0 6px" }}><Link href="/shop?cat=Christmas">Christmas</Link></p>
             <p style={{ margin: 0 }}><Link href="/shop?cat=Religious%20%26%20Spiritual">Religious &amp; spiritual</Link></p>

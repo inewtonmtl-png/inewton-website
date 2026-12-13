@@ -118,6 +118,44 @@ export default function HomePage() {
         </div>
       </section>
 
+
+      <section className="section">
+        <h2>
+          iNewton T-Shirts{" "}
+          <span style={{ background: "#b03a2e", color: "#fff", fontSize: 12, fontWeight: 800, letterSpacing: ".07em", borderRadius: 99, padding: "3px 11px", verticalAlign: "middle" }}>
+            COMING SOON
+          </span>
+        </h2>
+        <p className="sub">
+          100 best-seller artworks on premium unisex tees — artwork center chest, iNewton logo on
+          the left chest. Black, White, Navy, Heather Grey and Maroon, XS to 3XL, from $34.99 CAD.
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 16 }}>
+          {[
+            { name: "Red Fox Portrait", img: "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN100_front.jpg?v=1791677914", color: "#161616", handle: "red-fox-portrait-canvas-wall-art" },
+            { name: "Golden Temple Night", img: "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN001_front.jpg?v=1791092574", color: "#5e1f24", handle: "golden-temple-night-canvas-wall-art" },
+            { name: "Starry Night Sky", img: "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN123_front.jpg?v=1791095895", color: "#1d2a4a", handle: "starry-night-sky-canvas-wall-art" },
+            { name: "Three Tabby Cats", img: "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN118_front.jpg?v=1791125147", color: "#f7f7f7", handle: "three-tabby-cats-canvas-wall-art" },
+          ].map((t) => (
+            <Link key={t.handle} href={`/tshirts/${t.handle}`} style={{ textDecoration: "none", color: "inherit", border: "1px solid var(--line)", borderRadius: 16, padding: 16, background: "#fff", textAlign: "center" }}>
+              <div style={{ position: "relative", display: "inline-block", width: "100%", maxWidth: 210 }}>
+                <svg viewBox="0 0 200 200" style={{ width: "100%", height: "auto", display: "block", filter: "drop-shadow(0 12px 20px rgba(0,0,0,.28))" }} aria-hidden>
+                  <path d="M70 18 L40 30 L14 66 L44 80 L44 182 L156 182 L156 80 L186 66 L160 30 L130 18 Q100 36 70 18 Z" fill={t.color} stroke="rgba(0,0,0,.25)" strokeWidth="2" />
+                  <path d="M70 18 Q100 36 130 18 Q100 28 70 18" fill="rgba(0,0,0,.18)" />
+                </svg>
+                <Image src={t.img} alt={`${t.name} T-shirt`} width={240} height={400} loading="lazy" style={{ position: "absolute", left: "50%", top: "30%", transform: "translateX(-50%)", width: "44%", height: "auto", aspectRatio: "12 / 20", objectFit: "cover", borderRadius: 3 }} />
+                <Image src="/logo.png" alt="" width={60} height={60} loading="lazy" style={{ position: "absolute", right: "24%", top: "19%", width: "11%", height: "auto", borderRadius: "50%", background: "rgba(255,255,255,.92)", padding: 1 }} />
+              </div>
+              <div style={{ fontWeight: 800, marginTop: 10 }}>{t.name} T-Shirt</div>
+              <div style={{ fontSize: 13, color: "#6f6a61" }}>XS–3XL · 5 colors · from $34.99 CAD</div>
+            </Link>
+          ))}
+        </div>
+        <p style={{ marginTop: 18 }}>
+          <Link href="/tshirts" className="btn btn-gold">Preview all 100 T-shirt designs</Link>
+        </p>
+      </section>
+
       <section className="section">
         <h2>Why iNewton</h2>
         <p className="sub">
