@@ -132,8 +132,8 @@ export default function WallPreview({ title, image, variants, selectedSku, onSel
               objectFit: "cover",
               cursor: "grab",
               boxShadow: "0 10px 28px rgba(0,0,0,.45)",
-              border: "3px solid #fff",
-              padding: frame === "none" ? 0 : "1.2%",
+              border: frame === "none" ? "3px solid #fff" : "none",
+              padding: frame === "none" ? 0 : 8,
               background:
                 frame === "black" ? "#111" :
                 frame === "white" ? "#fafafa" :

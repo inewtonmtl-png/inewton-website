@@ -212,7 +212,18 @@ export default function ProductDetails({ product }: { product: Product }) {
               <img
                 src={product.images[1]?.url ?? product.images[0]?.url ?? "/favicon.svg"}
                 alt=""
-                style={{ width: 104, aspectRatio: "4 / 5", objectFit: "cover", display: "block" }}
+                style={{
+                  // Preview box matches the selected size's orientation exactly,
+                  // so the artwork is never cropped or stretched inside the frame.
+                  width: selected.orientation === "horizontal" ? 176 : selected.orientation === "square" ? 132 : 104,
+                  aspectRatio: (() => {
+                    const m = selected.size.match(/(\d+)\s*x\s*(\d+)/i);
+                    return m ? `${m[1]} / ${m[2]}` : selected.orientation === "horizontal" ? "20 / 12" : selected.orientation === "square" ? "1 / 1" : "12 / 20";
+                  })(),
+                  objectFit: "cover",
+                  display: "block",
+                  boxShadow: framePreview === "none" ? "none" : "0 0 0 2px rgba(0,0,0,.35)",
+                }}
               />
             </div>
             <div style={{ flex: 1, minWidth: 220 }}>

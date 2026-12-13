@@ -109,7 +109,7 @@ export default function HomePage() {
           ].map((f) => (
             <div key={f.name} style={{ border: "1px solid var(--line)", borderRadius: 16, padding: 18, background: "#fff", textAlign: "center" }}>
               <div style={{ display: "inline-block", lineHeight: 0, padding: 9, background: f.bg, boxShadow: "0 14px 30px rgba(0,0,0,.3)" }}>
-                <Image src={f.img} alt={f.alt} width={360} height={450} loading="lazy" style={{ width: 150, height: "auto", aspectRatio: "4 / 5", objectFit: "cover", display: "block" }} />
+                <Image src={f.img} alt={f.alt} width={396} height={660} loading="lazy" style={{ width: 132, height: "auto", aspectRatio: "12 / 20", objectFit: "cover", display: "block", boxShadow: "0 0 0 2px rgba(0,0,0,.35)" }} />
               </div>
               <div style={{ fontWeight: 800, marginTop: 14 }}>{f.name}</div>
               <div style={{ fontSize: 13, color: "#6f6a61", marginTop: 3 }}>{f.text}</div>
