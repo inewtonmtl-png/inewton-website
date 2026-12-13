@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { getVariantBySku } from "@/lib/catalog";
+import { verifyMysteryToken, type MysteryPct } from "@/lib/mysteryServer";
 
 type CartItemIn = {
   sku: string;
@@ -44,6 +45,23 @@ async function priceForItem(stripe: Stripe, item: PricedItem): Promise<string> {
   return price.id;
 }
 
+
+/** Get (or create once) the Stripe coupon for a Mystery Box prize. */
+async function mysteryCouponId(stripe: Stripe, pct: MysteryPct): Promise<string> {
+  const id = `MYSTERY${pct}`;
+  try {
+    const existing = await stripe.coupons.retrieve(id);
+    if (existing.valid) return existing.id;
+  } catch {}
+  const created = await stripe.coupons.create({
+    id,
+    percent_off: pct,
+    duration: "once",
+    name: `Mystery Box ${pct}% off`,
+  });
+  return created.id;
+}
+
 export async function POST(req: Request) {
   const secret = process.env.STRIPE_SECRET_KEY;
   if (!secret) {
@@ -55,7 +73,7 @@ export async function POST(req: Request) {
       { status: 503 }
     );
   }
-  let body: { items?: CartItemIn[] };
+  let body: { items?: CartItemIn[]; mysteryToken?: string | null };
   try {
     body = await req.json();
   } catch {
@@ -110,17 +128,23 @@ export async function POST(req: Request) {
       req.headers.get("origin") ??
       process.env.NEXT_PUBLIC_SITE_URL ??
       "https://inewton-website.vercel.app";
+    // Mystery Box prize: a signed token from /api/mystery auto-applies its
+    // coupon. Stripe does not allow allow_promotion_codes together with
+    // discounts, so a valid prize replaces the manual code field.
+    const mysteryPct = verifyMysteryToken(body.mysteryToken, secret);
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       line_items: lineItems,
       currency: "cad",
-      allow_promotion_codes: true,
+      ...(mysteryPct
+        ? { discounts: [{ coupon: await mysteryCouponId(stripe, mysteryPct) }] }
+        : { allow_promotion_codes: true }),
       shipping_address_collection: { allowed_countries: ["CA", "US"] },
-      metadata: { skus: priced.map(({ item }) => item.sku).join(",") },
+      metadata: { skus: priced.map(({ item }) => item.sku).join(","), ...(mysteryPct ? { mystery_pct: String(mysteryPct) } : {}) },
       success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/checkout/cancel`,
     });
-    return NextResponse.json({ url: session.url, id: session.id });
+    return NextResponse.json({ url: session.url, id: session.id, mysteryPct });
   } catch (err) {
     console.error("Stripe checkout error:", err);
     return NextResponse.json(

@@ -6,6 +6,7 @@ import { CartProvider } from "@/lib/cart";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SeasonalTheme from "@/components/SeasonalTheme";
+import MysteryBox from "@/components/MysteryBox";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair", display: "swap" });
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Header />
           <main>{children}</main>
           <Footer />
+          <MysteryBox />
         </CartProvider>
         <SeasonalTheme />
         <SpeedInsights />

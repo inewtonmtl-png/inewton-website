@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/lib/cart";
@@ -12,6 +12,17 @@ const SHIPPING_FLAT = 9.99;
 export default function CartPage() {
   const { items, subtotal, setQty, remove } = useCart();
   const [busy, setBusy] = useState(false);
+  const [mystery, setMystery] = useState<{ pct: number; token: string } | null>(null);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("inewton-mystery-v1");
+      const saved = raw ? JSON.parse(raw) : null;
+      if (saved?.status === "won" && saved.token && saved.exp > Date.now()) {
+        setMystery({ pct: saved.pct, token: saved.token });
+      }
+    } catch {}
+  }, []);
   const [error, setError] = useState<string | null>(null);
 
   const shipping = subtotal <= 0 ? 0 : subtotal >= FREE_SHIPPING_AT ? 0 : SHIPPING_FLAT;
@@ -25,7 +36,7 @@ export default function CartPage() {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items }),
+        body: JSON.stringify({ items, mysteryToken: mystery?.token ?? null }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Checkout failed. Please try again.");
@@ -89,8 +100,17 @@ export default function CartPage() {
       <div style={{ textAlign: "right", marginTop: 20 }}>
         <p style={{ margin: "4px 0" }}>Subtotal: <b>{shortPrice(subtotal)}</b></p>
         <p style={{ margin: "4px 0" }}>Shipping: <b>{shipping === 0 ? "FREE" : shortPrice(shipping)}</b></p>
-        <p style={{ margin: "4px 0", fontSize: 20 }}>Total: <b>{shortPrice(subtotal + shipping)}</b> CAD</p>
-        <p style={{ fontSize: 13, color: "#6f6a61" }}>Use code ART10 at checkout for 10% off.</p>
+        {mystery ? (
+          <>
+            <p style={{ margin: "4px 0", color: "#14532d" }}>🎁 Mystery Box gift: <b>−{mystery.pct}%</b> applied at checkout</p>
+            <p style={{ margin: "4px 0", fontSize: 20 }}>Total: <b>{shortPrice((subtotal + shipping) * (1 - mystery.pct / 100))}</b> CAD</p>
+          </>
+        ) : (
+          <>
+            <p style={{ margin: "4px 0", fontSize: 20 }}>Total: <b>{shortPrice(subtotal + shipping)}</b> CAD</p>
+            <p style={{ fontSize: 13, color: "#6f6a61" }}>Use code ART10 at checkout for 10% off.</p>
+          </>
+        )}
         {error && <p style={{ color: "#a33", fontSize: 14 }}>{error}</p>}
         <button className="btn btn-gold" onClick={checkout} disabled={busy} style={{ marginTop: 8 }}>
           {busy ? "Redirecting to Stripe…" : "Checkout with Stripe →"}
