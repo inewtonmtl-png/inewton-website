@@ -133,7 +133,7 @@ export default function HomePage() {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 16 }}>
           {[
             { name: "Red Fox Portrait", img: "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN100_front.jpg?v=1791677914", color: "#161616", handle: "red-fox-portrait-canvas-wall-art" },
-            { name: "Golden Temple Night", img: "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN001_front.jpg?v=1791092574", color: "#5e1f24", handle: "golden-temple-night-canvas-wall-art" },
+            { name: "Sunset Mountain", img: "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/989_front.jpg?v=1791690889", color: "#5e1f24", handle: "sunset-mountain-orange-peak-canvas-wall-art" },
             { name: "Starry Night Sky", img: "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN123_front.jpg?v=1791095895", color: "#1d2a4a", handle: "starry-night-sky-canvas-wall-art" },
             { name: "Three Tabby Cats", img: "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN118_front.jpg?v=1791125147", color: "#f7f7f7", handle: "three-tabby-cats-canvas-wall-art" },
           ].map((t) => (
