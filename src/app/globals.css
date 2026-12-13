@@ -241,3 +241,53 @@ body[data-theme="halloween"] .btn { background: #e67e22; border-color: #e67e22; 
 body[data-theme="halloween"] .btn:hover { background: #c96a17; color: #fff; }
 body[data-theme="halloween"] .site-footer { background: #0e0b09; }
 body[data-theme="halloween"] .season-greeting { background: linear-gradient(90deg, #2a1503, #7a3c06); }
+
+/* Boxing Day */
+body[data-theme="boxingday"] { --gold: #b03a2e; --gold-dark: #8e2f25; }
+body[data-theme="boxingday"] .announce { background: linear-gradient(90deg, #7a1f16, #b03a2e, #7a1f16); }
+body[data-theme="boxingday"] .announce b { color: #ffd97a; }
+body[data-theme="boxingday"] .season-greeting { background: linear-gradient(90deg, #7a1f16, #b03a2e); }
+/* St Patrick */
+body[data-theme="stpatrick"] { --gold: #1e8a4c; --gold-dark: #146c3a; }
+body[data-theme="stpatrick"] .announce { background: linear-gradient(90deg, #0c4a26, #1e8a4c, #0c4a26); }
+body[data-theme="stpatrick"] .announce b { color: #ffe9a8; }
+body[data-theme="stpatrick"] .season-greeting { background: linear-gradient(90deg, #0c4a26, #1e8a4c); }
+/* Easter */
+body[data-theme="easter"] { --gold: #8e6cc8; --gold-dark: #7353ad; }
+body[data-theme="easter"] .announce { background: linear-gradient(90deg, #5b4390, #a58ad6, #5b4390); }
+body[data-theme="easter"] .announce b { color: #fff3c9; }
+body[data-theme="easter"] .season-greeting { background: linear-gradient(90deg, #5b4390, #a58ad6); }
+/* Mother's Day */
+body[data-theme="mothersday"] { --gold: #db406e; --gold-dark: #b92f59; }
+body[data-theme="mothersday"] .announce { background: linear-gradient(90deg, #7a1f3d, #db406e, #7a1f3d); }
+body[data-theme="mothersday"] .announce b { color: #ffe3ec; }
+body[data-theme="mothersday"] .season-greeting { background: linear-gradient(90deg, #7a1f3d, #db406e); }
+/* Father's Day */
+body[data-theme="fathersday"] { --gold: #1d4e89; --gold-dark: #163c69; }
+body[data-theme="fathersday"] .announce { background: linear-gradient(90deg, #10283f, #1d4e89, #10283f); }
+body[data-theme="fathersday"] .announce b { color: #ffd97a; }
+body[data-theme="fathersday"] .season-greeting { background: linear-gradient(90deg, #10283f, #1d4e89); }
+/* Quebec Day (Saint-Jean) */
+body[data-theme="quebecday"] { --gold: #1c5fa8; --gold-dark: #174a82; }
+body[data-theme="quebecday"] .announce { background: linear-gradient(90deg, #0d3a6b, #2f7fd0, #0d3a6b); }
+body[data-theme="quebecday"] .announce b { color: #ffffff; }
+body[data-theme="quebecday"] .season-greeting { background: linear-gradient(90deg, #0d3a6b, #2f7fd0); }
+/* Canada Day */
+body[data-theme="canadaday"] { --gold: #d80621; --gold-dark: #a8051a; }
+body[data-theme="canadaday"] .announce { background: linear-gradient(90deg, #8f0416, #d80621, #8f0416); }
+body[data-theme="canadaday"] .announce b { color: #ffffff; }
+body[data-theme="canadaday"] .season-greeting { background: linear-gradient(90deg, #8f0416, #d80621); }
+/* Thanksgiving */
+body[data-theme="thanksgiving"] { --gold: #c05a1e; --gold-dark: #9c4714; }
+body[data-theme="thanksgiving"] .announce { background: linear-gradient(90deg, #5c2e0c, #c05a1e, #5c2e0c); }
+body[data-theme="thanksgiving"] .announce b { color: #ffe2b8; }
+body[data-theme="thanksgiving"] .season-greeting { background: linear-gradient(90deg, #5c2e0c, #c05a1e); }
+/* Diwali */
+body[data-theme="diwali"] { --gold: #d48806; --gold-dark: #a86a04; }
+body[data-theme="diwali"] .announce { background: linear-gradient(90deg, #4a1d6b, #8a2d6b, #4a1d6b); }
+body[data-theme="diwali"] .announce b { color: #ffd97a; }
+body[data-theme="diwali"] .season-greeting { background: linear-gradient(90deg, #4a1d6b, #b03a6b); }
+/* Black Friday */
+body[data-theme="blackfriday"] .announce { background: #000; }
+body[data-theme="blackfriday"] .announce b { color: #e8c87a; }
+body[data-theme="blackfriday"] .season-greeting { background: linear-gradient(90deg, #000, #3a2f10); }
