@@ -2,9 +2,8 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import ProfessionalMockup from "@/components/ProfessionalMockup";
 
-export type Cushion = { handle: string; name: string; image: string; category: string; cutout?: string; mode?: "subject" | "fullbleed" };
+export type Cushion = { handle: string; name: string; image: string; category: string; cutout?: string; mode?: "subject" | "fullbleed"; scene?: string };
 
 export const CUSHION_SIZES = [
   { label: "16 × 16 in", inches: 16, price: 44.99 },
@@ -24,15 +23,49 @@ export function CushionMockup({
 }) {
   return (
     <div>
-      <ProfessionalMockup
-        artwork={cushion.image}
-        printImage={cushion.cutout || cushion.image}
-        cushionPrintImage={cushion.cutout}
-        cushionMode={cushion.mode || "subject"}
-        maskPrint={!cushion.cutout}
-        name={cushion.name}
-        cushionScale={size.inches === 18 ? 1 : 0.93}
-      />
+      {/* AI-generated real sewn-cushion product photo (approved 2026-12-14) */}
+      <div
+        style={{
+          position: "relative",
+          width: "100%",
+          aspectRatio: "3 / 2",
+          borderRadius: 14,
+          overflow: "hidden",
+          background: "#e9e4d8",
+          boxShadow: "0 14px 30px rgba(60,45,30,.22)",
+        }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={cushion.scene || `/cushion-scenes/${cushion.handle}.svg`}
+          alt={`${cushion.name} cushion on the couch with matching wall art and T-shirt`}
+          loading="lazy"
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            display: "block",
+            transform: size.inches === 18 ? undefined : "scale(0.97)",
+          }}
+        />
+        <span
+          style={{
+            position: "absolute",
+            top: 10,
+            left: 10,
+            background: "#b03a2e",
+            color: "#fff",
+            fontSize: 10,
+            fontWeight: 800,
+            letterSpacing: ".07em",
+            borderRadius: 99,
+            padding: "3px 9px",
+            zIndex: 3,
+          }}
+        >
+          COMING SOON
+        </span>
+      </div>
       <div style={{ marginTop: 10, fontSize: 13, fontWeight: 700, color: "#6f6a61", textAlign: "center" }}>
         {size.label} · insert included
       </div>

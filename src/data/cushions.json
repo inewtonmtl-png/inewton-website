@@ -1,382 +1,432 @@
 [
- {
-  "handle": "red-fox-portrait-canvas-wall-art",
-  "name": "Red Fox Portrait",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN100_front.jpg?v=1791677914",
-  "category": "Animals",
-  "cutout": "/tees/red-fox-portrait-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "three-tabby-cats-canvas-wall-art",
-  "name": "Three Tabby Cats",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN118_front.jpg?v=1791125147",
-  "category": "Animals",
-  "cutout": "/cushion-cutouts/three-tabby-cats-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "pink-lily-canvas-wall-art",
-  "name": "Pink Lily",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN209_front.jpg?v=1791097227",
-  "category": "Floral",
-  "cutout": "/cushion-cutouts/pink-lily-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "starry-night-sky-canvas-wall-art",
-  "name": "Starry Night Sky",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN123_front.jpg?v=1791095895",
-  "category": "Nature",
-  "mode": "fullbleed"
- },
- {
-  "handle": "african-elephant-canvas-wall-art",
-  "name": "African Elephant",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN585_front.jpg?v=1791115422",
-  "category": "Animals",
-  "cutout": "/tees/african-elephant-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "angry-panda-canvas-wall-art",
-  "name": "Angry Panda",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN161_front.jpg?v=1791096651",
-  "category": "Animals",
-  "cutout": "/tees/angry-panda-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "armored-war-horse-canvas-wall-art",
-  "name": "Armored War Horse",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN632_front.jpg?v=1791135165",
-  "category": "Animals",
-  "cutout": "/tees/armored-war-horse-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "baby-elephant-with-balloons-canvas-wall-art",
-  "name": "Baby Elephant with Balloons",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1086_front.jpg?v=1792021310",
-  "category": "Animals",
-  "cutout": "/tees/baby-elephant-with-balloons-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "baby-monkey-canvas-wall-art",
-  "name": "Baby Monkey",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN318_front.jpg?v=1791126847",
-  "category": "Animals",
-  "cutout": "/tees/baby-monkey-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "baby-parrot-canvas-wall-art",
-  "name": "Baby Parrot",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN701_front.jpg?v=1791129593",
-  "category": "Animals",
-  "cutout": "/tees/baby-parrot-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "baby-sea-turtle-canvas-wall-art",
-  "name": "Baby Sea Turtle",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN292_front.jpg?v=1791121862",
-  "category": "Animals",
-  "cutout": "/tees/baby-sea-turtle-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "bald-eagle-soaring-canvas-wall-art",
-  "name": "Bald Eagle Soaring",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN310_front.jpg?v=1791126825",
-  "category": "Animals",
-  "cutout": "/tees/bald-eagle-soaring-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "barn-owl-canvas-wall-art",
-  "name": "Barn Owl",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN128_front.jpg?v=1791130678",
-  "category": "Animals",
-  "cutout": "/tees/barn-owl-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "bear-family-canvas-wall-art",
-  "name": "Bear Family",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1046_front.jpg?v=1792018540",
-  "category": "Animals",
-  "cutout": "/tees/bear-family-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "bee-flower-macro-canvas-wall-art",
-  "name": "Bee Flower Macro",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN417_front.jpg?v=1791114231",
-  "category": "Animals",
-  "cutout": "/tees/bee-flower-macro-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "black-horse-canvas-wall-art",
-  "name": "Black Horse",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN489_front.jpg?v=1791114731",
-  "category": "Animals",
-  "cutout": "/tees/black-horse-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "black-panther-canvas-wall-art",
-  "name": "Black Panther",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN403_front.jpg?v=1791122312",
-  "category": "Animals",
-  "cutout": "/tees/black-panther-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "butterfly-canvas-wall-art",
-  "name": "Butterfly",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN223_front.jpg?v=1791130981",
-  "category": "Animals",
-  "cutout": "/tees/butterfly-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "calico-cat-canvas-wall-art",
-  "name": "Calico Cat",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN522_front.jpg?v=1791114996",
-  "category": "Animals",
-  "cutout": "/tees/calico-cat-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "clownfish-canvas-wall-art",
-  "name": "Clownfish",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN116_front.jpg?v=1791112290",
-  "category": "Animals",
-  "cutout": "/tees/clownfish-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "green-parrots-canvas-wall-art",
-  "name": "Green Parrots",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN477_front.jpg?v=1791127478",
-  "category": "Animals",
-  "cutout": "/tees/green-parrots-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "cute-puppy-canvas-wall-art",
-  "name": "Cute Puppy",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN408_front.jpg?v=1791132544",
-  "category": "Animals",
-  "cutout": "/tees/cute-puppy-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "deer-herd-canvas-wall-art",
-  "name": "Deer Herd",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN704_front.jpg?v=1791135309",
-  "category": "Animals",
-  "cutout": "/tees/deer-herd-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "elephant-family-canvas-wall-art",
-  "name": "Elephant Family",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1045_front.jpg?v=1792018493",
-  "category": "Animals",
-  "cutout": "/tees/elephant-family-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "fluffy-sheep-canvas-wall-art",
-  "name": "Fluffy Sheep",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1029_front.jpg?v=1792017640",
-  "category": "Animals",
-  "cutout": "/tees/fluffy-sheep-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "butterflies-wildflowers-canvas-wall-art",
-  "name": "Butterflies Wildflowers",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN401_front.jpg?v=1791114114",
-  "category": "Animals",
-  "mode": "fullbleed"
- },
- {
-  "handle": "sunflower-garden-canvas-wall-art",
-  "name": "Sunflower Garden",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN827_front.jpg?v=1790996021",
-  "category": "Floral",
-  "mode": "fullbleed"
- },
- {
-  "handle": "red-poppies-canvas-wall-art",
-  "name": "Red Poppies",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN413_front.jpg?v=1791127262",
-  "category": "Floral",
-  "mode": "fullbleed"
- },
- {
-  "handle": "blush-peonies-bouquet-canvas-wall-art",
-  "name": "Blush Peonies Bouquet",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN960_front.jpg?v=1791388139",
-  "category": "Floral",
-  "cutout": "/cushion-cutouts/blush-peonies-bouquet-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "monstera-tropical-canvas-wall-art",
-  "name": "Monstera Tropical",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN965_front.jpg?v=1791388281",
-  "category": "Floral",
-  "cutout": "/cushion-cutouts/monstera-tropical-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "lavender-provence-canvas-wall-art",
-  "name": "Lavender Provence",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN957_front.jpg?v=1791388052",
-  "category": "Floral",
-  "mode": "fullbleed"
- },
- {
-  "handle": "cherry-blossom-birds-canvas-wall-art",
-  "name": "Cherry Blossom Birds",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN967_front.jpg?v=1791388335",
-  "category": "Floral",
-  "mode": "fullbleed"
- },
- {
-  "handle": "heritage-rose-botanical-canvas-wall-art",
-  "name": "Heritage Rose Botanical",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1032_front.jpg?v=1792018322",
-  "category": "Floral",
-  "cutout": "/cushion-cutouts/heritage-rose-botanical-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "white-orchid-canvas-wall-art",
-  "name": "White Orchid",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN962_front.jpg?v=1791388194",
-  "category": "Floral",
-  "cutout": "/cushion-cutouts/white-orchid-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "tulip-field-rows-canvas-wall-art",
-  "name": "Tulip Field Rows",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN966_front.jpg?v=1791388308",
-  "category": "Floral",
-  "mode": "fullbleed"
- },
- {
-  "handle": "colorful-mandala-canvas-wall-art",
-  "name": "Colorful Mandala",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN181_front.jpg?v=1791112676",
-  "category": "Abstract & Mandala",
-  "cutout": "/cushion-cutouts/colorful-mandala-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "rangoli-mandala-canvas-wall-art",
-  "name": "Rangoli Mandala",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN995_front.jpg?v=1791993578",
-  "category": "Abstract & Mandala",
-  "mode": "fullbleed"
- },
- {
-  "handle": "quilled-paper-mandala-canvas-wall-art",
-  "name": "Quilled Paper Mandala",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN635_front.jpg?v=1791123843",
-  "category": "Abstract & Mandala",
-  "mode": "fullbleed"
- },
- {
-  "handle": "wooden-kaleidoscope-canvas-wall-art",
-  "name": "Wooden Kaleidoscope",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN450_front.jpg?v=1791114478",
-  "category": "Abstract & Mandala",
-  "mode": "fullbleed"
- },
- {
-  "handle": "kaleidoscope-canvas-wall-art",
-  "name": "Kaleidoscope",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN206_front.jpg?v=1791126518",
-  "category": "Abstract & Mandala",
-  "mode": "fullbleed"
- },
- {
-  "handle": "botanical-kaleidoscope-canvas-wall-art",
-  "name": "Botanical Kaleidoscope",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN596_front.jpg?v=1791123656",
-  "category": "Abstract & Mandala",
-  "mode": "fullbleed"
- },
- {
-  "handle": "colorful-abstract-feather-canvas-wall-art",
-  "name": "Colorful Abstract Feather",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN442_front.jpg?v=1791114423",
-  "category": "Abstract & Mandala",
-  "mode": "fullbleed"
- },
- {
-  "handle": "geometric-kaleidoscope-canvas-wall-art",
-  "name": "Geometric Kaleidoscope",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN594_front.jpg?v=1791115500",
-  "category": "Abstract & Mandala",
-  "mode": "fullbleed"
- },
- {
-  "handle": "sunset-mountain-orange-peak-canvas-wall-art",
-  "name": "Sunset Mountain",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/989_front.jpg?v=1791690889",
-  "category": "Nature",
-  "mode": "fullbleed"
- },
- {
-  "handle": "cozy-cabin-christmas-village-canvas-wall-art",
-  "name": "Cozy Cabin Christmas Village",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1007_front.jpg?v=1792016878",
-  "category": "Nature",
-  "mode": "fullbleed"
- },
- {
-  "handle": "autumn-mountain-lake-canvas-wall-art",
-  "name": "Autumn Mountain Lake",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN999_front.jpg?v=1792016888",
-  "category": "Nature",
-  "mode": "fullbleed"
- },
- {
-  "handle": "misty-mountain-lake-canvas-wall-art",
-  "name": "Misty Mountain Lake",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN948_front.jpg?v=1791387800",
-  "category": "Nature",
-  "mode": "fullbleed"
- },
- {
-  "handle": "ocean-wave-canvas-wall-art-in176",
-  "name": "Ocean Wave",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN176_front.jpg?v=1791130859",
-  "category": "Nature",
-  "mode": "fullbleed"
- },
- {
-  "handle": "cherry-blossom-branch-canvas-wall-art",
-  "name": "Cherry Blossom Branch",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN043_front.jpg?v=1791094689",
-  "category": "Nature",
-  "cutout": "/cushion-cutouts/cherry-blossom-branch-canvas-wall-art.svg",
-  "mode": "subject"
- },
- {
-  "handle": "autumn-forest-canvas-wall-art",
-  "name": "Autumn Forest",
-  "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN219_front.jpg?v=1791120133",
-  "category": "Nature",
-  "mode": "fullbleed"
- }
+  {
+    "handle": "red-fox-portrait-canvas-wall-art",
+    "name": "Red Fox Portrait",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN100_front.jpg?v=1791677914",
+    "category": "Animals",
+    "cutout": "/tees/red-fox-portrait-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/red-fox-portrait-canvas-wall-art.svg"
+  },
+  {
+    "handle": "three-tabby-cats-canvas-wall-art",
+    "name": "Three Tabby Cats",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN118_front.jpg?v=1791125147",
+    "category": "Animals",
+    "cutout": "/cushion-cutouts/three-tabby-cats-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/three-tabby-cats-canvas-wall-art.svg"
+  },
+  {
+    "handle": "pink-lily-canvas-wall-art",
+    "name": "Pink Lily",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN209_front.jpg?v=1791097227",
+    "category": "Floral",
+    "cutout": "/cushion-cutouts/pink-lily-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/pink-lily-canvas-wall-art.svg"
+  },
+  {
+    "handle": "starry-night-sky-canvas-wall-art",
+    "name": "Starry Night Sky",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN123_front.jpg?v=1791095895",
+    "category": "Nature",
+    "mode": "fullbleed",
+    "scene": "/cushion-scenes/starry-night-sky-canvas-wall-art.svg"
+  },
+  {
+    "handle": "african-elephant-canvas-wall-art",
+    "name": "African Elephant",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN585_front.jpg?v=1791115422",
+    "category": "Animals",
+    "cutout": "/tees/african-elephant-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/african-elephant-canvas-wall-art.svg"
+  },
+  {
+    "handle": "angry-panda-canvas-wall-art",
+    "name": "Angry Panda",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN161_front.jpg?v=1791096651",
+    "category": "Animals",
+    "cutout": "/tees/angry-panda-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/angry-panda-canvas-wall-art.svg"
+  },
+  {
+    "handle": "armored-war-horse-canvas-wall-art",
+    "name": "Armored War Horse",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN632_front.jpg?v=1791135165",
+    "category": "Animals",
+    "cutout": "/tees/armored-war-horse-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/armored-war-horse-canvas-wall-art.svg"
+  },
+  {
+    "handle": "baby-elephant-with-balloons-canvas-wall-art",
+    "name": "Baby Elephant with Balloons",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1086_front.jpg?v=1792021310",
+    "category": "Animals",
+    "cutout": "/tees/baby-elephant-with-balloons-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/baby-elephant-with-balloons-canvas-wall-art.svg"
+  },
+  {
+    "handle": "baby-monkey-canvas-wall-art",
+    "name": "Baby Monkey",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN318_front.jpg?v=1791126847",
+    "category": "Animals",
+    "cutout": "/tees/baby-monkey-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/baby-monkey-canvas-wall-art.svg"
+  },
+  {
+    "handle": "baby-parrot-canvas-wall-art",
+    "name": "Baby Parrot",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN701_front.jpg?v=1791129593",
+    "category": "Animals",
+    "cutout": "/tees/baby-parrot-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/baby-parrot-canvas-wall-art.svg"
+  },
+  {
+    "handle": "baby-sea-turtle-canvas-wall-art",
+    "name": "Baby Sea Turtle",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN292_front.jpg?v=1791121862",
+    "category": "Animals",
+    "cutout": "/tees/baby-sea-turtle-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/baby-sea-turtle-canvas-wall-art.svg"
+  },
+  {
+    "handle": "bald-eagle-soaring-canvas-wall-art",
+    "name": "Bald Eagle Soaring",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN310_front.jpg?v=1791126825",
+    "category": "Animals",
+    "cutout": "/tees/bald-eagle-soaring-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/bald-eagle-soaring-canvas-wall-art.svg"
+  },
+  {
+    "handle": "barn-owl-canvas-wall-art",
+    "name": "Barn Owl",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN128_front.jpg?v=1791130678",
+    "category": "Animals",
+    "cutout": "/tees/barn-owl-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/barn-owl-canvas-wall-art.svg"
+  },
+  {
+    "handle": "bear-family-canvas-wall-art",
+    "name": "Bear Family",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1046_front.jpg?v=1792018540",
+    "category": "Animals",
+    "cutout": "/tees/bear-family-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/bear-family-canvas-wall-art.svg"
+  },
+  {
+    "handle": "bee-flower-macro-canvas-wall-art",
+    "name": "Bee Flower Macro",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN417_front.jpg?v=1791114231",
+    "category": "Animals",
+    "cutout": "/tees/bee-flower-macro-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/bee-flower-macro-canvas-wall-art.svg"
+  },
+  {
+    "handle": "black-horse-canvas-wall-art",
+    "name": "Black Horse",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN489_front.jpg?v=1791114731",
+    "category": "Animals",
+    "cutout": "/tees/black-horse-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/black-horse-canvas-wall-art.svg"
+  },
+  {
+    "handle": "black-panther-canvas-wall-art",
+    "name": "Black Panther",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN403_front.jpg?v=1791122312",
+    "category": "Animals",
+    "cutout": "/tees/black-panther-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/black-panther-canvas-wall-art.svg"
+  },
+  {
+    "handle": "butterfly-canvas-wall-art",
+    "name": "Butterfly",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN223_front.jpg?v=1791130981",
+    "category": "Animals",
+    "cutout": "/tees/butterfly-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/butterfly-canvas-wall-art.svg"
+  },
+  {
+    "handle": "calico-cat-canvas-wall-art",
+    "name": "Calico Cat",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN522_front.jpg?v=1791114996",
+    "category": "Animals",
+    "cutout": "/tees/calico-cat-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/calico-cat-canvas-wall-art.svg"
+  },
+  {
+    "handle": "clownfish-canvas-wall-art",
+    "name": "Clownfish",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN116_front.jpg?v=1791112290",
+    "category": "Animals",
+    "cutout": "/tees/clownfish-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/clownfish-canvas-wall-art.svg"
+  },
+  {
+    "handle": "green-parrots-canvas-wall-art",
+    "name": "Green Parrots",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN477_front.jpg?v=1791127478",
+    "category": "Animals",
+    "cutout": "/tees/green-parrots-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/green-parrots-canvas-wall-art.svg"
+  },
+  {
+    "handle": "cute-puppy-canvas-wall-art",
+    "name": "Cute Puppy",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN408_front.jpg?v=1791132544",
+    "category": "Animals",
+    "cutout": "/tees/cute-puppy-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/cute-puppy-canvas-wall-art.svg"
+  },
+  {
+    "handle": "deer-herd-canvas-wall-art",
+    "name": "Deer Herd",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN704_front.jpg?v=1791135309",
+    "category": "Animals",
+    "cutout": "/tees/deer-herd-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/deer-herd-canvas-wall-art.svg"
+  },
+  {
+    "handle": "elephant-family-canvas-wall-art",
+    "name": "Elephant Family",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1045_front.jpg?v=1792018493",
+    "category": "Animals",
+    "cutout": "/tees/elephant-family-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/elephant-family-canvas-wall-art.svg"
+  },
+  {
+    "handle": "fluffy-sheep-canvas-wall-art",
+    "name": "Fluffy Sheep",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1029_front.jpg?v=1792017640",
+    "category": "Animals",
+    "cutout": "/tees/fluffy-sheep-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/fluffy-sheep-canvas-wall-art.svg"
+  },
+  {
+    "handle": "butterflies-wildflowers-canvas-wall-art",
+    "name": "Butterflies Wildflowers",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN401_front.jpg?v=1791114114",
+    "category": "Animals",
+    "mode": "fullbleed",
+    "scene": "/cushion-scenes/butterflies-wildflowers-canvas-wall-art.svg"
+  },
+  {
+    "handle": "sunflower-garden-canvas-wall-art",
+    "name": "Sunflower Garden",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN827_front.jpg?v=1790996021",
+    "category": "Floral",
+    "mode": "fullbleed",
+    "scene": "/cushion-scenes/sunflower-garden-canvas-wall-art.svg"
+  },
+  {
+    "handle": "red-poppies-canvas-wall-art",
+    "name": "Red Poppies",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN413_front.jpg?v=1791127262",
+    "category": "Floral",
+    "mode": "fullbleed",
+    "scene": "/cushion-scenes/red-poppies-canvas-wall-art.svg"
+  },
+  {
+    "handle": "blush-peonies-bouquet-canvas-wall-art",
+    "name": "Blush Peonies Bouquet",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN960_front.jpg?v=1791388139",
+    "category": "Floral",
+    "cutout": "/cushion-cutouts/blush-peonies-bouquet-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/blush-peonies-bouquet-canvas-wall-art.svg"
+  },
+  {
+    "handle": "monstera-tropical-canvas-wall-art",
+    "name": "Monstera Tropical",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN965_front.jpg?v=1791388281",
+    "category": "Floral",
+    "cutout": "/cushion-cutouts/monstera-tropical-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/monstera-tropical-canvas-wall-art.svg"
+  },
+  {
+    "handle": "lavender-provence-canvas-wall-art",
+    "name": "Lavender Provence",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN957_front.jpg?v=1791388052",
+    "category": "Floral",
+    "mode": "fullbleed",
+    "scene": "/cushion-scenes/lavender-provence-canvas-wall-art.svg"
+  },
+  {
+    "handle": "cherry-blossom-birds-canvas-wall-art",
+    "name": "Cherry Blossom Birds",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN967_front.jpg?v=1791388335",
+    "category": "Floral",
+    "mode": "fullbleed",
+    "scene": "/cushion-scenes/cherry-blossom-birds-canvas-wall-art.svg"
+  },
+  {
+    "handle": "heritage-rose-botanical-canvas-wall-art",
+    "name": "Heritage Rose Botanical",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1032_front.jpg?v=1792018322",
+    "category": "Floral",
+    "cutout": "/cushion-cutouts/heritage-rose-botanical-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/heritage-rose-botanical-canvas-wall-art.svg"
+  },
+  {
+    "handle": "white-orchid-canvas-wall-art",
+    "name": "White Orchid",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN962_front.jpg?v=1791388194",
+    "category": "Floral",
+    "cutout": "/cushion-cutouts/white-orchid-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/white-orchid-canvas-wall-art.svg"
+  },
+  {
+    "handle": "tulip-field-rows-canvas-wall-art",
+    "name": "Tulip Field Rows",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN966_front.jpg?v=1791388308",
+    "category": "Floral",
+    "mode": "fullbleed",
+    "scene": "/cushion-scenes/tulip-field-rows-canvas-wall-art.svg"
+  },
+  {
+    "handle": "colorful-mandala-canvas-wall-art",
+    "name": "Colorful Mandala",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN181_front.jpg?v=1791112676",
+    "category": "Abstract & Mandala",
+    "cutout": "/cushion-cutouts/colorful-mandala-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/colorful-mandala-canvas-wall-art.svg"
+  },
+  {
+    "handle": "rangoli-mandala-canvas-wall-art",
+    "name": "Rangoli Mandala",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN995_front.jpg?v=1791993578",
+    "category": "Abstract & Mandala",
+    "mode": "fullbleed",
+    "scene": "/cushion-scenes/rangoli-mandala-canvas-wall-art.svg"
+  },
+  {
+    "handle": "quilled-paper-mandala-canvas-wall-art",
+    "name": "Quilled Paper Mandala",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN635_front.jpg?v=1791123843",
+    "category": "Abstract & Mandala",
+    "mode": "fullbleed",
+    "scene": "/cushion-scenes/quilled-paper-mandala-canvas-wall-art.svg"
+  },
+  {
+    "handle": "wooden-kaleidoscope-canvas-wall-art",
+    "name": "Wooden Kaleidoscope",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN450_front.jpg?v=1791114478",
+    "category": "Abstract & Mandala",
+    "mode": "fullbleed",
+    "scene": "/cushion-scenes/wooden-kaleidoscope-canvas-wall-art.svg"
+  },
+  {
+    "handle": "kaleidoscope-canvas-wall-art",
+    "name": "Kaleidoscope",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN206_front.jpg?v=1791126518",
+    "category": "Abstract & Mandala",
+    "mode": "fullbleed",
+    "scene": "/cushion-scenes/kaleidoscope-canvas-wall-art.svg"
+  },
+  {
+    "handle": "botanical-kaleidoscope-canvas-wall-art",
+    "name": "Botanical Kaleidoscope",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN596_front.jpg?v=1791123656",
+    "category": "Abstract & Mandala",
+    "mode": "fullbleed",
+    "scene": "/cushion-scenes/botanical-kaleidoscope-canvas-wall-art.svg"
+  },
+  {
+    "handle": "colorful-abstract-feather-canvas-wall-art",
+    "name": "Colorful Abstract Feather",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN442_front.jpg?v=1791114423",
+    "category": "Abstract & Mandala",
+    "mode": "fullbleed",
+    "scene": "/cushion-scenes/colorful-abstract-feather-canvas-wall-art.svg"
+  },
+  {
+    "handle": "geometric-kaleidoscope-canvas-wall-art",
+    "name": "Geometric Kaleidoscope",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN594_front.jpg?v=1791115500",
+    "category": "Abstract & Mandala",
+    "mode": "fullbleed",
+    "scene": "/cushion-scenes/geometric-kaleidoscope-canvas-wall-art.svg"
+  },
+  {
+    "handle": "sunset-mountain-orange-peak-canvas-wall-art",
+    "name": "Sunset Mountain",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/989_front.jpg?v=1791690889",
+    "category": "Nature",
+    "mode": "fullbleed",
+    "scene": "/cushion-scenes/sunset-mountain-orange-peak-canvas-wall-art.svg"
+  },
+  {
+    "handle": "cozy-cabin-christmas-village-canvas-wall-art",
+    "name": "Cozy Cabin Christmas Village",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN1007_front.jpg?v=1792016878",
+    "category": "Nature",
+    "mode": "fullbleed",
+    "scene": "/cushion-scenes/cozy-cabin-christmas-village-canvas-wall-art.svg"
+  },
+  {
+    "handle": "autumn-mountain-lake-canvas-wall-art",
+    "name": "Autumn Mountain Lake",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN999_front.jpg?v=1792016888",
+    "category": "Nature",
+    "mode": "fullbleed",
+    "scene": "/cushion-scenes/autumn-mountain-lake-canvas-wall-art.svg"
+  },
+  {
+    "handle": "misty-mountain-lake-canvas-wall-art",
+    "name": "Misty Mountain Lake",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN948_front.jpg?v=1791387800",
+    "category": "Nature",
+    "mode": "fullbleed",
+    "scene": "/cushion-scenes/misty-mountain-lake-canvas-wall-art.svg"
+  },
+  {
+    "handle": "ocean-wave-canvas-wall-art-in176",
+    "name": "Ocean Wave",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN176_front.jpg?v=1791130859",
+    "category": "Nature",
+    "mode": "fullbleed",
+    "scene": "/cushion-scenes/ocean-wave-canvas-wall-art-in176.svg"
+  },
+  {
+    "handle": "cherry-blossom-branch-canvas-wall-art",
+    "name": "Cherry Blossom Branch",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN043_front.jpg?v=1791094689",
+    "category": "Nature",
+    "cutout": "/cushion-cutouts/cherry-blossom-branch-canvas-wall-art.svg",
+    "mode": "subject",
+    "scene": "/cushion-scenes/cherry-blossom-branch-canvas-wall-art.svg"
+  },
+  {
+    "handle": "autumn-forest-canvas-wall-art",
+    "name": "Autumn Forest",
+    "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN219_front.jpg?v=1791120133",
+    "category": "Nature",
+    "mode": "fullbleed",
+    "scene": "/cushion-scenes/autumn-forest-canvas-wall-art.svg"
+  }
 ]
