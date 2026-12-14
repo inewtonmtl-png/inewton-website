@@ -2,8 +2,9 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import ProfessionalMockup from "@/components/ProfessionalMockup";
 
-export type Tee = { handle: string; name: string; image: string; category: string };
+export type Tee = { handle: string; name: string; image: string; category: string; artwork?: string };
 
 export const TEE_COLORS = [
   { name: "Black", hex: "#161616" },
@@ -25,60 +26,12 @@ export function TeeMockup({
   large?: boolean;
 }) {
   return (
-    <div
-      style={{
-        position: "relative",
-        background: "linear-gradient(180deg,#f0e9da,#f7f2e7)",
-        borderRadius: 14,
-        padding: large ? "26px 10px 14px" : "16px 8px 8px",
-        textAlign: "center",
-      }}
-    >
-      <span
-        style={{
-          position: "absolute",
-          top: 10,
-          left: 10,
-          background: "#b03a2e",
-          color: "#fff",
-          fontSize: 10,
-          fontWeight: 800,
-          letterSpacing: ".07em",
-          borderRadius: 99,
-          padding: "3px 9px",
-          zIndex: 2,
-        }}
-      >
-        COMING SOON
-      </span>
-      <div style={{ position: "relative", display: "inline-block", width: large ? "min(340px,84vw)" : "100%", maxWidth: large ? undefined : 230 }}>
-        <svg viewBox="0 0 200 200" style={{ width: "100%", height: "auto", display: "block", filter: "drop-shadow(0 14px 22px rgba(0,0,0,.3))" }} aria-hidden>
-          <path
-            d="M70 18 L40 30 L14 66 L44 80 L44 182 L156 182 L156 80 L186 66 L160 30 L130 18 Q100 36 70 18 Z"
-            fill={colorHex}
-            stroke="rgba(0,0,0,.25)"
-            strokeWidth="2"
-          />
-          <path d="M70 18 Q100 36 130 18 Q100 28 70 18" fill="rgba(0,0,0,.18)" />
-        </svg>
-        {/* Artwork printed center chest — artwork only, true portrait ratio */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={tee.image}
-          alt={`${tee.name} artwork on T-shirt`}
-          loading="lazy"
-          style={{
-            position: "absolute",
-            left: "50%",
-            top: "27%",
-            transform: "translateX(-50%)",
-            width: "52%",
-            maxHeight: "62%",
-            objectFit: "contain",
-          }}
-        />
-      </div>
-    </div>
+    <ProfessionalMockup
+      artwork={tee.artwork || tee.image}
+      printImage={tee.image}
+      name={tee.name}
+      shirtColorHex={colorHex}
+    />
   );
 }
 

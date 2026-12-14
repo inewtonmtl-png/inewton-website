@@ -5,6 +5,8 @@ import { Price } from "@/lib/currency";
 import ProductCard from "@/components/ProductCard";
 import { CushionMockup, type Cushion } from "@/components/Cushions";
 import cushionsData from "@/data/cushions.json";
+import { TeeMockup, type Tee } from "@/components/Tshirts";
+import teesData from "@/data/tshirts.json";
 
 export default function HomePage() {
   const home = getHomeData();
@@ -62,25 +64,23 @@ export default function HomePage() {
           chest, no background. Logo and size inside the neck. Black, White, Navy, Heather Grey
           and Maroon, XS to 3XL, from $34.99 CAD.
         </p>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 16 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 16 }}>
           {[
-            { name: "Red Fox Portrait", img: "/tees/red-fox-portrait-canvas-wall-art.svg", color: "#161616", handle: "red-fox-portrait-canvas-wall-art" },
-            { name: "African Elephant", img: "/tees/african-elephant-canvas-wall-art.svg", color: "#5e1f24", handle: "african-elephant-canvas-wall-art" },
-            { name: "Angry Panda", img: "/tees/angry-panda-canvas-wall-art.svg", color: "#1d2a4a", handle: "angry-panda-canvas-wall-art" },
-            { name: "Armored War Horse", img: "/tees/armored-war-horse-canvas-wall-art.svg", color: "#f7f7f7", handle: "armored-war-horse-canvas-wall-art" },
-          ].map((t) => (
-            <Link key={t.handle} href={`/tshirts/${t.handle}`} style={{ textDecoration: "none", color: "inherit", border: "1px solid var(--line)", borderRadius: 16, padding: 16, background: "#fff", textAlign: "center" }}>
-              <div style={{ position: "relative", display: "inline-block", width: "100%", maxWidth: 210 }}>
-                <svg viewBox="0 0 200 200" style={{ width: "100%", height: "auto", display: "block", filter: "drop-shadow(0 12px 20px rgba(0,0,0,.28))" }} aria-hidden>
-                  <path d="M70 18 L40 30 L14 66 L44 80 L44 182 L156 182 L156 80 L186 66 L160 30 L130 18 Q100 36 70 18 Z" fill={t.color} stroke="rgba(0,0,0,.25)" strokeWidth="2" />
-                  <path d="M70 18 Q100 36 130 18 Q100 28 70 18" fill="rgba(0,0,0,.18)" />
-                </svg>
-                <Image src={t.img} alt={`${t.name} T-shirt`} width={240} height={400} loading="lazy" style={{ position: "absolute", left: "50%", top: "27%", transform: "translateX(-50%)", width: "52%", height: "auto", maxHeight: "62%", objectFit: "contain" }} />
-              </div>
-              <div style={{ fontWeight: 800, marginTop: 10 }}>{t.name} T-Shirt</div>
-              <div style={{ fontSize: 13, color: "#6f6a61" }}>XS–3XL · 5 colors · from $34.99 CAD</div>
-            </Link>
-          ))}
+            { handle: "red-fox-portrait-canvas-wall-art", color: "#161616" },
+            { handle: "african-elephant-canvas-wall-art", color: "#5e1f24" },
+            { handle: "angry-panda-canvas-wall-art", color: "#1d2a4a" },
+            { handle: "armored-war-horse-canvas-wall-art", color: "#f7f7f7" },
+          ].map((pick) => {
+            const tee = (teesData as Tee[]).find((t) => t.handle === pick.handle);
+            if (!tee) return null;
+            return (
+              <Link key={tee.handle} href={`/tshirts/${tee.handle}`} style={{ textDecoration: "none", color: "inherit", border: "1px solid var(--line)", borderRadius: 16, padding: 12, background: "#fff", textAlign: "center" }}>
+                <TeeMockup tee={tee} colorHex={pick.color} />
+                <div style={{ fontWeight: 800, marginTop: 10 }}>{tee.name} T-Shirt</div>
+                <div style={{ fontSize: 13, color: "#6f6a61" }}>XS–3XL · 5 colors · from $34.99 CAD</div>
+              </Link>
+            );
+          })}
         </div>
         <p style={{ marginTop: 18 }}>
           <Link href="/tshirts" className="btn btn-gold">Preview all 100 T-shirt designs</Link>
@@ -100,7 +100,7 @@ export default function HomePage() {
           Only two sizes: 16 × 16 in for $44.99 CAD and 18 × 18 in for $49.99 CAD.
           Match your canvas on the wall with a cushion on the sofa.
         </p>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 16 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 16 }}>
           {(cushionsData as Cushion[]).slice(0, 4).map((c) => (
             <Link key={c.handle} href={`/cushions/${c.handle}`} style={{ textDecoration: "none", color: "inherit", border: "1px solid var(--line)", borderRadius: 16, padding: 12, background: "#fff", textAlign: "center" }}>
               <CushionMockup cushion={c} size={{ label: "18 × 18 in", inches: 18, price: 49.99 }} />

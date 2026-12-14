@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import ProfessionalMockup from "@/components/ProfessionalMockup";
 
 export type Cushion = { handle: string; name: string; image: string; category: string };
 
@@ -21,79 +22,15 @@ export function CushionMockup({
   size: CushionSize;
   large?: boolean;
 }) {
-  const scale = size.inches === 18 ? 92 : 82;
   return (
-    <div
-      style={{
-        position: "relative",
-        background: "linear-gradient(180deg,#efe8da 0%,#f7f2e7 58%,#ddd2bf 58.2%,#e7dcc8 100%)",
-        borderRadius: 14,
-        padding: large ? "34px 18px 30px" : "22px 14px 20px",
-        textAlign: "center",
-        overflow: "hidden",
-      }}
-    >
-      <span
-        style={{
-          position: "absolute",
-          top: 10,
-          left: 10,
-          background: "#b03a2e",
-          color: "#fff",
-          fontSize: 10,
-          fontWeight: 800,
-          letterSpacing: ".07em",
-          borderRadius: 99,
-          padding: "3px 9px",
-          zIndex: 3,
-        }}
-      >
-        COMING SOON
-      </span>
-      <div
-        style={{
-          position: "relative",
-          width: large ? `min(${size.inches === 18 ? 430 : 382}px,${scale}vw)` : `${scale}%`,
-          maxWidth: large ? undefined : 250,
-          margin: "0 auto",
-          aspectRatio: "1",
-          borderRadius: "15%",
-          overflow: "hidden",
-          transform: "rotate(-1deg)",
-          boxShadow: "0 20px 34px rgba(60,45,30,.34), inset 0 0 0 1px rgba(0,0,0,.14)",
-          background: "#e8e2d4",
-        }}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={cushion.image}
-          alt={`${cushion.name} cushion, ${size.label}`}
-          loading="lazy"
-          style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-        />
-        <div
-          aria-hidden
-          style={{
-            position: "absolute",
-            inset: "4.5%",
-            borderRadius: "13%",
-            border: "2px solid rgba(255,255,255,.55)",
-            boxShadow: "inset 0 0 24px rgba(0,0,0,.20), 0 0 0 1px rgba(0,0,0,.10)",
-            pointerEvents: "none",
-          }}
-        />
-        <div
-          aria-hidden
-          style={{
-            position: "absolute",
-            inset: 0,
-            background:
-              "radial-gradient(circle at 50% 42%, rgba(255,255,255,.16), rgba(255,255,255,0) 48%, rgba(0,0,0,.16) 100%)",
-            pointerEvents: "none",
-          }}
-        />
-      </div>
-      <div style={{ marginTop: 12, fontSize: 13, fontWeight: 700, color: "#6f6a61" }}>
+    <div>
+      <ProfessionalMockup
+        artwork={cushion.image}
+        maskPrint
+        name={cushion.name}
+        cushionScale={size.inches === 18 ? 1 : 0.93}
+      />
+      <div style={{ marginTop: 10, fontSize: 13, fontWeight: 700, color: "#6f6a61", textAlign: "center" }}>
         {size.label} · insert included
       </div>
     </div>
