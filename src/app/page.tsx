@@ -3,6 +3,8 @@ import Link from "next/link";
 import { getAllProducts, getHomeData, getProduct } from "@/lib/catalog";
 import { Price } from "@/lib/currency";
 import ProductCard from "@/components/ProductCard";
+import { CushionMockup, type Cushion } from "@/components/Cushions";
+import cushionsData from "@/data/cushions.json";
 
 export default function HomePage() {
   const home = getHomeData();
@@ -82,6 +84,33 @@ export default function HomePage() {
         </div>
         <p style={{ marginTop: 18 }}>
           <Link href="/tshirts" className="btn btn-gold">Preview all 100 T-shirt designs</Link>
+        </p>
+      </section>
+
+
+      <section className="section">
+        <h2>
+          iNewton Cushions{" "}
+          <span style={{ background: "#b03a2e", color: "#fff", fontSize: 12, fontWeight: 800, letterSpacing: ".07em", borderRadius: 99, padding: "3px 11px", verticalAlign: "middle" }}>
+            COMING SOON
+          </span>
+        </h2>
+        <p className="sub">
+          50 favorite artworks on soft square cushions — insert included, hidden zipper.
+          Only two sizes: 16 × 16 in for $44.99 CAD and 18 × 18 in for $49.99 CAD.
+          Match your canvas on the wall with a cushion on the sofa.
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 16 }}>
+          {(cushionsData as Cushion[]).slice(0, 4).map((c) => (
+            <Link key={c.handle} href={`/cushions/${c.handle}`} style={{ textDecoration: "none", color: "inherit", border: "1px solid var(--line)", borderRadius: 16, padding: 12, background: "#fff", textAlign: "center" }}>
+              <CushionMockup cushion={c} size={{ label: "18 × 18 in", inches: 18, price: 49.99 }} />
+              <div style={{ fontWeight: 800, marginTop: 10 }}>{c.name} Cushion</div>
+              <div style={{ fontSize: 13, color: "#6f6a61" }}>16×16 · 18×18 in · from $44.99 CAD</div>
+            </Link>
+          ))}
+        </div>
+        <p style={{ marginTop: 18 }}>
+          <Link href="/cushions" className="btn btn-gold">Preview all 50 cushion designs</Link>
         </p>
       </section>
 

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllProducts } from "@/lib/catalog";
 import teesData from "@/data/tshirts.json";
+import cushionsData from "@/data/cushions.json";
 
 const BASE = "https://www.inewton.ca";
 const POLICY_PAGES = ["about", "faq", "shipping", "returns", "privacy", "terms", "contact"];
@@ -13,6 +14,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/tshirts`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     ...(teesData as { handle: string }[]).map((t) => ({
       url: `${BASE}/tshirts/${t.handle}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
+    })),
+    { url: `${BASE}/cushions`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
+    ...(cushionsData as { handle: string }[]).map((c) => ({
+      url: `${BASE}/cushions/${c.handle}`,
       lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.6,
