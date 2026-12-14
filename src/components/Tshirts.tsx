@@ -29,6 +29,8 @@ export function TeeMockup({
     <ProfessionalMockup
       artwork={tee.artwork || tee.image}
       printImage={tee.image}
+      cushionPrintImage={tee.image}
+      cushionMode="subject"
       name={tee.name}
       shirtColorHex={colorHex}
     />

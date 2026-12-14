@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import ProfessionalMockup from "@/components/ProfessionalMockup";
 
-export type Cushion = { handle: string; name: string; image: string; category: string };
+export type Cushion = { handle: string; name: string; image: string; category: string; cutout?: string; mode?: "subject" | "fullbleed" };
 
 export const CUSHION_SIZES = [
   { label: "16 × 16 in", inches: 16, price: 44.99 },
@@ -26,7 +26,10 @@ export function CushionMockup({
     <div>
       <ProfessionalMockup
         artwork={cushion.image}
-        maskPrint
+        printImage={cushion.cutout || cushion.image}
+        cushionPrintImage={cushion.cutout}
+        cushionMode={cushion.mode || "subject"}
+        maskPrint={!cushion.cutout}
         name={cushion.name}
         cushionScale={size.inches === 18 ? 1 : 0.93}
       />
