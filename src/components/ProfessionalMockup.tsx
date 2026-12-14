@@ -149,8 +149,8 @@ export default function ProfessionalMockup({
                 display: "block",
                 clipPath:
                   "polygon(5% 3%, 90% 0%, 99% 7%, 98% 90%, 91% 100%, 9% 98%, 0% 91%, 1% 13%)",
-                transform: "rotate(0.6deg) scale(1.14)",
-                opacity: 0.97,
+                transform: "rotate(0.6deg) scale(1.03)",
+                opacity: 0.95,
                 filter: "saturate(1.08) contrast(1.03)",
               }}
             />
@@ -168,10 +168,10 @@ export default function ProfessionalMockup({
             loading="lazy"
             style={{
               position: "absolute",
-              left: "9.8%",
-              top: "45.8%",
-              width: "24.4%",
-              height: "33%",
+              left: "11.2%",
+              top: "47.6%",
+              width: "21.6%",
+              height: "29.4%",
               objectFit: "contain",
               display: "block",
               transform: "rotate(-0.8deg)",
@@ -229,12 +229,12 @@ export default function ProfessionalMockup({
           ...(maskPrint
             ? {
                 WebkitMaskImage:
-                  "radial-gradient(ellipse 74% 74% at 50% 50%, black 58%, transparent 97%)",
+                  "radial-gradient(ellipse 96% 96% at 50% 50%, black 82%, transparent 99%)",
                 maskImage:
-                  "radial-gradient(ellipse 74% 74% at 50% 50%, black 58%, transparent 97%)",
+                  "radial-gradient(ellipse 96% 96% at 50% 50%, black 82%, transparent 99%)",
                 mixBlendMode: "multiply" as const,
-                filter: "brightness(1.12) saturate(1.05)",
-                opacity: 0.97,
+                filter: "brightness(1.06) saturate(1.3) contrast(1.06)",
+                opacity: 1,
               }
             : isLightShirt
             ? {
