@@ -140,10 +140,12 @@ export async function POST(req: Request) {
         ? { discounts: [{ coupon: await mysteryCouponId(stripe, mysteryPct) }] }
         : { allow_promotion_codes: true }),
       shipping_address_collection: { allowed_countries: ["CA", "US"] },
+      // Required "I agree to the Terms" checkbox. Terms/Privacy URLs were
+      // set in Stripe Dashboard Public details on 2026-12-19 (Isaac approved
+      // turning this on the same day). If those dashboard URLs are ever
+      // removed, session creation will error — restore them there first.
+      consent_collection: { terms_of_service: "required" },
       // Policy notice at the pay button (bilingual, links to full texts).
-      // Deliberately NOT consent_collection.terms_of_service: that checkbox
-      // requires a Terms URL in Stripe Dashboard public details and can
-      // error session creation if unset. Set it there, then enable required.
       custom_text: {
         submit: {
           message:
