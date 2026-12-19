@@ -4,7 +4,7 @@ import teesData from "@/data/tshirts.json";
 import cushionsData from "@/data/cushions.json";
 
 const BASE = "https://www.inewton.ca";
-const POLICY_PAGES = ["about", "faq", "shipping", "returns", "privacy", "terms", "contact"];
+const POLICY_PAGES = ["about", "faq", "shipping", "returns", "privacy", "terms", "cookies", "accessibility", "contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

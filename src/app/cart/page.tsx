@@ -149,6 +149,25 @@ export default function CartPage() {
           </>
         )}
         {error && <p style={{ color: "#a33", fontSize: 14 }}>{error}</p>}
+        <p style={{ fontSize: 12.5, color: "#6f6a61", maxWidth: 520, marginLeft: "auto", lineHeight: 1.55 }}>
+          By checking out you agree to our <Link href="/terms">Terms of Sale</Link>,{" "}
+          <Link href="/returns">Returns &amp; Refunds</Link> (30 days; damaged within
+          7 days with photo = free replacement), <Link href="/shipping">Shipping</Link>{" "}
+          (free at $75+ CAD of merchandise, otherwise $9.99; US duties may apply) and{" "}
+          <Link href="/privacy">Privacy Policy</Link>. Prices in CAD; applicable taxes,
+          if any, shown before payment.
+          <br />
+          <span lang="fr">
+            En passant la commande, vous acceptez nos{" "}
+            <Link href="/terms#fr">Conditions de vente</Link>, notre politique de{" "}
+            <Link href="/returns#fr">retours et remboursements</Link> (30 jours;
+            endommagé sous 7 jours avec photo = remplacement gratuit), d&apos;
+            <Link href="/shipping#fr">expédition</Link> (gratuite dès 75 $ CAD de
+            marchandises, sinon 9,99 $) et de{" "}
+            <Link href="/privacy#fr">confidentialité</Link>. Prix en CAD; taxes
+            applicables, s&apos;il y en a, affichées avant le paiement.
+          </span>
+        </p>
         <button className="btn btn-gold" onClick={checkout} disabled={busy} style={{ marginTop: 8 }}>
           {busy ? "Redirecting to Stripe…" : "Checkout with Stripe →"}
         </button>

@@ -1,32 +1,55 @@
 import type { Metadata } from "next";
+import PolicyPage, { CONTACT_EMAIL, type PolicyLang, type PolicySection } from "@/components/PolicyPage";
 
 export const metadata: Metadata = {
-  title: "Shipping — Free Over $75 | iNewton",
-  description: "iNewton ships canvas wall art from Montreal across Canada and the US. Free shipping over $75 CAD, otherwise $9.99.",
+  title: "Expédition — gratuite dès 75 $ / Shipping — Free at $75+ | iNewton",
+  description: "iNewton expédie depuis Montréal au Canada et aux États-Unis : gratuite dès 75 $ CAD de marchandises, sinon 9,99 $. Ships from Montreal across Canada and the US.",
   alternates: { canonical: "https://www.inewton.ca/shipping" },
+};
+const S = (h: string, ...p: string[]): PolicySection => ({ h, p });
+
+const fr: PolicyLang = {
+  label: "Français", id: "fr", title: "Politique d'expédition",
+  summary: "En résumé : expédition depuis Montréal au Canada et aux États-Unis, gratuite dès 75 $ CAD de marchandises, sinon 9,99 $ forfaitaires. Chaque toile est imprimée sur commande (quelques jours ouvrables) avant l'envoi avec suivi. Aucun ramassage local.",
+  sections: [
+    S("1. Zones desservies et mode de vente", "Nous expédions partout au Canada et aux États-Unis depuis Montréal, Québec. Vente par expédition seulement : aucun ramassage local et aucune salle d'exposition, même à Montréal. Nous n'expédions pas actuellement vers d'autres pays; une commande vers une adresse hors Canada/États-Unis sera annulée et remboursée."),
+    S("2. Frais d'expédition", "Gratuite lorsque le sous-total des marchandises atteint 75 $ CAD ou plus; sinon 9,99 $ CAD forfaitaires par commande, peu importe le nombre d'articles. Le seuil se calcule sur les marchandises avant taxes et avant l'application d'un code promotionnel à l'étape de paiement, tel qu'affiché dans votre panier; le montant exact figure toujours avant le paiement. Aucun frais caché de manutention ne s'ajoute.",
+      "Les taxes applicables, s'il y en a, sont affichées avant le paiement. Pour les États-Unis, des droits de douane ou frais d'importation peuvent s'ajouter à la livraison (section 7)."),
+    S("3. Production sur commande et délais", "Chaque toile est imprimée, tendue et emballée sur commande : prévoyez quelques jours ouvrables de production avant l'expédition, puis le délai de transit du transporteur selon votre région. La fenêtre de livraison estimée affichée sur la page produit et à la confirmation combine ces deux étapes. Ce sont des estimations de bonne foi, pas des garanties de date, sauf engagement écrit de notre part ou délai impératif prévu par la loi (au Québec, les règles des contrats à distance sur la livraison s'appliquent et vos recours légaux en cas de retard sont préservés).",
+      "Les fins de semaine et jours fériés, les périodes de pointe (fêtes), la météo, les grèves ou interruptions de transporteurs et les contrôles douaniers peuvent allonger les délais. Si un retard important est prévisible, nous vous écrirons; si nous ne pouvons pas livrer dans un délai raisonnable, vous pourrez annuler les articles non expédiés et être remboursé conformément à la loi. Pour une date précise (cadeau), commandez tôt et écrivez-nous : nous vous dirons honnêtement si c'est réaliste."),
+    S("4. Transporteurs, suivi et livraisons en plusieurs colis", "Nous choisissons le transporteur selon la taille, la destination et la fiabilité (services postaux ou messageries reconnues). Un numéro de suivi vous est envoyé par courriel dès l'expédition lorsque le service le fournit; les grandes tailles peuvent exiger une signature. Une commande de plusieurs toiles peut arriver en plusieurs colis, à des jours différents, sans frais supplémentaires.",
+      "Le transporteur peut déposer le colis à un endroit sûr, chez un voisin ou à un point de ramassage selon ses règles et vos instructions auprès de lui. Nous ne contrôlons pas ces décisions, mais nous vous aiderons à retracer un colis égaré."),
+    S("5. Adresse exacte, modifications et réexpédition", `L'exactitude de l'adresse (numéro d'appartement, code postal/ZIP, téléphone) est votre responsabilité : relisez-la avant de payer. Une erreur? Écrivez immédiatement à ${CONTACT_EMAIL}; si le colis n'est pas parti, nous corrigeons gratuitement. Après l'expédition, une redirection par le transporteur n'est pas toujours possible et ses frais, s'il y en a, sont à votre charge.`,
+      "Colis retourné pour adresse erronée, incomplète, refusé ou non réclamé : réexpédition à vos frais réels, ou remboursement des marchandises moins les frais aller-retour engagés, sauf loi contraire. Les impressions personnalisées refusées ou non réclamées ne sont pas remboursées, dans la mesure permise par la loi. Ne refusez pas un colis pour « retourner » un article : suivez plutôt la politique de retours (autorisation d'abord)."),
+    S("6. Réception, risque et colis « livré » introuvable", "Le risque de perte ou de dommage vous est transféré à la livraison à l'adresse indiquée. Inspectez l'emballage à l'arrivée; si le colis est visiblement abîmé, photographiez-le avant de l'ouvrir, signalez-le au transporteur si possible et écrivez-nous sous 7 jours avec photos (remplacement gratuit selon la politique de retours). Ne jetez pas l'emballage avant notre réponse.",
+      "Suivi indiquant « livré » mais rien reçu : vérifiez boîtes aux lettres, concierge, voisins et avis de passage, puis écrivez-nous sous 7 jours. Nous ouvrirons une enquête auprès du transporteur; selon son résultat, nous réexpédierons ou rembourserons. Les réclamations tardives peuvent être refusées par le transporteur, d'où l'importance du délai de 7 jours — vos droits légaux demeurent néanmoins préservés."),
+    S("7. États-Unis : douanes et taxes à l'importation", "Les commandes américaines partent du Canada. Des droits de douane, taxes à l'importation ou frais de courtage peuvent être exigés par les autorités américaines ou le transporteur à la livraison; ils sont à votre charge sauf indication contraire expresse au paiement, car ils dépendent de règles que nous ne contrôlons pas. Refuser de les payer peut entraîner le retour ou la destruction du colis; les frais engagés et, pour le personnalisé, le prix de l'article peuvent alors ne pas être remboursés, dans la mesure permise par la loi. Les délais douaniers ne comptent pas dans nos estimations de transit."),
+    S("8. Articles « Bientôt » et commandes mixtes", "Les t-shirts, coussins et cadres flottants annoncés « Bientôt » ne sont pas commandables et ne peuvent donc pas être expédiés ni réservés. Seules les toiles en vente au moment de la commande sont produites et expédiées."),
+    S("9. Questions sur un envoi", `Écrivez à ${CONTACT_EMAIL} avec votre numéro de commande (réponse visée : un jour ouvrable). Pour un retour ou un remplacement, voir la page Retours et remboursements : autorisation requise avant tout envoi, et l'adresse de retour vous est alors fournie. Cette politique s'applique aux commandes passées à compter du 19 décembre 2026.`),
+  ],
+};
+
+const en: PolicyLang = {
+  label: "English", id: "en", title: "Shipping Policy",
+  summary: "In short: shipped from Montreal across Canada and the United States, free on merchandise subtotals of $75 CAD or more, otherwise a flat $9.99. Each canvas is printed to order (a few business days) before tracked shipment. No local pickup.",
+  sections: [
+    S("1. Where we ship and how we sell", "We ship across Canada and the United States from Montreal, Quebec. Shipping only: no local pickup and no showroom, even in Montreal. We do not currently ship to other countries; an order to an address outside Canada/US will be cancelled and refunded."),
+    S("2. Shipping charges", "Free when the merchandise subtotal is $75 CAD or more; otherwise a flat $9.99 CAD per order, regardless of item count. The threshold is calculated on merchandise before taxes and before any promotional code applied at checkout, as shown in your cart; the exact amount always appears before payment. No hidden handling fees are added.",
+      "Applicable taxes, if any, are shown before payment. For the United States, customs duties or import charges may be added on delivery (section 7)."),
+    S("3. Made to order and timelines", "Each canvas is printed, stretched and packed to order: allow a few business days of production before shipment, plus carrier transit time for your region. The estimated delivery window on the product page and confirmation combines both steps. These are good-faith estimates, not guaranteed dates, unless we commit in writing or a mandatory legal deadline applies (in Quebec, distance-contract delivery rules apply and your legal remedies for delay are preserved).",
+      "Weekends and holidays, peak periods, weather, carrier strikes or shutdowns and customs checks can extend timelines. If a significant delay is foreseeable we will email you; if we cannot deliver within a reasonable time, you may cancel unshipped items and be refunded as the law provides. For a specific date (a gift), order early and email us: we will tell you honestly whether it is realistic."),
+    S("4. Carriers, tracking and split shipments", "We choose the carrier by size, destination and reliability (postal services or recognized couriers). A tracking number is emailed on shipment where the service provides one; large sizes may require a signature. A multi-canvas order may arrive in several parcels on different days at no extra charge.",
+      "The carrier may leave the parcel in a safe place, with a neighbour or at a pickup point under its own rules and any instructions you give it. We do not control those decisions, but we will help trace a missing parcel."),
+    S("5. Accurate address, changes and reshipment", `Accuracy of the address (apartment number, postal/ZIP code, phone) is your responsibility: re-read it before paying. Made a mistake? Email ${CONTACT_EMAIL} immediately; if the parcel has not left, we fix it free. After shipment, carrier redirection is not always possible and any fees are yours.`,
+      "Parcel returned for a wrong or incomplete address, refused or unclaimed: reshipment at your actual cost, or refund of merchandise less round-trip costs incurred, unless the law requires otherwise. Refused or unclaimed custom prints are not refunded, as far as the law permits. Do not refuse a parcel to “return” an item: follow the returns policy instead (authorization first)."),
+    S("6. Delivery, risk and “delivered” but missing", "Risk of loss or damage passes to you on delivery to the address provided. Inspect packaging on arrival; if the parcel is visibly damaged, photograph it before opening, report it to the carrier if possible and email us within 7 days with photos (free replacement under the returns policy). Do not discard packaging before our reply.",
+      "Tracking says “delivered” but nothing arrived: check mailbox, concierge, neighbours and delivery notices, then email us within 7 days. We will open a carrier investigation; depending on its outcome we will reship or refund. Late claims may be refused by the carrier, hence the 7-day window — your legal rights remain preserved regardless."),
+    S("7. United States: customs and import taxes", "US orders ship from Canada. Customs duties, import taxes or brokerage fees may be charged by US authorities or the carrier on delivery; they are your responsibility unless expressly stated otherwise at checkout, because they depend on rules we do not control. Refusing to pay them may result in the parcel being returned or destroyed; costs incurred and, for custom items, the item price may then not be refunded, as far as the law permits. Customs time is not included in our transit estimates."),
+    S("8. “Coming Soon” items and mixed orders", "T-shirts, cushions and floating frames marked “Coming Soon” cannot be ordered and therefore cannot be shipped or reserved. Only canvases on sale at the time of ordering are produced and shipped."),
+    S("9. Questions about a shipment", `Email ${CONTACT_EMAIL} with your order number (reply aimed within one business day). For a return or replacement, see the Returns & refunds page: authorization is required before sending anything, and the return address is given then. This policy applies to orders placed on or after December 19, 2026.`),
+  ],
 };
 
 export default function ShippingPage() {
-  return (
-    <div className="container section">
-      <h2>Shipping</h2>
-      <p className="sub">How your canvas gets to you.</p>
-      <p>
-        We ship from Montreal, Canada. <b>Shipping is free on orders over $75 CAD</b>; orders
-        under $75 ship for a flat <b>$9.99 CAD</b>.
-      </p>
-      <p>
-        Every canvas is printed to order, stretched over a solid wood gallery-wrapped frame,
-        and packed carefully for transit. Please allow a few business days for printing before
-        your order ships.
-      </p>
-      <p>
-        Shipping only — <b>no local pickup</b>. We ship across Canada and the United States.
-      </p>
-      <p>
-        Questions about an order in transit? Email us at{" "}
-        <a href="mailto:inewton.mtl@gmail.com">inewton.mtl@gmail.com</a>.
-      </p>
-    </div>
-  );
+  return <PolicyPage fr={fr} en={en} />;
 }

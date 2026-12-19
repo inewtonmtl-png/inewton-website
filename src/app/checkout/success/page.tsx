@@ -54,8 +54,12 @@ function SuccessInner() {
           <p className="sub">
             Your order is confirmed
             {amount !== null ? ` — ${amount.toFixed(2)} CAD charged` : ""}. A receipt is on
-            its way to your email. Your canvas will be printed, stretched and shipped —
-            free over $75, otherwise $9.99.
+            its way to your email. Your canvas will be printed to order, stretched and
+            shipped from Montreal with tracking where available. Please inspect it on
+            arrival: if it arrives damaged, email us a photo within 7 days for a free
+            replacement. Standard items can be returned within 30 days — see{" "}
+            <Link href="/returns">Returns &amp; refunds</Link> and{" "}
+            <Link href="/shipping">Shipping</Link>.
           </p>
           <Link href="/shop" className="btn btn-gold">Keep shopping</Link>
         </>

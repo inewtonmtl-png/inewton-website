@@ -13,7 +13,7 @@ export default function Footer() {
             </p>
             <p style={{ margin: 0 }}>
               Based in Montreal, Canada. Shipping only — no local pickup.
-              Free shipping over $75, otherwise $9.99.
+              Free shipping on merchandise subtotals of $75 CAD or more, otherwise $9.99.
             </p>
           </div>
           <div>
@@ -30,9 +30,11 @@ export default function Footer() {
             <p style={{ margin: "0 0 6px" }}><Link href="/about">About iNewton</Link></p>
             <p style={{ margin: "0 0 6px" }}><Link href="/faq">FAQ</Link></p>
             <p style={{ margin: "0 0 6px" }}><Link href="/shipping">Shipping</Link></p>
-            <p style={{ margin: "0 0 6px" }}><Link href="/returns">Returns &amp; replacements</Link></p>
+            <p style={{ margin: "0 0 6px" }}><Link href="/returns">Returns &amp; refunds</Link></p>
             <p style={{ margin: "0 0 6px" }}><Link href="/privacy">Privacy policy</Link></p>
-            <p style={{ margin: "0 0 6px" }}><Link href="/terms">Terms of service</Link></p>
+            <p style={{ margin: "0 0 6px" }}><Link href="/terms">Terms of sale</Link></p>
+            <p style={{ margin: "0 0 6px" }}><Link href="/cookies">Cookies</Link></p>
+            <p style={{ margin: "0 0 6px" }}><Link href="/accessibility">Accessibility</Link></p>
             <p style={{ margin: 0 }}><Link href="/contact">Contact us</Link></p>
           </div>
           <div>
@@ -50,7 +52,7 @@ export default function Footer() {
         </div>
         <div className="footer-bottom">
           © 2026 iNewton · inewton.ca · Prices in CAD (USD shown approx. for US visitors). Use code ART10 for 10% off.
-          Free shipping over $75 · Secure checkout with Stripe.
+          Free shipping at $75+ · Secure checkout with Stripe. Policies available in French and English.
         </div>
       </div>
     </footer>

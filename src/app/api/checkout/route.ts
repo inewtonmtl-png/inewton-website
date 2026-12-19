@@ -140,6 +140,16 @@ export async function POST(req: Request) {
         ? { discounts: [{ coupon: await mysteryCouponId(stripe, mysteryPct) }] }
         : { allow_promotion_codes: true }),
       shipping_address_collection: { allowed_countries: ["CA", "US"] },
+      // Policy notice at the pay button (bilingual, links to full texts).
+      // Deliberately NOT consent_collection.terms_of_service: that checkbox
+      // requires a Terms URL in Stripe Dashboard public details and can
+      // error session creation if unset. Set it there, then enable required.
+      custom_text: {
+        submit: {
+          message:
+            "By paying you agree to our [Terms of Sale](https://www.inewton.ca/terms), [Returns & Refunds](https://www.inewton.ca/returns) (30 days; damaged within 7 days with photo = free replacement), [Shipping](https://www.inewton.ca/shipping) and [Privacy Policy](https://www.inewton.ca/privacy). Prices in CAD. / En payant, vous acceptez nos [Conditions de vente](https://www.inewton.ca/terms#fr), [retours et remboursements](https://www.inewton.ca/returns#fr), [expédition](https://www.inewton.ca/shipping#fr) et [confidentialité](https://www.inewton.ca/privacy#fr). Prix en CAD.",
+        },
+      },
       metadata: { skus: priced.map(({ item }) => item.sku).join(","), ...(mysteryPct ? { mystery_pct: String(mysteryPct) } : {}) },
       success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/checkout/cancel`,

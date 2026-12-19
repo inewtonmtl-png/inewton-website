@@ -1,31 +1,101 @@
 import type { Metadata } from "next";
+import PolicyPage, { CONTACT_EMAIL, type PolicyLang, type PolicySection } from "@/components/PolicyPage";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | iNewton",
-  description: "How iNewton collects, uses and protects your information.",
+  title: "Politique de confidentialité / Privacy Policy | iNewton",
+  description: "Comment iNewton (Montréal) recueille, utilise, conserve et protège vos renseignements personnels (Loi 25, LPRPDE). How iNewton handles your personal information.",
   alternates: { canonical: "https://www.inewton.ca/privacy" },
+};
+const S = (h: string, ...p: string[]): PolicySection => ({ h, p });
+
+const fr: PolicyLang = {
+  label: "Français", id: "fr", title: "Politique de confidentialité",
+  summary: "En résumé : nous recueillons seulement ce qu'il faut pour traiter votre commande, livrer votre toile et vous répondre. Paiement par Stripe (nous ne voyons jamais votre numéro de carte complet). Aucune vente de vos renseignements, aucune publicité ciblée par suivi entre sites, aucun pixel publicitaire. Vous pouvez demander l'accès, la correction ou la suppression de vos renseignements en tout temps.",
+  sections: [
+    S("1. Responsable et personne en charge", `iNewton, Montréal, Québec, Canada, est responsable des renseignements personnels qu'elle détient. La personne en charge de la protection des renseignements personnels est le propriétaire d'iNewton (propriétaire et personne en charge de la protection des renseignements personnels). Pour toute question ou demande relative à la vie privée : ${CONTACT_EMAIL}. Réponse visée : un jour ouvrable pour accuser réception; traitement des demandes de droits sous 30 jours (section 10).`,
+      "Cette politique s'applique à inewton.ca, à nos courriels et à nos échanges avec vous sur les réseaux sociaux et places de marché où nous vendons. Elle est rédigée pour respecter la Loi 25 du Québec et la Loi sur la protection des renseignements personnels et les documents électroniques (LPRPDE) du Canada, ainsi que, lorsque applicable, les lois américaines sur la vie privée. En cas de conflit, la protection la plus forte s'applique."),
+    S("2. Renseignements que nous recueillons", "• Commande et livraison : nom, adresse de livraison et de facturation, courriel, téléphone si vous le fournissez, articles et tailles commandés, montant, numéro de commande, statut d'expédition et de suivi.",
+      "• Paiement : traité par Stripe. Nous recevons la confirmation du paiement, le type et les quatre derniers chiffres de la carte, et l'identifiant de transaction — jamais le numéro complet ni le code de sécurité.",
+      "• Service à la clientèle : vos messages, photos de dommage, demandes de retour et l'historique de nos échanges.",
+      "• Impression personnalisée : l'image que vous nous envoyez et vos instructions (voir conservation, section 8).",
+      "• Navigation : données techniques transmises par votre navigateur à nos hébergeurs et fournisseurs d'images (adresse IP, type d'appareil et de navigateur, pages demandées, date et heure) dans les journaux de serveur; préférences conservées sur votre appareil (panier, devise, Boîte mystère — voir la page Témoins). Nous n'utilisons ni pixel publicitaire ni outil d'analyse comportementale.",
+      "• Aperçu sur votre mur : la photo de votre pièce reste sur votre appareil; elle ne nous est ni transmise ni conservée.",
+      "• Réseaux sociaux et places de marché : si vous nous écrivez sur Instagram, TikTok, Facebook ou Marketplace, nous recevons votre nom d'utilisateur et vos messages selon les règles de ces plateformes."),
+    S("3. Pourquoi nous les utilisons (fins)", "• Traiter, produire, expédier et livrer votre commande; confirmer la commande et envoyer le suivi et les reçus.",
+      "• Traiter les retours, remplacements, remboursements et réclamations de garantie ou de transport.",
+      "• Répondre à vos questions et assurer le service après-vente.",
+      "• Prévenir la fraude et les abus (promotions, rétrofacturations), sécuriser le site et faire respecter nos conditions.",
+      "• Tenir nos livres et respecter nos obligations fiscales et légales.",
+      "• Marketing seulement avec votre consentement conforme à la Loi canadienne anti-pourriel (LCAP) : section 9. Aucune décision produisant des effets juridiques ou importants à votre égard n'est prise uniquement par un traitement automatisé; la Boîte mystère attribue une réduction selon des probabilités annoncées et ne profile pas les visiteurs."),
+    S("4. Consentement et bases légales", "En commandant ou en nous écrivant, vous consentez à l'utilisation de vos renseignements aux fins décrites. Certaines utilisations reposent aussi sur l'exécution du contrat (livraison), nos obligations légales (factures, taxes) ou notre intérêt légitime à prévenir la fraude. Vous pouvez retirer un consentement facultatif (marketing, conservation d'une image pour réimpression) en tout temps; le retrait ne touche pas les traitements déjà effectués ni ceux requis par la loi ou le contrat en cours."),
+    S("5. À qui nous les communiquons", "Nous ne vendons pas vos renseignements personnels et ne les partageons pas pour la publicité comportementale inter-sites. Nous les communiquons seulement aux fournisseurs nécessaires, qui ne peuvent les utiliser que pour nous rendre le service :",
+      "• Stripe (paiement, prévention de la fraude, reçus) — ses propres conditions et politique de confidentialité s'appliquent à vos données de paiement.",
+      "• Vercel (hébergement du site et journaux de serveur) et le réseau de diffusion d'images Shopify CDN (affichage des photos de produits); ces requêtes transmettent votre adresse IP et des données d'appareil à ces fournisseurs.",
+      "• Transporteurs (nom, adresse, téléphone au besoin, contenu déclaré) pour la livraison et les réclamations; autorités douanières pour les envois aux États-Unis.",
+      "• Google (courriel Gmail) pour nos échanges avec vous; frankfurter.app pour le taux de change USD indicatif (requête technique sans vos renseignements de commande).",
+      "• Plateformes sociales (Meta/Facebook/Instagram, TikTok) lorsque vous interagissez avec nous là-bas, selon leurs politiques.",
+      "• Autorités publiques, tribunaux ou conseillers professionnels lorsque la loi l'exige ou pour établir, exercer ou défendre un droit; et un éventuel acheteur de l'entreprise, sous réserve des mêmes protections et d'un avis lorsque la loi l'exige."),
+    S("6. Transferts hors du Québec et du Canada", "Certains fournisseurs (Stripe, Vercel, Shopify, Google, Meta, TikTok) traitent des données aux États-Unis ou ailleurs. Avant un transfert hors du Québec, nous évaluons, comme l'exige la Loi 25, si la protection offerte est adéquate, et nous limitons les données transférées au nécessaire. Les lois du pays de destination peuvent permettre l'accès par ses autorités. En commandant, vous comprenez que vos renseignements de commande et de paiement seront ainsi traités hors du Québec; écrivez-nous si vous voulez le détail des fournisseurs concernés par votre commande."),
+    S("7. Mesures de sécurité et incidents", "Accès limité aux seules personnes qui en ont besoin, mots de passe robustes et authentification à deux facteurs sur nos comptes, chiffrement en transit (HTTPS), paiement délégué à Stripe (conforme PCI), et suppression selon la section 8. Aucun système n'est infaillible : en cas d'incident de confidentialité présentant un risque de préjudice sérieux, nous aviserons la Commission d'accès à l'information du Québec et les personnes concernées comme la loi l'exige, tiendrons un registre des incidents et prendrons les mesures pour réduire le risque."),
+    S("8. Conservation et destruction", "• Commandes, factures et registres fiscaux : 6 ans après la fin de l'année d'imposition concernée, comme l'exigent les lois fiscales, puis destruction ou anonymisation.",
+      "• Échanges de service à la clientèle et dossiers de retour : jusqu'à 3 ans après la résolution, sauf litige ou obligation légale plus longue.",
+      "• Images personnalisées : supprimées au plus tard 90 jours après la livraison, sauf si vous consentez à leur conservation pour réimpressions (retrait possible en tout temps) ou si un remplacement/litige est en cours.",
+      "• Données sur votre appareil (panier, devise, Boîte mystère) : conservées par votre navigateur jusqu'à ce que vous les effaciez (voir Témoins). Journaux de serveur : selon les cycles courts de nos hébergeurs.",
+      "• Demandes de droits et registres d'incidents : conservés le temps requis par la loi pour démontrer notre conformité."),
+    S("9. Marketing et messages électroniques", "Nous n'envoyons de messages promotionnels (courriel ou texto) qu'avec le consentement requis par la LCAP, avec identification de l'expéditeur et mécanisme de désabonnement fonctionnel dans chaque message; le désabonnement est honoré sans délai et au plus tard sous 10 jours ouvrables. Les courriels transactionnels (confirmation, expédition, retour, sécurité) ne sont pas du marketing et vous seront envoyés pour traiter votre commande. Nous ne vendons ni ne louons de listes d'adresses."),
+    S("10. Vos droits", "Vous pouvez, dans les limites prévues par la loi : accéder à vos renseignements et en obtenir copie; les faire corriger; demander leur suppression ou leur anonymisation lorsqu'ils ne sont plus nécessaires; retirer un consentement; vous opposer à certains traitements; demander la portabilité de vos renseignements informatisés dans un format technologique structuré et couramment utilisé; demander la désindexation d'un hyperlien ou la cessation d'une diffusion dans les cas prévus par la Loi 25; et être informé de tout traitement automatisé visé — nous n'en utilisons aucun produisant seul des effets importants.",
+      `Écrivez à ${CONTACT_EMAIL} en décrivant votre demande. Nous pouvons vérifier votre identité de façon proportionnée (par exemple à partir du courriel de commande) pour ne pas divulguer vos renseignements à un tiers. Réponse sous 30 jours; si un délai supplémentaire est nécessaire, nous vous en informerons avec les motifs. L'exercice de ces droits est gratuit, sauf frais raisonnables permis par la loi et annoncés d'avance. Une suppression peut être limitée par nos obligations fiscales, un litige en cours ou la prévention de la fraude; nous vous expliquerons alors ce qui est conservé et pourquoi.`),
+    S("11. Enfants", "Le site s'adresse aux adultes. Nous ne recueillons pas sciemment de renseignements d'enfants de moins de 14 ans au Québec (ou de l'âge de consentement applicable ailleurs) sans le consentement du titulaire de l'autorité parentale. Si vous croyez qu'un enfant nous a transmis des renseignements, écrivez-nous : nous les supprimerons."),
+    S("12. Témoins et stockage local", "Aucun témoin publicitaire ou d'analyse. Le site utilise le stockage local de votre navigateur pour le panier, la devise et la Boîte mystère, et un témoin de session réservé à l'administration du site. Le détail et la façon de les effacer figurent sur la page Témoins (cookies), qui fait partie de la présente politique."),
+    S("13. Plaintes et autorités", `D'abord, écrivez à la personne en charge à ${CONTACT_EMAIL} : nous traiterons votre plainte avec sérieux et vous répondrons. Vous pouvez aussi vous adresser à la Commission d'accès à l'information du Québec, au Commissariat à la protection de la vie privée du Canada et, pour les questions de consommation, à l'Office de la protection du consommateur du Québec; les résidents américains peuvent saisir l'autorité de leur État. Aucune clause ne limite ces recours.`),
+    S("14. Modifications", "Nous pouvons mettre à jour cette politique; la date figure en haut de la page. Un changement important touchant l'utilisation de vos renseignements sera signalé sur le site et, lorsque la loi l'exige, soumis à votre consentement avant de s'appliquer aux renseignements déjà recueillis. La version en vigueur lors de votre commande régit cette commande, sauf protection légale plus forte."),
+  ],
+};
+
+const en: PolicyLang = {
+  label: "English", id: "en", title: "Privacy Policy",
+  summary: "In short: we collect only what is needed to process your order, deliver your canvas and answer you. Payment by Stripe (we never see your full card number). No sale of your information, no cross-site behavioural advertising, no ad pixels. You may ask for access, correction or deletion at any time.",
+  sections: [
+    S("1. Who is responsible", `iNewton, Montreal, Quebec, Canada, is responsible for the personal information it holds. The person in charge of the protection of personal information is the owner of iNewton (Owner and person in charge of the protection of personal information). For any privacy question or request: ${CONTACT_EMAIL}. We aim to acknowledge within one business day; rights requests are handled within 30 days (section 10).`,
+      "This policy covers inewton.ca, our emails and our exchanges with you on social networks and marketplaces where we sell. It is written to comply with Quebec's Law 25 and Canada's Personal Information Protection and Electronic Documents Act (PIPEDA), and, where applicable, US state privacy laws. Where they conflict, the stronger protection applies."),
+    S("2. What we collect", "• Order and delivery: name, shipping and billing address, email, phone if you provide it, items and sizes ordered, amount, order number, shipping and tracking status.",
+      "• Payment: processed by Stripe. We receive payment confirmation, card type and last four digits, and the transaction identifier — never the full number or security code.",
+      "• Customer service: your messages, damage photos, return requests and our correspondence history.",
+      "• Custom prints: the image you send us and your instructions (see retention, section 8).",
+      "• Browsing: technical data your browser sends to our hosts and image providers (IP address, device and browser type, pages requested, date and time) in server logs; preferences stored on your device (cart, currency, Mystery Box — see the Cookies page). We use no advertising pixels and no behavioural analytics tools.",
+      "• Wall Preview: your room photo stays on your device; it is neither sent to us nor stored by us.",
+      "• Social networks and marketplaces: if you message us on Instagram, TikTok, Facebook or Marketplace, we receive your username and messages under those platforms' rules."),
+    S("3. Why we use it (purposes)", "• Process, produce, ship and deliver your order; send confirmations, tracking and receipts.",
+      "• Handle returns, replacements, refunds and warranty or carrier claims.",
+      "• Answer your questions and provide after-sales service.",
+      "• Prevent fraud and abuse (promotions, chargebacks), secure the site and enforce our terms.",
+      "• Keep our books and meet tax and legal obligations.",
+      "• Marketing only with consent compliant with Canada's anti-spam law (CASL): section 9. No decision with legal or similarly significant effects about you is made solely by automated processing; the Mystery Box grants a discount by disclosed odds and does not profile visitors."),
+    S("4. Consent and legal bases", "By ordering or writing to us, you consent to use of your information for the purposes described. Some uses also rest on performing the contract (delivery), legal obligations (invoices, taxes) or our legitimate interest in preventing fraud. You may withdraw optional consent (marketing, keeping an image for reprints) at any time; withdrawal does not affect processing already done or required by law or an ongoing contract."),
+    S("5. Who we share it with", "We do not sell your personal information and do not share it for cross-context behavioural advertising. We disclose it only to necessary providers, who may use it only to serve us:",
+      "• Stripe (payment, fraud prevention, receipts) — its own terms and privacy policy govern your payment data.",
+      "• Vercel (site hosting and server logs) and the Shopify CDN image network (product photos); those requests transmit your IP address and device data to those providers.",
+      "• Carriers (name, address, phone if needed, declared contents) for delivery and claims; customs authorities for US shipments.",
+      "• Google (Gmail) for our correspondence with you; frankfurter.app for the indicative USD exchange rate (a technical request without your order information).",
+      "• Social platforms (Meta/Facebook/Instagram, TikTok) when you interact with us there, under their policies.",
+      "• Public authorities, courts or professional advisers where the law requires or to establish, exercise or defend a right; and a future buyer of the business, subject to the same protections and notice where the law requires."),
+    S("6. Transfers outside Quebec and Canada", "Some providers (Stripe, Vercel, Shopify, Google, Meta, TikTok) process data in the United States or elsewhere. Before a transfer outside Quebec we assess, as Law 25 requires, whether the protection offered is adequate, and we limit transferred data to what is necessary. The destination country's laws may allow access by its authorities. By ordering, you understand your order and payment information will be processed outside Quebec in this way; email us if you want details of the providers involved in your order."),
+    S("7. Safeguards and incidents", "Access limited to those who need it, strong passwords and two-factor authentication on our accounts, encryption in transit (HTTPS), payment delegated to Stripe (PCI-compliant), and deletion per section 8. No system is infallible: if a confidentiality incident presents a risk of serious harm, we will notify Quebec's Commission d'accès à l'information and affected individuals as the law requires, keep an incident register and take steps to reduce the risk."),
+    S("8. Retention and destruction", "• Orders, invoices and tax records: 6 years after the end of the relevant tax year, as tax law requires, then destruction or anonymization.",
+      "• Customer-service correspondence and return files: up to 3 years after resolution, unless a dispute or longer legal duty applies.",
+      "• Custom images: deleted no later than 90 days after delivery, unless you consent to keeping them for reprints (withdrawable at any time) or a replacement/dispute is ongoing.",
+      "• Data on your device (cart, currency, Mystery Box): kept by your browser until you clear it (see Cookies). Server logs: our hosts' short cycles.",
+      "• Rights requests and incident registers: kept as long as the law requires to demonstrate compliance."),
+    S("9. Marketing and electronic messages", "We send promotional messages (email or text) only with the consent CASL requires, identifying the sender and including a working unsubscribe in every message; unsubscribes are honoured without delay and within 10 business days at most. Transactional emails (confirmation, shipping, returns, security) are not marketing and will be sent to process your order. We do not sell or rent address lists."),
+    S("10. Your rights", "Within the limits of the law you may: access your information and get a copy; have it corrected; request deletion or anonymization when it is no longer needed; withdraw consent; object to certain processing; request portability of your computerized information in a structured, commonly used technological format; request de-indexing of a hyperlink or cessation of dissemination in the cases Law 25 provides; and be informed of relevant automated processing — we use none that alone produces significant effects.",
+      `Email ${CONTACT_EMAIL} describing your request. We may verify your identity proportionately (for example from the order email) so as not to disclose your information to a third party. Response within 30 days; if more time is needed we will tell you why. Exercising these rights is free, apart from reasonable charges the law permits and announced in advance. Deletion may be limited by tax obligations, an ongoing dispute or fraud prevention; we will then explain what is kept and why.`),
+    S("11. Children", "The site is intended for adults. We do not knowingly collect information from children under 14 in Quebec (or the applicable consent age elsewhere) without consent of the holder of parental authority. If you believe a child sent us information, email us and we will delete it."),
+    S("12. Cookies and local storage", "No advertising or analytics cookies. The site uses your browser's local storage for cart, currency and Mystery Box, and a session cookie reserved for site administration. Details and how to clear them are on the Cookies page, part of this policy."),
+    S("13. Complaints and authorities", `First, write to the person in charge at ${CONTACT_EMAIL}: we will take your complaint seriously and reply. You may also contact Quebec's Commission d'accès à l'information, the Privacy Commissioner of Canada and, for consumer matters, Quebec's Office de la protection du consommateur; US residents may contact their state authority. Nothing here limits those remedies.`),
+    S("14. Changes", "We may update this policy; the date is at the top of the page. A material change to how your information is used will be flagged on the site and, where the law requires, put to your consent before applying to information already collected. The version in effect when you order governs that order, unless stronger legal protection applies."),
+  ],
 };
 
 export default function PrivacyPage() {
-  return (
-    <div className="container section">
-      <h2>Privacy policy</h2>
-      <p className="sub">Last updated: November 2026.</p>
-      <p>
-        iNewton (inewton.ca) collects only the information needed to fulfil your order:
-        your name, shipping address, email address, and payment details. Payments are
-        processed securely by Stripe — we never see or store your card number.
-      </p>
-      <p>
-        We use your email to send order confirmations, shipping updates, and receipts. We
-        do not sell or share your personal information with third parties except as needed
-        to process and deliver your order (for example, our payment processor and shipping
-        carrier).
-      </p>
-      <p>
-        To ask what information we hold about you, or to have it corrected or deleted,
-        email <a href="mailto:inewton.mtl@gmail.com">inewton.mtl@gmail.com</a>.
-      </p>
-    </div>
-  );
+  return <PolicyPage fr={fr} en={en} />;
 }
