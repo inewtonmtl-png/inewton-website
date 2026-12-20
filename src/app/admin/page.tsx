@@ -31,6 +31,10 @@ import {
 import AdminAssistant, {
   type AssistantSummary,
 } from "@/components/AdminAssistant";
+import {
+  readSocialMetrics,
+  type SocialMetrics,
+} from "@/lib/socialMetrics";
 
 export const metadata = {
   title: "Store manager | iNewton",
@@ -520,17 +524,73 @@ function StatCard({
   );
 }
 
-function VisitsPanel() {
+function fmtCount(n: number | null): string {
+  return n === null ? "—" : n.toLocaleString("en-CA");
+}
+
+// Private Visits & Views (2026-12-20): Instagram, Facebook Page,
+// Marketplace and YouTube numbers count here too, not only website
+// visits. Owner + Accounting ONLY (Isaac: "keep private") — callers
+// must gate on seeViews; the numbers live in Stripe metadata, never
+// in this public repo or any public route. Periods differ per
+// channel, so there is deliberately no single added-up total.
+function VisitsPanel({ metrics }: { metrics: SocialMetrics | null }) {
+  if (!metrics) {
+    return (
+      <div style={cardStyle}>
+        <h3 style={{ marginTop: 0 }}>Visits &amp; Views (private)</h3>
+        <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5 }}>
+          Channel numbers are being updated — Instagram, Facebook,
+          Marketplace and YouTube views will appear here shortly. Website
+          visits are not tracked (the privacy policy promises no tracking
+          pixels).
+        </p>
+      </div>
+    );
+  }
+  const cards: { label: string; value: string; hint: string }[] = [
+    {
+      label: `Instagram ${metrics.instagram.handle} views`,
+      value: fmtCount(metrics.instagram.views),
+      hint: `${metrics.instagram.periodLabel} · ${fmtCount(metrics.instagram.viewers)} viewers · ${fmtCount(metrics.instagram.profileVisits)} profile visits · ${fmtCount(metrics.instagram.followers)} followers`,
+    },
+    {
+      label: "Facebook Page views",
+      value: fmtCount(metrics.facebookPage.views),
+      hint: `${metrics.facebookPage.periodLabel} · ${fmtCount(metrics.facebookPage.uniqueViewers)} viewers · ${fmtCount(metrics.facebookPage.profileVisits)} profile visits · ${fmtCount(metrics.facebookPage.followers)} followers`,
+    },
+    {
+      label: "Marketplace listings",
+      value: fmtCount(metrics.marketplace.activeListings),
+      hint:
+        metrics.marketplace.listingViews === null
+          ? `${metrics.marketplace.periodLabel} · listing view counts are not returned by Facebook's tool, so active listings are shown instead of inventing views`
+          : `${metrics.marketplace.periodLabel} · ${fmtCount(metrics.marketplace.listingViews)} listing views`,
+    },
+    {
+      label: `YouTube ${metrics.youtube.handle} views`,
+      value: fmtCount(metrics.youtube.views),
+      hint: `${metrics.youtube.periodLabel} · ${fmtCount(metrics.youtube.subscribers)} subscribers · ${fmtCount(metrics.youtube.videos)} videos`,
+    },
+    {
+      label: "Website visits",
+      value: "—",
+      hint: "Not tracked yet — privacy policy promises no tracking pixels",
+    },
+  ];
   return (
     <div style={cardStyle}>
-      <h3 style={{ marginTop: 0 }}>Customer visits</h3>
-      <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5 }}>
-        <b>Not tracked yet.</b> The store currently has no visit analytics —
-        the privacy policy promises visitors we don&apos;t use tracking
-        pixels. Turning visit tracking on needs the owner&apos;s go-ahead
-        plus a privacy/cookie policy update first. Until then there is no
-        honest visit count or conversion rate to show.
+      <h3 style={{ marginTop: 0 }}>Visits &amp; Views (private)</h3>
+      <p style={{ color: "#6f6a61", fontSize: 13, marginTop: 0 }}>
+        Only Owner and Accounting see this. Each channel counts over its
+        own period (shown under each number), so they are not added into
+        one total. Updated {metrics.updatedAt}; refreshed weekly.
       </p>
+      <div style={statGridStyle}>
+        {cards.map((c) => (
+          <StatCard key={c.label} label={c.label} value={c.value} hint={c.hint} />
+        ))}
+      </div>
     </div>
   );
 }
@@ -628,6 +688,9 @@ export default async function AdminPage({
   const seeCustomers =
     role === "owner" || role === "accounting" || role === "support";
   const seeReviews = canViewTab(role, "reviews");
+  // Visits & Views are private: Owner + Accounting only.
+  const seeViews = role === "owner" || role === "accounting";
+  const socialMetrics = seeViews ? await readSocialMetrics() : null;
   const topProduct = stats.topProducts[0] ?? null;
 
   const staffAccessSummary =
@@ -665,6 +728,10 @@ export default async function AdminPage({
         ? `${stats.averageRating.toFixed(1)} / 5`
         : null,
     staffAccess: staffAccessSummary,
+    viewsSummary:
+      seeViews && socialMetrics
+        ? `Visits & Views (private, updated ${socialMetrics.updatedAt}): Instagram ${socialMetrics.instagram.handle} ${fmtCount(socialMetrics.instagram.views)} views (${socialMetrics.instagram.periodLabel}), ${fmtCount(socialMetrics.instagram.profileVisits)} profile visits, ${fmtCount(socialMetrics.instagram.followers)} followers. Facebook Page ${fmtCount(socialMetrics.facebookPage.views)} views (${socialMetrics.facebookPage.periodLabel}), ${fmtCount(socialMetrics.facebookPage.profileVisits)} profile visits, ${fmtCount(socialMetrics.facebookPage.followers)} followers. Marketplace ${fmtCount(socialMetrics.marketplace.activeListings)} active listings (listing view counts are not returned by Facebook's tool). YouTube ${socialMetrics.youtube.handle} ${fmtCount(socialMetrics.youtube.views)} views (${socialMetrics.youtube.periodLabel}), ${fmtCount(socialMetrics.youtube.subscribers)} subscribers. Website visits are not tracked yet (privacy policy: no tracking pixels). Periods differ per channel, so there is no single added-up total.`
+        : null,
   };
 
   const statusFilter = STATUSES.some((s) => s.value === params.status)
@@ -781,11 +848,18 @@ export default async function AdminPage({
                   }
                 />
               ) : null}
-              {role !== "shipping" ? (
+              {seeViews ? (
                 <StatCard
-                  label="Customer visits"
-                  value="—"
-                  hint="Not tracked yet"
+                  label="Channel views (private)"
+                  value={
+                    socialMetrics
+                      ? fmtCount(
+                          socialMetrics.instagram.views +
+                            socialMetrics.facebookPage.views,
+                        )
+                      : "—"
+                  }
+                  hint="Instagram 30d + Facebook 28d views · details below"
                 />
               ) : null}
             </div>
@@ -833,7 +907,7 @@ export default async function AdminPage({
               )}
             </div>
 
-            {role !== "shipping" ? <VisitsPanel /> : null}
+            {seeViews ? <VisitsPanel metrics={socialMetrics} /> : null}
           </div>
         ) : null}
 
@@ -1066,7 +1140,7 @@ export default async function AdminPage({
               <StatCard
                 label="Conversion rate"
                 value="—"
-                hint="Visits are not tracked yet"
+                hint="Website visits are not tracked yet"
               />
             </div>
 
@@ -1198,7 +1272,7 @@ export default async function AdminPage({
               </div>
             </div>
 
-            <VisitsPanel />
+            <VisitsPanel metrics={socialMetrics} />
           </div>
         ) : null}
 

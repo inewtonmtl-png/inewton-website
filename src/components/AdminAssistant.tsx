@@ -32,6 +32,8 @@ export type AssistantSummary = {
   reviewsFiveStar: number | null;
   reviewsAverage: string | null;
   staffAccess: string | null;
+  /** Private channel views text — Owner/Accounting only, else null. */
+  viewsSummary: string | null;
 };
 
 type Message = { from: "you" | "assistant"; text: string };
@@ -67,8 +69,9 @@ function answer(question: string, s: AssistantSummary): string {
     return text;
   }
 
-  if (/(visit|traffic|visitor|conversion|views|analytics)/.test(q)) {
-    return "Customer visits are not tracked yet — the store currently has no visit analytics, and the privacy policy promises visitors that we don't use tracking pixels. Turning visit tracking on needs the owner's go-ahead plus a privacy/cookie policy update first, so I can't give a visit count or conversion rate today. Order and revenue numbers are in the Analytics tab.";
+  if (/(visit|traffic|visitor|conversion|views|analytics|youtube|instagram|facebook|marketplace)/.test(q)) {
+    if (s.viewsSummary === null) return NO_ACCESS;
+    return s.viewsSummary;
   }
 
   if (/(review|star|rating|feedback)/.test(q)) {
@@ -80,7 +83,7 @@ function answer(question: string, s: AssistantSummary): string {
 
   if (/(staff|access|department|password|hr|accounting|graphics|shipping team|support team|who can)/.test(q)) {
     if (s.staffAccess === null) return NO_ACCESS;
-    return `${s.staffAccess} Each department signs in with its own password, which the owner sets in Vercel (Settings → Environment Variables → Production) and shares only with that department. See the Staff tab for the full list.`;
+    return `${s.staffAccess} Each department signs in with its own password, which the owner sets right in the Staff & Departments tab (type it, tap Save — no Vercel step) and shares only with that department.`;
   }
 
   if (/(top|best|selling|popular|product|design)/.test(q)) {
@@ -130,7 +133,7 @@ export default function AdminAssistant({ summary }: { summary: AssistantSummary 
     ...(summary.revenue !== null ? ["What's the revenue?"] : []),
     "Top-selling design?",
     ...(summary.reviewsTotal !== null ? ["How are reviews?"] : []),
-    "Customer visits?",
+    ...(summary.viewsSummary !== null ? ["Views & visits?"] : []),
     ...(summary.staffAccess !== null ? ["Staff access status?"] : []),
   ];
 
