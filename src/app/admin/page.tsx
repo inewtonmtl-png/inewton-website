@@ -1,21 +1,42 @@
+import type { CSSProperties } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import Stripe from "stripe";
 import {
   ADMIN_COOKIE_NAME,
-  adminPasswordConfigured,
-  checkAdminPassword,
+  ADMIN_ROLES,
+  ROLE_ACCESS_SUMMARY,
+  ROLE_ENV_VARS,
+  ROLE_LABELS,
+  anyPasswordConfigured,
+  canEditShipping,
+  canSeeRevenue,
+  canSeeShipTo,
+  canViewTab,
+  detectRoleForPassword,
+  getSessionRole,
   makeSessionValue,
-  verifySessionValue,
+  roleConfigured,
+  tabsForRole,
+  type AdminTab,
 } from "@/lib/adminAuth";
+import AdminAssistant, {
+  type AssistantSummary,
+} from "@/components/AdminAssistant";
 
 export const metadata = {
-  title: "Store manager — Orders | iNewton",
+  title: "Store manager | iNewton",
   robots: { index: false, follow: false },
 };
 
 export const dynamic = "force-dynamic";
+
+// Department access (Phase 1): one shared password per department, set by
+// the owner in Vercel env vars. Permissions are enforced here on the
+// server — a department never receives data it must not see (it is not
+// rendered at all, not merely hidden). HR never triggers a Stripe order
+// load. Named individual accounts need a database (Phase 2).
 
 type OrderItem = { desc: string; qty: number; amountCents: number };
 
@@ -31,6 +52,9 @@ type OrderRow = {
   carrier: string;
   items: OrderItem[];
   address: string;
+  country: string;
+  reviewRating: number | null;
+  reviewProduct: string;
 };
 
 const STATUSES = [
@@ -39,12 +63,44 @@ const STATUSES = [
   { value: "delivered", label: "Delivered" },
 ] as const;
 
+const TAB_LABELS: Record<AdminTab, string> = {
+  dashboard: "Dashboard",
+  orders: "Orders",
+  analytics: "Analytics",
+  design: "Design",
+  staff: "Staff & Departments",
+  reviews: "Reviews",
+  assistant: "Assistant",
+};
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+// Late definitions, also stated in the UI:
+// pending/to-ship older than 5 days = late to ship;
+// shipped older than 14 days and not delivered = late delivery.
+const LATE_TO_SHIP_DAYS = 5;
+const LATE_DELIVERY_DAYS = 14;
+
 function statusLabel(status: string): string {
   return STATUSES.find((s) => s.value === status)?.label ?? "To ship";
 }
 
-function money(cents: number, currency: string): string {
+function money(cents: number, currency = "cad"): string {
   return `$${(cents / 100).toFixed(2)} ${currency.toUpperCase()}`;
+}
+
+function ageDays(order: OrderRow, now: number): number {
+  return Math.max(0, Math.floor((now - order.created) / DAY_MS));
+}
+
+function lateReason(order: OrderRow, now: number): string | null {
+  const ageMs = now - order.created;
+  if (order.status === "pending" && ageMs > LATE_TO_SHIP_DAYS * DAY_MS) {
+    return "Late to ship";
+  }
+  if (order.status === "shipped" && ageMs > LATE_DELIVERY_DAYS * DAY_MS) {
+    return "Late delivery";
+  }
+  return null;
 }
 
 function formatAddress(s: Stripe.Checkout.Session): string {
@@ -72,23 +128,36 @@ async function getOrders(): Promise<{ orders: OrderRow[]; error: string | null }
     });
     const orders: OrderRow[] = sessions.data
       .filter((s) => s.payment_status === "paid")
-      .map((s) => ({
-        id: s.id,
-        created: s.created * 1000,
-        email: s.customer_details?.email ?? s.customer_email ?? "",
-        name: s.collected_information?.shipping_details?.name ?? s.customer_details?.name ?? "",
-        totalCents: s.amount_total ?? 0,
-        currency: s.currency ?? "cad",
-        status: s.metadata?.fulfillment_status ?? "pending",
-        tracking: s.metadata?.tracking_number ?? "",
-        carrier: s.metadata?.carrier ?? "",
-        items: (s.line_items?.data ?? []).map((li) => ({
-          desc: li.description ?? "",
-          qty: li.quantity ?? 1,
-          amountCents: li.amount_total ?? 0,
-        })),
-        address: formatAddress(s),
-      }));
+      .map((s) => {
+        const rating = Number(s.metadata?.review_rating ?? "");
+        return {
+          id: s.id,
+          created: s.created * 1000,
+          email: s.customer_details?.email ?? s.customer_email ?? "",
+          name:
+            s.collected_information?.shipping_details?.name ??
+            s.customer_details?.name ??
+            "",
+          totalCents: s.amount_total ?? 0,
+          currency: s.currency ?? "cad",
+          status: s.metadata?.fulfillment_status ?? "pending",
+          tracking: s.metadata?.tracking_number ?? "",
+          carrier: s.metadata?.carrier ?? "",
+          items: (s.line_items?.data ?? []).map((li) => ({
+            desc: li.description ?? "",
+            qty: li.quantity ?? 1,
+            amountCents: li.amount_total ?? 0,
+          })),
+          address: formatAddress(s),
+          country:
+            s.collected_information?.shipping_details?.address?.country ??
+            s.customer_details?.address?.country ??
+            "",
+          reviewRating:
+            Number.isFinite(rating) && rating >= 1 && rating <= 5 ? rating : null,
+          reviewProduct: s.metadata?.review_product ?? "",
+        };
+      });
     return { orders, error: null };
   } catch (err) {
     console.error("Admin orders load failed:", err);
@@ -96,16 +165,138 @@ async function getOrders(): Promise<{ orders: OrderRow[]; error: string | null }
   }
 }
 
+type ProductStat = { name: string; units: number; revenueCents: number };
+type ReviewStat = {
+  product: string;
+  count: number;
+  fiveStar: number;
+  ratingSum: number;
+};
+
+function computeStats(orders: OrderRow[], now: number) {
+  const revenueCents = orders.reduce((sum, o) => sum + o.totalCents, 0);
+  const pending = orders.filter((o) => o.status === "pending").length;
+  const shipped = orders.filter((o) => o.status === "shipped").length;
+  const delivered = orders.filter((o) => o.status === "delivered").length;
+  const lateOrders = orders
+    .filter((o) => lateReason(o, now) !== null)
+    .sort((a, b) => a.created - b.created);
+  const lateToShip = lateOrders.filter(
+    (o) => lateReason(o, now) === "Late to ship",
+  ).length;
+  const lateDelivery = lateOrders.length - lateToShip;
+
+  const ordersByEmail = new Map<string, number>();
+  for (const o of orders) {
+    const key = o.email.trim().toLowerCase();
+    if (key) ordersByEmail.set(key, (ordersByEmail.get(key) ?? 0) + 1);
+  }
+  const uniqueCustomers = ordersByEmail.size;
+  const repeatCustomers = [...ordersByEmail.values()].filter((n) => n > 1).length;
+
+  const productMap = new Map<string, ProductStat>();
+  let totalUnits = 0;
+  for (const o of orders) {
+    for (const item of o.items) {
+      const name = item.desc || "Canvas print";
+      const stat = productMap.get(name) ?? { name, units: 0, revenueCents: 0 };
+      stat.units += item.qty;
+      stat.revenueCents += item.amountCents;
+      productMap.set(name, stat);
+      totalUnits += item.qty;
+    }
+  }
+  const topProducts = [...productMap.values()].sort(
+    (a, b) => b.units - a.units || b.revenueCents - a.revenueCents,
+  );
+
+  const last30 = orders.filter((o) => now - o.created <= 30 * DAY_MS);
+  const daily14 = Array.from({ length: 14 }, (_, i) => {
+    const dayStart = new Date(now - (13 - i) * DAY_MS);
+    dayStart.setHours(0, 0, 0, 0);
+    const start = dayStart.getTime();
+    const dayOrders = orders.filter(
+      (o) => o.created >= start && o.created < start + DAY_MS,
+    );
+    return {
+      label: dayStart.toLocaleDateString("en-CA", {
+        month: "short",
+        day: "numeric",
+      }),
+      orders: dayOrders.length,
+      revenueCents: dayOrders.reduce((sum, o) => sum + o.totalCents, 0),
+    };
+  });
+
+  const countryMap = new Map<string, number>();
+  for (const o of orders) {
+    const key = o.country || "Unknown";
+    countryMap.set(key, (countryMap.get(key) ?? 0) + 1);
+  }
+  const ordersByCountry = [...countryMap.entries()]
+    .map(([country, count]) => ({ country, count }))
+    .sort((a, b) => b.count - a.count);
+
+  const reviewed = orders.filter((o) => o.reviewRating !== null);
+  const reviewMap = new Map<string, ReviewStat>();
+  for (const o of reviewed) {
+    const product =
+      o.reviewProduct || o.items[0]?.desc || "Canvas print";
+    const stat =
+      reviewMap.get(product) ??
+      { product, count: 0, fiveStar: 0, ratingSum: 0 };
+    stat.count += 1;
+    if (o.reviewRating === 5) stat.fiveStar += 1;
+    stat.ratingSum += o.reviewRating ?? 0;
+    reviewMap.set(product, stat);
+  }
+  const reviewsByProduct = [...reviewMap.values()].sort(
+    (a, b) => b.fiveStar - a.fiveStar || b.count - a.count,
+  );
+  const fiveStarCount = reviewed.filter((o) => o.reviewRating === 5).length;
+  const averageRating =
+    reviewed.length > 0
+      ? reviewed.reduce((sum, o) => sum + (o.reviewRating ?? 0), 0) /
+        reviewed.length
+      : null;
+
+  return {
+    totalOrders: orders.length,
+    revenueCents,
+    averageOrderCents: orders.length ? revenueCents / orders.length : 0,
+    pending,
+    shipped,
+    delivered,
+    lateOrders,
+    lateToShip,
+    lateDelivery,
+    uniqueCustomers,
+    repeatCustomers,
+    topProducts,
+    totalUnits,
+    distinctDesignsSold: productMap.size,
+    last30Orders: last30.length,
+    last30RevenueCents: last30.reduce((sum, o) => sum + o.totalCents, 0),
+    daily14,
+    ordersByCountry,
+    reviewsTotal: reviewed.length,
+    fiveStarCount,
+    averageRating,
+    reviewsByProduct,
+  };
+}
+
 async function login(formData: FormData) {
   "use server";
   const password = String(formData.get("password") ?? "");
-  if (!adminPasswordConfigured()) {
+  if (!anyPasswordConfigured()) {
     redirect("/admin?error=not-configured");
   }
-  if (!checkAdminPassword(password)) {
+  const role = detectRoleForPassword(password);
+  if (!role) {
     redirect("/admin?error=wrong-password");
   }
-  const { value, maxAge } = makeSessionValue();
+  const { value, maxAge } = makeSessionValue(role);
   const store = await cookies();
   store.set(ADMIN_COOKIE_NAME, value, {
     httpOnly: true,
@@ -120,23 +311,39 @@ async function login(formData: FormData) {
 async function logout() {
   "use server";
   const store = await cookies();
-  store.delete(ADMIN_COOKIE_NAME);
+  // Clear with the same path the cookie was set with, or the browser
+  // keeps the /admin cookie and sign-out does nothing.
+  store.set(ADMIN_COOKIE_NAME, "", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/admin",
+    maxAge: 0,
+  });
   redirect("/admin");
 }
 
 async function updateOrder(formData: FormData) {
   "use server";
   const store = await cookies();
-  if (!verifySessionValue(store.get(ADMIN_COOKIE_NAME)?.value)) {
+  const role = getSessionRole(store.get(ADMIN_COOKIE_NAME)?.value);
+  if (!role) {
     redirect("/admin");
+  }
+  // Server-enforced: only owner + shipping may save shipping details.
+  if (!canEditShipping(role)) {
+    redirect("/admin?tab=orders");
   }
   const secret = process.env.STRIPE_SECRET_KEY;
   const sessionId = String(formData.get("sessionId") ?? "");
-  const status = String(formData.get("status") ?? "pending");
+  const rawStatus = String(formData.get("status") ?? "pending");
+  const status = STATUSES.some((s) => s.value === rawStatus)
+    ? rawStatus
+    : "pending";
   const tracking = String(formData.get("tracking") ?? "").trim();
   const carrier = String(formData.get("carrier") ?? "").trim();
   if (!secret || !sessionId) {
-    redirect("/admin");
+    redirect("/admin?tab=orders");
   }
   try {
     const stripe = new Stripe(secret);
@@ -151,9 +358,10 @@ async function updateOrder(formData: FormData) {
     console.error("Admin order update failed:", err);
   }
   revalidatePath("/admin");
+  redirect("/admin?tab=orders");
 }
 
-const cardStyle: React.CSSProperties = {
+const cardStyle: CSSProperties = {
   background: "#fff",
   border: "1px solid #e7e0d3",
   borderRadius: 8,
@@ -161,36 +369,109 @@ const cardStyle: React.CSSProperties = {
   marginBottom: 16,
 };
 
-const inputStyle: React.CSSProperties = {
+const inputStyle: CSSProperties = {
   padding: "10px 12px",
   border: "1px solid #e7e0d3",
   borderRadius: 8,
   background: "#fff",
   fontSize: 14,
   width: "100%",
+  boxSizing: "border-box",
 };
+
+const statGridStyle: CSSProperties = {
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
+  gap: 12,
+  marginTop: 16,
+};
+
+function StatCard({
+  label,
+  value,
+  hint,
+  highlight,
+}: {
+  label: string;
+  value: string;
+  hint?: string;
+  highlight?: boolean;
+}) {
+  return (
+    <div
+      style={{
+        ...cardStyle,
+        marginBottom: 0,
+        ...(highlight
+          ? { borderColor: "#c0392b", background: "#fdf0ee" }
+          : {}),
+      }}
+    >
+      <div style={{ color: "#6f6a61", fontSize: 12, textTransform: "uppercase", letterSpacing: 0.4 }}>
+        {label}
+      </div>
+      <div
+        style={{
+          fontSize: 26,
+          fontWeight: 700,
+          marginTop: 4,
+          color: highlight ? "#c0392b" : undefined,
+        }}
+      >
+        {value}
+      </div>
+      {hint ? (
+        <div style={{ color: "#6f6a61", fontSize: 12, marginTop: 2 }}>{hint}</div>
+      ) : null}
+    </div>
+  );
+}
+
+function VisitsPanel() {
+  return (
+    <div style={cardStyle}>
+      <h3 style={{ marginTop: 0 }}>Customer visits</h3>
+      <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5 }}>
+        <b>Not tracked yet.</b> The store currently has no visit analytics —
+        the privacy policy promises visitors we don&apos;t use tracking
+        pixels. Turning visit tracking on needs the owner&apos;s go-ahead
+        plus a privacy/cookie policy update first. Until then there is no
+        honest visit count or conversion rate to show.
+      </p>
+    </div>
+  );
+}
 
 export default async function AdminPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{
+    error?: string;
+    tab?: string;
+    status?: string;
+    q?: string;
+  }>;
 }) {
   const params = await searchParams;
   const store = await cookies();
-  const authed = verifySessionValue(store.get(ADMIN_COOKIE_NAME)?.value);
+  const role = getSessionRole(store.get(ADMIN_COOKIE_NAME)?.value);
 
-  if (!authed) {
-    const configured = adminPasswordConfigured();
+  if (!role) {
+    const configured = anyPasswordConfigured();
     return (
       <div className="container">
         <section className="section" style={{ maxWidth: 480, margin: "0 auto" }}>
           <h2>Store manager</h2>
-          <p className="sub">Sign in to manage orders and shipping.</p>
+          <p className="sub">
+            Owner and staff sign-in — enter your department password.
+          </p>
           {!configured ? (
             <div className="note">
-              <b>Not set up yet.</b> Add an <b>ADMIN_PASSWORD</b> variable in Vercel
-              (project Settings → Environment Variables, Production) with a password
-              only you know, then redeploy. After that, sign in here with it.
+              <b>Not set up yet.</b> Add an <b>ADMIN_PASSWORD</b> variable in
+              Vercel (project Settings → Environment Variables, Production)
+              with a password only you know, then redeploy. After that, sign
+              in here with it and set up department passwords from the Staff
+              page.
             </div>
           ) : (
             <form action={login} style={{ display: "grid", gap: 12 }}>
@@ -201,13 +482,14 @@ export default async function AdminPage({
               ) : null}
               {params.error === "not-configured" ? (
                 <div className="note">
-                  <b>Admin password is not set yet.</b> Add ADMIN_PASSWORD in Vercel first.
+                  <b>Admin password is not set yet.</b> Add ADMIN_PASSWORD in
+                  Vercel first.
                 </div>
               ) : null}
               <input
                 type="password"
                 name="password"
-                placeholder="Admin password"
+                placeholder="Department password"
                 autoComplete="current-password"
                 required
                 style={inputStyle}
@@ -225,20 +507,108 @@ export default async function AdminPage({
     );
   }
 
-  const { orders, error } = await getOrders();
-  const pending = orders.filter((o) => o.status === "pending").length;
-  const shipped = orders.filter((o) => o.status === "shipped").length;
-  const delivered = orders.filter((o) => o.status === "delivered").length;
+  const allowedTabs = tabsForRole(role);
+  const requestedTab = params.tab as AdminTab | undefined;
+  const tab: AdminTab =
+    requestedTab && canViewTab(role, requestedTab)
+      ? requestedTab
+      : allowedTabs[0];
+
+  const now = Date.now();
+  // HR sees no order data at all, so don't even load it from Stripe.
+  const needsOrders = role !== "hr";
+  const { orders, error } = needsOrders
+    ? await getOrders()
+    : { orders: [] as OrderRow[], error: null };
+  const stats = computeStats(orders, now);
+  const configured = roleConfigured();
+  const seeRevenue = canSeeRevenue(role);
+  const seeShipTo = canSeeShipTo(role);
+  const editShipping = canEditShipping(role);
+  const seeCustomers =
+    role === "owner" || role === "accounting" || role === "support";
+  const seeReviews = canViewTab(role, "reviews");
+  const topProduct = stats.topProducts[0] ?? null;
+
+  const staffAccessSummary =
+    role === "owner" || role === "hr"
+      ? `Department access: ${ADMIN_ROLES.map(
+          (r) =>
+            `${ROLE_LABELS[r]} ${configured[r] ? "configured" : "not set up yet"}`,
+        ).join(", ")}.`
+      : null;
+
+  const assistantSummary: AssistantSummary = {
+    roleLabel: ROLE_LABELS[role],
+    totalOrders: role === "hr" || role === "graphics" ? null : stats.totalOrders,
+    revenue: seeRevenue ? money(stats.revenueCents) : null,
+    averageOrder: seeRevenue ? money(stats.averageOrderCents) : null,
+    ordersLast30Days:
+      role === "hr" || role === "graphics" ? null : stats.last30Orders,
+    revenueLast30Days: seeRevenue ? money(stats.last30RevenueCents) : null,
+    uniqueCustomers: seeCustomers ? stats.uniqueCustomers : null,
+    repeatCustomers: seeCustomers ? stats.repeatCustomers : null,
+    toShip: role === "hr" || role === "graphics" ? null : stats.pending,
+    shipped: role === "hr" || role === "graphics" ? null : stats.shipped,
+    delivered: role === "hr" || role === "graphics" ? null : stats.delivered,
+    lateCount:
+      role === "hr" || role === "graphics" ? null : stats.lateOrders.length,
+    lateToShip: role === "hr" || role === "graphics" ? null : stats.lateToShip,
+    lateDelivery:
+      role === "hr" || role === "graphics" ? null : stats.lateDelivery,
+    topProduct: role === "hr" ? null : (topProduct?.name ?? null),
+    topProductUnits: role === "hr" ? null : (topProduct?.units ?? null),
+    reviewsTotal: seeReviews ? stats.reviewsTotal : null,
+    reviewsFiveStar: seeReviews ? stats.fiveStarCount : null,
+    reviewsAverage:
+      seeReviews && stats.averageRating !== null
+        ? `${stats.averageRating.toFixed(1)} / 5`
+        : null,
+    staffAccess: staffAccessSummary,
+  };
+
+  const statusFilter = STATUSES.some((s) => s.value === params.status)
+    ? params.status
+    : "";
+  const query = (params.q ?? "").trim().toLowerCase();
+  const visibleOrders = orders.filter((o) => {
+    if (statusFilter && o.status !== statusFilter) return false;
+    if (!query) return true;
+    const haystack = [
+      o.name,
+      o.email,
+      o.id,
+      ...o.items.map((i) => i.desc),
+    ]
+      .join(" ")
+      .toLowerCase();
+    return haystack.includes(query);
+  });
+
+  const maxDailyRevenue = Math.max(
+    1,
+    ...stats.daily14.map((d) => d.revenueCents),
+  );
 
   return (
     <div className="container">
       <section className="section">
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 12,
+            flexWrap: "wrap",
+          }}
+        >
           <div>
-            <h2 style={{ marginBottom: 4 }}>Orders</h2>
+            <h2 style={{ marginBottom: 4 }}>Store manager</h2>
             <p className="sub" style={{ margin: 0 }}>
-              {orders.length} paid order{orders.length === 1 ? "" : "s"} · {pending} to
-              ship · {shipped} shipped · {delivered} delivered
+              Signed in as <b>{ROLE_LABELS[role]}</b>
+              {needsOrders
+                ? ` · ${stats.totalOrders} paid order${stats.totalOrders === 1 ? "" : "s"} · ${stats.pending} to ship · ${stats.shipped} shipped · ${stats.delivered} delivered`
+                : ""}
             </p>
           </div>
           <form action={logout}>
@@ -248,82 +618,668 @@ export default async function AdminPage({
           </form>
         </div>
 
-        {error ? <div className="note">{error}</div> : null}
-        {orders.length === 0 && !error ? (
-          <div className="note">
-            No paid orders yet. New orders from the store will appear here automatically.
+        <nav
+          aria-label="Store manager sections"
+          style={{
+            display: "flex",
+            gap: 8,
+            marginTop: 18,
+            overflowX: "auto",
+            paddingBottom: 6,
+            WebkitOverflowScrolling: "touch",
+          }}
+        >
+          {allowedTabs.map((t) => (
+            <a
+              key={t}
+              href={`/admin?tab=${t}`}
+              className={`chip${t === tab ? " active" : ""}`}
+              style={{ whiteSpace: "nowrap", textDecoration: "none" }}
+            >
+              {TAB_LABELS[t]}
+            </a>
+          ))}
+        </nav>
+
+        {error && tab !== "staff" ? <div className="note">{error}</div> : null}
+
+        {tab === "dashboard" ? (
+          <div>
+            <div style={statGridStyle}>
+              <StatCard label="Total orders" value={String(stats.totalOrders)} />
+              {seeRevenue ? (
+                <StatCard
+                  label="Revenue (CAD)"
+                  value={money(stats.revenueCents)}
+                  hint={`Average order ${money(stats.averageOrderCents)}`}
+                />
+              ) : null}
+              {seeCustomers ? (
+                <StatCard
+                  label="Unique customers"
+                  value={String(stats.uniqueCustomers)}
+                  hint={`${stats.repeatCustomers} repeat`}
+                />
+              ) : null}
+              <StatCard label="To ship" value={String(stats.pending)} />
+              <StatCard label="Shipped" value={String(stats.shipped)} />
+              <StatCard label="Delivered" value={String(stats.delivered)} />
+              <StatCard
+                label="Late orders"
+                value={String(stats.lateOrders.length)}
+                hint={`${stats.lateToShip} late to ship · ${stats.lateDelivery} late delivery`}
+                highlight={stats.lateOrders.length > 0}
+              />
+              {seeReviews ? (
+                <StatCard
+                  label="5-star reviews"
+                  value={String(stats.fiveStarCount)}
+                  hint={
+                    stats.reviewsTotal
+                      ? `of ${stats.reviewsTotal} reviews`
+                      : "No reviews collected yet"
+                  }
+                />
+              ) : null}
+              {role !== "shipping" ? (
+                <StatCard
+                  label="Customer visits"
+                  value="—"
+                  hint="Not tracked yet"
+                />
+              ) : null}
+            </div>
+
+            <div style={{ ...cardStyle, marginTop: 16 }}>
+              <h3 style={{ marginTop: 0 }}>Late orders</h3>
+              <p style={{ color: "#6f6a61", fontSize: 13, marginTop: 0 }}>
+                Late = still to ship after {LATE_TO_SHIP_DAYS} days, or
+                shipped more than {LATE_DELIVERY_DAYS} days ago and not
+                delivered yet.
+              </p>
+              {stats.lateOrders.length === 0 ? (
+                <p style={{ margin: 0, fontSize: 14 }}>
+                  No late orders. Everything is on time. 🎉
+                </p>
+              ) : (
+                <div style={{ overflowX: "auto" }}>
+                  <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
+                    <thead>
+                      <tr style={{ textAlign: "left", color: "#6f6a61" }}>
+                        <th style={{ padding: "6px 8px" }}>Customer</th>
+                        <th style={{ padding: "6px 8px" }}>Age</th>
+                        <th style={{ padding: "6px 8px" }}>Status</th>
+                        <th style={{ padding: "6px 8px" }}>Problem</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {stats.lateOrders.map((o) => (
+                        <tr key={o.id} style={{ borderTop: "1px solid #e7e0d3" }}>
+                          <td style={{ padding: "8px" }}>
+                            {o.name || o.email || "Customer"}
+                          </td>
+                          <td style={{ padding: "8px" }}>
+                            {ageDays(o, now)} days
+                          </td>
+                          <td style={{ padding: "8px" }}>{statusLabel(o.status)}</td>
+                          <td style={{ padding: "8px", color: "#c0392b", fontWeight: 600 }}>
+                            {lateReason(o, now)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+
+            {role !== "shipping" ? <VisitsPanel /> : null}
           </div>
         ) : null}
 
-        <div style={{ marginTop: 24 }}>
-          {orders.map((o) => (
-            <div key={o.id} style={cardStyle}>
-              <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
-                <div>
-                  <b style={{ fontSize: 16 }}>{o.name || "Customer"}</b>
-                  <div style={{ color: "#6f6a61", fontSize: 13 }}>
-                    {new Date(o.created).toLocaleString("en-CA", {
-                      dateStyle: "medium",
-                      timeStyle: "short",
-                    })}
-                  </div>
-                </div>
-                <div style={{ textAlign: "right" }}>
-                  <div style={{ fontWeight: 700, fontSize: 16 }}>{money(o.totalCents, o.currency)}</div>
-                  <span className="chip" style={{ marginTop: 4, display: "inline-block" }}>
-                    {statusLabel(o.status)}
-                  </span>
-                </div>
-              </div>
+        {tab === "orders" ? (
+          <div>
+            <form
+              method="get"
+              action="/admin"
+              style={{
+                display: "flex",
+                gap: 10,
+                flexWrap: "wrap",
+                marginTop: 16,
+                alignItems: "end",
+              }}
+            >
+              <input type="hidden" name="tab" value="orders" />
+              <label style={{ fontSize: 13, color: "#6f6a61", flex: "1 1 200px" }}>
+                Search name, email or product
+                <input
+                  name="q"
+                  defaultValue={params.q ?? ""}
+                  placeholder="Search orders"
+                  style={{ ...inputStyle, marginTop: 4 }}
+                />
+              </label>
+              <label style={{ fontSize: 13, color: "#6f6a61", flex: "1 1 160px" }}>
+                Status
+                <select
+                  name="status"
+                  defaultValue={statusFilter}
+                  style={{ ...inputStyle, marginTop: 4 }}
+                >
+                  <option value="">All statuses</option>
+                  {STATUSES.map((s) => (
+                    <option key={s.value} value={s.value}>
+                      {s.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button type="submit" className="btn btn-gold">
+                Filter
+              </button>
+            </form>
 
-              <div style={{ marginTop: 12, fontSize: 14 }}>
-                {o.items.map((it, i) => (
-                  <div key={i} style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
-                    <span>
-                      {it.qty} × {it.desc}
-                    </span>
-                    <span>{money(it.amountCents, o.currency)}</span>
-                  </div>
-                ))}
+            {orders.length === 0 && !error ? (
+              <div className="note">
+                No paid orders yet. New orders from the store will appear here
+                automatically.
               </div>
+            ) : null}
+            {orders.length > 0 && visibleOrders.length === 0 ? (
+              <div className="note">No orders match that filter.</div>
+            ) : null}
 
-              <div style={{ marginTop: 12, fontSize: 14, color: "#6f6a61" }}>
-                {o.email ? <div>{o.email}</div> : null}
-                {o.address ? <div>Ship to: {o.address}</div> : null}
-                <div style={{ fontSize: 12 }}>Order: {o.id}</div>
-              </div>
+            <div style={{ marginTop: 20 }}>
+              {visibleOrders.map((o) => {
+                const late = lateReason(o, now);
+                return (
+                  <div
+                    key={o.id}
+                    style={{
+                      ...cardStyle,
+                      ...(late ? { borderColor: "#c0392b" } : {}),
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        gap: 12,
+                        flexWrap: "wrap",
+                      }}
+                    >
+                      <div>
+                        <b style={{ fontSize: 16 }}>{o.name || "Customer"}</b>
+                        <div style={{ color: "#6f6a61", fontSize: 13 }}>
+                          {new Date(o.created).toLocaleString("en-CA", {
+                            dateStyle: "medium",
+                            timeStyle: "short",
+                          })}{" "}
+                          · {ageDays(o, now)} days ago
+                        </div>
+                      </div>
+                      <div style={{ textAlign: "right" }}>
+                        {seeRevenue ? (
+                          <div style={{ fontWeight: 700, fontSize: 16 }}>
+                            {money(o.totalCents, o.currency)}
+                          </div>
+                        ) : null}
+                        <span
+                          className="chip"
+                          style={{ marginTop: 4, display: "inline-block" }}
+                        >
+                          {statusLabel(o.status)}
+                        </span>
+                        {late ? (
+                          <span
+                            className="chip"
+                            style={{
+                              marginTop: 4,
+                              marginLeft: 6,
+                              display: "inline-block",
+                              background: "#c0392b",
+                              color: "#fff",
+                            }}
+                          >
+                            {late}
+                          </span>
+                        ) : null}
+                      </div>
+                    </div>
 
-              <form action={updateOrder} style={{ marginTop: 14, display: "grid", gap: 10 }}>
-                <input type="hidden" name="sessionId" value={o.id} />
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-                  <label style={{ fontSize: 13, color: "#6f6a61" }}>
-                    Status
-                    <select name="status" defaultValue={o.status} style={{ ...inputStyle, marginTop: 4 }}>
-                      {STATUSES.map((s) => (
-                        <option key={s.value} value={s.value}>
-                          {s.label}
-                        </option>
+                    <div style={{ marginTop: 12, fontSize: 14 }}>
+                      {o.items.map((it, i) => (
+                        <div
+                          key={i}
+                          style={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                            gap: 12,
+                          }}
+                        >
+                          <span>
+                            {it.qty} × {it.desc}
+                          </span>
+                          {seeRevenue ? (
+                            <span>{money(it.amountCents, o.currency)}</span>
+                          ) : null}
+                        </div>
                       ))}
-                    </select>
-                  </label>
-                  <label style={{ fontSize: 13, color: "#6f6a61" }}>
-                    Carrier
-                    <input name="carrier" defaultValue={o.carrier} placeholder="e.g. Canada Post" style={{ ...inputStyle, marginTop: 4 }} />
-                  </label>
-                </div>
-                <label style={{ fontSize: 13, color: "#6f6a61" }}>
-                  Tracking number
-                  <input name="tracking" defaultValue={o.tracking} placeholder="Tracking number" style={{ ...inputStyle, marginTop: 4 }} />
-                </label>
-                <div>
-                  <button type="submit" className="btn btn-gold">
-                    Save shipping
-                  </button>
-                </div>
-              </form>
+                    </div>
+
+                    <div style={{ marginTop: 12, fontSize: 14, color: "#6f6a61" }}>
+                      {o.email ? <div>{o.email}</div> : null}
+                      {seeShipTo && o.address ? (
+                        <div>Ship to: {o.address}</div>
+                      ) : null}
+                      {!editShipping && (o.carrier || o.tracking) ? (
+                        <div>
+                          {o.carrier ? `${o.carrier} · ` : ""}
+                          {o.tracking ? `Tracking: ${o.tracking}` : ""}
+                        </div>
+                      ) : null}
+                      <div style={{ fontSize: 12 }}>Order: {o.id}</div>
+                    </div>
+
+                    {editShipping ? (
+                      <form
+                        action={updateOrder}
+                        style={{ marginTop: 14, display: "grid", gap: 10 }}
+                      >
+                        <input type="hidden" name="sessionId" value={o.id} />
+                        <div
+                          style={{
+                            display: "grid",
+                            gridTemplateColumns: "1fr 1fr",
+                            gap: 10,
+                          }}
+                        >
+                          <label style={{ fontSize: 13, color: "#6f6a61" }}>
+                            Status
+                            <select
+                              name="status"
+                              defaultValue={o.status}
+                              style={{ ...inputStyle, marginTop: 4 }}
+                            >
+                              {STATUSES.map((s) => (
+                                <option key={s.value} value={s.value}>
+                                  {s.label}
+                                </option>
+                              ))}
+                            </select>
+                          </label>
+                          <label style={{ fontSize: 13, color: "#6f6a61" }}>
+                            Carrier
+                            <input
+                              name="carrier"
+                              defaultValue={o.carrier}
+                              placeholder="e.g. Canada Post"
+                              style={{ ...inputStyle, marginTop: 4 }}
+                            />
+                          </label>
+                        </div>
+                        <label style={{ fontSize: 13, color: "#6f6a61" }}>
+                          Tracking number
+                          <input
+                            name="tracking"
+                            defaultValue={o.tracking}
+                            placeholder="Tracking number"
+                            style={{ ...inputStyle, marginTop: 4 }}
+                          />
+                        </label>
+                        <div>
+                          <button type="submit" className="btn btn-gold">
+                            Save shipping
+                          </button>
+                        </div>
+                      </form>
+                    ) : null}
+                  </div>
+                );
+              })}
             </div>
-          ))}
-        </div>
+          </div>
+        ) : null}
+
+        {tab === "analytics" ? (
+          <div>
+            <div style={statGridStyle}>
+              <StatCard
+                label="Orders · last 30 days"
+                value={String(stats.last30Orders)}
+              />
+              <StatCard
+                label="Revenue · last 30 days"
+                value={money(stats.last30RevenueCents)}
+              />
+              <StatCard
+                label="Revenue · all time"
+                value={money(stats.revenueCents)}
+                hint={`Average order ${money(stats.averageOrderCents)}`}
+              />
+              <StatCard
+                label="Repeat customers"
+                value={String(stats.repeatCustomers)}
+                hint={`of ${stats.uniqueCustomers} unique customers`}
+              />
+              <StatCard
+                label="Conversion rate"
+                value="—"
+                hint="Visits are not tracked yet"
+              />
+            </div>
+
+            <div style={{ ...cardStyle, marginTop: 16 }}>
+              <h3 style={{ marginTop: 0 }}>Daily revenue · last 14 days</h3>
+              <div style={{ overflowX: "auto" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "flex-end",
+                    gap: 6,
+                    minWidth: 560,
+                    height: 180,
+                    paddingTop: 8,
+                  }}
+                >
+                  {stats.daily14.map((d, i) => (
+                    <div
+                      key={i}
+                      title={`${d.label}: ${d.orders} orders, ${money(d.revenueCents)}`}
+                      style={{
+                        flex: 1,
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                        justifyContent: "flex-end",
+                        height: "100%",
+                        gap: 6,
+                      }}
+                    >
+                      <div style={{ fontSize: 11, color: "#6f6a61" }}>
+                        {d.orders > 0 ? d.orders : ""}
+                      </div>
+                      <div
+                        style={{
+                          width: "100%",
+                          maxWidth: 36,
+                          height: `${Math.max(
+                            d.revenueCents > 0 ? 4 : 1,
+                            (d.revenueCents / maxDailyRevenue) * 120,
+                          )}px`,
+                          background: d.revenueCents > 0 ? "#b8860b" : "#e7e0d3",
+                          borderRadius: "4px 4px 0 0",
+                        }}
+                      />
+                      <div
+                        style={{
+                          fontSize: 10,
+                          color: "#6f6a61",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {d.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <p style={{ color: "#6f6a61", fontSize: 12, marginBottom: 0 }}>
+                Bars show daily revenue; the number above a bar is that
+                day&apos;s order count.
+              </p>
+            </div>
+
+            <div style={cardStyle}>
+              <h3 style={{ marginTop: 0 }}>Top products</h3>
+              {stats.topProducts.length === 0 ? (
+                <p style={{ margin: 0, fontSize: 14 }}>
+                  No sales yet — top products will appear here after the first
+                  paid orders.
+                </p>
+              ) : (
+                <div style={{ overflowX: "auto" }}>
+                  <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
+                    <thead>
+                      <tr style={{ textAlign: "left", color: "#6f6a61" }}>
+                        <th style={{ padding: "6px 8px" }}>Product</th>
+                        <th style={{ padding: "6px 8px" }}>Units sold</th>
+                        <th style={{ padding: "6px 8px" }}>Revenue</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {stats.topProducts.slice(0, 8).map((p) => (
+                        <tr key={p.name} style={{ borderTop: "1px solid #e7e0d3" }}>
+                          <td style={{ padding: "8px" }}>{p.name}</td>
+                          <td style={{ padding: "8px" }}>{p.units}</td>
+                          <td style={{ padding: "8px" }}>{money(p.revenueCents)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+                gap: 16,
+              }}
+            >
+              <div style={cardStyle}>
+                <h3 style={{ marginTop: 0 }}>Orders by status</h3>
+                <p style={{ fontSize: 14, lineHeight: 1.7, margin: 0 }}>
+                  To ship: <b>{stats.pending}</b>
+                  <br />
+                  Shipped: <b>{stats.shipped}</b>
+                  <br />
+                  Delivered: <b>{stats.delivered}</b>
+                  <br />
+                  Late: <b>{stats.lateOrders.length}</b>
+                </p>
+              </div>
+              <div style={cardStyle}>
+                <h3 style={{ marginTop: 0 }}>Orders by ship-to country</h3>
+                {stats.ordersByCountry.length === 0 ? (
+                  <p style={{ margin: 0, fontSize: 14 }}>No orders yet.</p>
+                ) : (
+                  <p style={{ fontSize: 14, lineHeight: 1.7, margin: 0 }}>
+                    {stats.ordersByCountry.map((c) => (
+                      <span key={c.country}>
+                        {c.country}: <b>{c.count}</b>
+                        <br />
+                      </span>
+                    ))}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <VisitsPanel />
+          </div>
+        ) : null}
+
+        {tab === "design" ? (
+          <div>
+            <div style={statGridStyle}>
+              <StatCard
+                label="Designs sold"
+                value={String(stats.distinctDesignsSold)}
+              />
+              <StatCard label="Total units sold" value={String(stats.totalUnits)} />
+              <StatCard
+                label="Top design"
+                value={topProduct ? `${topProduct.units} units` : "—"}
+                hint={topProduct?.name ?? "No sales yet"}
+              />
+            </div>
+            <div style={{ ...cardStyle, marginTop: 16 }}>
+              <h3 style={{ marginTop: 0 }}>Top-selling designs by units</h3>
+              {stats.topProducts.length === 0 ? (
+                <p style={{ margin: 0, fontSize: 14 }}>
+                  No sales yet — when paid orders come in, the designs
+                  customers actually buy will rank here, so Graphics can see
+                  what to make more of.
+                </p>
+              ) : (
+                <div style={{ overflowX: "auto" }}>
+                  <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
+                    <thead>
+                      <tr style={{ textAlign: "left", color: "#6f6a61" }}>
+                        <th style={{ padding: "6px 8px" }}>Design</th>
+                        <th style={{ padding: "6px 8px" }}>Units sold</th>
+                        {seeRevenue ? (
+                          <th style={{ padding: "6px 8px" }}>Revenue</th>
+                        ) : null}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {stats.topProducts.slice(0, 15).map((p) => (
+                        <tr key={p.name} style={{ borderTop: "1px solid #e7e0d3" }}>
+                          <td style={{ padding: "8px" }}>{p.name}</td>
+                          <td style={{ padding: "8px" }}>{p.units}</td>
+                          {seeRevenue ? (
+                            <td style={{ padding: "8px" }}>
+                              {money(p.revenueCents)}
+                            </td>
+                          ) : null}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </div>
+        ) : null}
+
+        {tab === "staff" ? (
+          <div>
+            <div style={{ ...cardStyle, marginTop: 16 }}>
+              <h3 style={{ marginTop: 0 }}>Staff &amp; Departments</h3>
+              <p style={{ fontSize: 14, lineHeight: 1.55 }}>
+                Each department signs in at <b>/admin</b> with its own
+                password and only sees its own part of the store.
+                {role === "owner"
+                  ? " To give a department access: in Vercel go to the project → Settings → Environment Variables → Production, add that department's variable below with a password, redeploy, then share that password only with that department. To remove access, change or delete that variable and redeploy — existing sign-ins for that department stop working right away."
+                  : " This page is read-only for HR. The owner sets or changes department passwords in Vercel."}
+              </p>
+              {role === "owner" ? (
+                <p style={{ fontSize: 14, lineHeight: 1.55 }}>
+                  <b>Use a different password for every department</b> — and
+                  different from your owner password. If two passwords are the
+                  same, that password signs in with the higher access.
+                </p>
+              ) : null}
+              <div style={{ overflowX: "auto" }}>
+                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, minWidth: 640 }}>
+                  <thead>
+                    <tr style={{ textAlign: "left", color: "#6f6a61" }}>
+                      <th style={{ padding: "6px 8px" }}>Department</th>
+                      <th style={{ padding: "6px 8px" }}>Access</th>
+                      <th style={{ padding: "6px 8px" }}>Can see / do</th>
+                      <th style={{ padding: "6px 8px" }}>Vercel variable</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {ADMIN_ROLES.map((r) => (
+                      <tr key={r} style={{ borderTop: "1px solid #e7e0d3" }}>
+                        <td style={{ padding: "8px", fontWeight: 600 }}>
+                          {ROLE_LABELS[r]}
+                        </td>
+                        <td style={{ padding: "8px", whiteSpace: "nowrap" }}>
+                          {configured[r] ? (
+                            <span style={{ color: "#1e7d32", fontWeight: 600 }}>
+                              Configured
+                            </span>
+                          ) : (
+                            <span style={{ color: "#6f6a61" }}>
+                              Not set up yet
+                            </span>
+                          )}
+                        </td>
+                        <td style={{ padding: "8px" }}>
+                          {ROLE_ACCESS_SUMMARY[r]}
+                        </td>
+                        <td style={{ padding: "8px" }}>
+                          <code>{ROLE_ENV_VARS[r]}</code>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {role === "owner" ? (
+                <p style={{ color: "#6f6a61", fontSize: 13, lineHeight: 1.55 }}>
+                  Phase 1 uses one shared password per department. Individual
+                  named staff accounts (each person with their own login)
+                  need a database — that is a Phase 2 upgrade.
+                </p>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
+
+        {tab === "reviews" ? (
+          <div>
+            <div style={statGridStyle}>
+              <StatCard label="Total reviews" value={String(stats.reviewsTotal)} />
+              <StatCard label="5-star reviews" value={String(stats.fiveStarCount)} />
+              <StatCard
+                label="Average rating"
+                value={
+                  stats.averageRating !== null
+                    ? `${stats.averageRating.toFixed(1)} / 5`
+                    : "—"
+                }
+              />
+            </div>
+            <div style={{ ...cardStyle, marginTop: 16 }}>
+              <h3 style={{ marginTop: 0 }}>Reviews per product</h3>
+              {stats.reviewsByProduct.length === 0 ? (
+                <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55 }}>
+                  No reviews collected yet — reviews will appear here per
+                  product once review collection is turned on. We never show
+                  fake reviews.
+                </p>
+              ) : (
+                <div style={{ overflowX: "auto" }}>
+                  <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
+                    <thead>
+                      <tr style={{ textAlign: "left", color: "#6f6a61" }}>
+                        <th style={{ padding: "6px 8px" }}>Product</th>
+                        <th style={{ padding: "6px 8px" }}>Reviews</th>
+                        <th style={{ padding: "6px 8px" }}>5-star</th>
+                        <th style={{ padding: "6px 8px" }}>Average</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {stats.reviewsByProduct.map((r) => (
+                        <tr key={r.product} style={{ borderTop: "1px solid #e7e0d3" }}>
+                          <td style={{ padding: "8px" }}>{r.product}</td>
+                          <td style={{ padding: "8px" }}>{r.count}</td>
+                          <td style={{ padding: "8px" }}>{r.fiveStar}</td>
+                          <td style={{ padding: "8px" }}>
+                            {(r.ratingSum / r.count).toFixed(1)} / 5
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </div>
+        ) : null}
+
+        {tab === "assistant" ? (
+          <div style={{ marginTop: 16 }}>
+            <AdminAssistant summary={assistantSummary} />
+          </div>
+        ) : null}
       </section>
     </div>
   );
