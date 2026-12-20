@@ -112,7 +112,7 @@ function answer(question: string, s: AssistantSummary): string {
   }
 
   if (/(help|what can you|options|menu)/.test(q)) {
-    return "I can answer from your store data: how many orders, revenue and average order, late orders, shipping status, top-selling design, unique and repeat customers, reviews, customer visits (not tracked yet), and staff access. Try one of the quick questions below.";
+    return "I can answer from your store data: how many orders, revenue and average order, late orders, shipping status, top-selling design, unique and repeat customers, reviews, visits & views (website counted anonymously, numbers only), and staff access. Try one of the quick questions below.";
   }
 
   return "I can only answer from your store data, so I don't have that one. Try asking about: orders, revenue, late orders, shipping status, top-selling design, customers, reviews, visits, or staff access.";

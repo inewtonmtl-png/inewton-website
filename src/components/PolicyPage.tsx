@@ -37,7 +37,17 @@ export type PolicyLang = {
  * French language), with in-page anchor links to each language.
  * Body text is plain strings so policies stay easy to review and edit.
  */
-export default function PolicyPage({ fr, en }: { fr: PolicyLang; en: PolicyLang }) {
+export default function PolicyPage({
+  fr,
+  en,
+  updatedFr = POLICY_UPDATED_FR,
+  updatedEn = POLICY_UPDATED_EN,
+}: {
+  fr: PolicyLang;
+  en: PolicyLang;
+  updatedFr?: string;
+  updatedEn?: string;
+}) {
   return (
     <div className="container section" style={{ maxWidth: 820 }}>
       <p style={{ margin: "0 0 18px", fontSize: 14 }}>
@@ -45,9 +55,9 @@ export default function PolicyPage({ fr, en }: { fr: PolicyLang; en: PolicyLang 
         {"  ·  "}
         <a href={`#${en.id}`}>English</a>
       </p>
-      <PolicyBlock lang={fr} updated={`Dernière mise à jour : ${POLICY_UPDATED_FR}.`} />
+      <PolicyBlock lang={fr} updated={`Dernière mise à jour : ${updatedFr}.`} />
       <hr style={{ border: "none", borderTop: "1px solid var(--line)", margin: "36px 0" }} />
-      <PolicyBlock lang={en} updated={`Last updated: ${POLICY_UPDATED_EN}.`} />
+      <PolicyBlock lang={en} updated={`Last updated: ${updatedEn}.`} />
     </div>
   );
 }

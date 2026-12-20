@@ -35,6 +35,10 @@ import {
   readSocialMetrics,
   type SocialMetrics,
 } from "@/lib/socialMetrics";
+import {
+  readWebsiteViews,
+  type WebsiteViewSummary,
+} from "@/lib/websiteViews";
 
 export const metadata = {
   title: "Store manager | iNewton",
@@ -314,11 +318,13 @@ async function login(formData: FormData) {
   }
   const { value, maxAge } = makeSessionValue(auth.role, auth.version);
   const store = await cookies();
+  // Path "/" (not "/admin") so the anonymous view counter at
+  // /api/view can see the session cookie and never count staff.
   store.set(ADMIN_COOKIE_NAME, value, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
-    path: "/admin",
+    path: "/",
     maxAge,
   });
   redirect("/admin");
@@ -327,15 +333,17 @@ async function login(formData: FormData) {
 async function logout() {
   "use server";
   const store = await cookies();
-  // Clear with the same path the cookie was set with, or the browser
-  // keeps the /admin cookie and sign-out does nothing.
-  store.set(ADMIN_COOKIE_NAME, "", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/admin",
-    maxAge: 0,
-  });
+  // Clear both the current "/" cookie and any older "/admin" cookie,
+  // or the browser keeps one and sign-out does nothing.
+  for (const path of ["/", "/admin"]) {
+    store.set(ADMIN_COOKIE_NAME, "", {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path,
+      maxAge: 0,
+    });
+  }
   redirect("/admin");
 }
 
@@ -534,17 +542,48 @@ function fmtCount(n: number | null): string {
 // must gate on seeViews; the numbers live in Stripe metadata, never
 // in this public repo or any public route. Periods differ per
 // channel, so there is deliberately no single added-up total.
-function VisitsPanel({ metrics }: { metrics: SocialMetrics | null }) {
+function VisitsPanel({
+  metrics,
+  website,
+}: {
+  metrics: SocialMetrics | null;
+  website: WebsiteViewSummary | null;
+}) {
+  const websiteCards: { label: string; value: string; hint: string }[] =
+    website
+      ? [
+          {
+            label: "Website page views · 30 days",
+            value: fmtCount(website.views30d),
+            hint: `${fmtCount(website.viewsToday)} today · ${fmtCount(website.views7d)} last 7 days · ${fmtCount(website.viewsTotal)} total since ${website.since}`,
+          },
+          {
+            label: "Website visits · 30 days",
+            value: fmtCount(website.visits30d),
+            hint: `${fmtCount(website.visitsToday)} today · ${fmtCount(website.visits7d)} last 7 days · ${fmtCount(website.visitsTotal)} total since ${website.since}`,
+          },
+        ]
+      : [
+          {
+            label: "Website views & visits",
+            value: "—",
+            hint: "Anonymous counting is starting — numbers will appear here",
+          },
+        ];
   if (!metrics) {
     return (
       <div style={cardStyle}>
         <h3 style={{ marginTop: 0 }}>Visits &amp; Views (private)</h3>
         <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5 }}>
           Channel numbers are being updated — Instagram, Facebook,
-          Marketplace and YouTube views will appear here shortly. Website
-          visits are not tracked (the privacy policy promises no tracking
-          pixels).
+          Marketplace and YouTube views will appear here shortly.
         </p>
+        <div style={{ ...statGridStyle, marginTop: 12 }}>
+          {websiteCards.map((c) => (
+            <StatCard key={c.label} label={c.label} value={c.value} hint={c.hint} />
+          ))}
+        </div>
+        <WebsitePrivacyNote />
       </div>
     );
   }
@@ -572,11 +611,7 @@ function VisitsPanel({ metrics }: { metrics: SocialMetrics | null }) {
       value: fmtCount(metrics.youtube.views),
       hint: `${metrics.youtube.periodLabel} · ${fmtCount(metrics.youtube.subscribers)} subscribers · ${fmtCount(metrics.youtube.videos)} videos`,
     },
-    {
-      label: "Website visits",
-      value: "—",
-      hint: "Not tracked yet — privacy policy promises no tracking pixels",
-    },
+    ...websiteCards,
   ];
   return (
     <div style={cardStyle}>
@@ -591,6 +626,76 @@ function VisitsPanel({ metrics }: { metrics: SocialMetrics | null }) {
           <StatCard key={c.label} label={c.label} value={c.value} hint={c.hint} />
         ))}
       </div>
+      <WebsitePrivacyNote />
+    </div>
+  );
+}
+
+function WebsitePrivacyNote() {
+  return (
+    <p style={{ color: "#6f6a61", fontSize: 12, marginBottom: 0, lineHeight: 1.5 }}>
+      Website counting is anonymous numbers only — no personal data, no
+      cookies, no identifiers. &ldquo;Visits&rdquo; means browser sessions
+      counted anonymously; we cannot know unique people without tracking,
+      so none is collected. Signed-in staff and obvious bots are not
+      counted. Counting since December 20, 2026.
+    </p>
+  );
+}
+
+function WebsiteDailyChart({ website }: { website: WebsiteViewSummary }) {
+  const max = Math.max(1, ...website.daily14.map((d) => d.views));
+  return (
+    <div style={{ ...cardStyle, marginTop: 16 }}>
+      <h3 style={{ marginTop: 0 }}>Website views · last 14 days</h3>
+      <div style={{ overflowX: "auto" }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "flex-end",
+            gap: 6,
+            minWidth: 560,
+            height: 160,
+            paddingTop: 8,
+          }}
+        >
+          {website.daily14.map((d) => (
+            <div
+              key={d.dayKey}
+              title={`${d.label}: ${d.views} page views, ${d.visits} visits`}
+              style={{
+                flex: 1,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "flex-end",
+                height: "100%",
+                gap: 6,
+              }}
+            >
+              <div style={{ fontSize: 11, color: "#6f6a61" }}>
+                {d.views > 0 ? d.views : ""}
+              </div>
+              <div
+                style={{
+                  width: "100%",
+                  maxWidth: 36,
+                  height: `${Math.max(d.views > 0 ? 4 : 1, (d.views / max) * 100)}px`,
+                  background: d.views > 0 ? "#2e6f5e" : "#e7e0d3",
+                  borderRadius: "4px 4px 0 0",
+                }}
+              />
+              <div style={{ fontSize: 10, color: "#6f6a61", whiteSpace: "nowrap" }}>
+                {d.label}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <p style={{ color: "#6f6a61", fontSize: 12, marginBottom: 0 }}>
+        Bars show anonymous website page views per day (Toronto time);
+        counting since {website.since}.
+      </p>
     </div>
   );
 }
@@ -691,6 +796,7 @@ export default async function AdminPage({
   // Visits & Views are private: Owner + Accounting only.
   const seeViews = role === "owner" || role === "accounting";
   const socialMetrics = seeViews ? await readSocialMetrics() : null;
+  const websiteViews = seeViews ? await readWebsiteViews() : null;
   const topProduct = stats.topProducts[0] ?? null;
 
   const staffAccessSummary =
@@ -728,10 +834,16 @@ export default async function AdminPage({
         ? `${stats.averageRating.toFixed(1)} / 5`
         : null,
     staffAccess: staffAccessSummary,
-    viewsSummary:
-      seeViews && socialMetrics
-        ? `Visits & Views (private, updated ${socialMetrics.updatedAt}): Instagram ${socialMetrics.instagram.handle} ${fmtCount(socialMetrics.instagram.views)} views (${socialMetrics.instagram.periodLabel}), ${fmtCount(socialMetrics.instagram.profileVisits)} profile visits, ${fmtCount(socialMetrics.instagram.followers)} followers. Facebook Page ${fmtCount(socialMetrics.facebookPage.views)} views (${socialMetrics.facebookPage.periodLabel}), ${fmtCount(socialMetrics.facebookPage.profileVisits)} profile visits, ${fmtCount(socialMetrics.facebookPage.followers)} followers. Marketplace ${fmtCount(socialMetrics.marketplace.activeListings)} active listings (listing view counts are not returned by Facebook's tool). YouTube ${socialMetrics.youtube.handle} ${fmtCount(socialMetrics.youtube.views)} views (${socialMetrics.youtube.periodLabel}), ${fmtCount(socialMetrics.youtube.subscribers)} subscribers. Website visits are not tracked yet (privacy policy: no tracking pixels). Periods differ per channel, so there is no single added-up total.`
-        : null,
+    viewsSummary: seeViews
+      ? [
+          websiteViews
+            ? `Website (anonymous numbers only, no personal data, counting since ${websiteViews.since}): ${fmtCount(websiteViews.viewsToday)} page views and ${fmtCount(websiteViews.visitsToday)} visits today, ${fmtCount(websiteViews.views30d)} page views and ${fmtCount(websiteViews.visits30d)} visits in the last 30 days, ${fmtCount(websiteViews.viewsTotal)} page views total. Visits are anonymous browser sessions — unique people cannot be known without tracking, so none is collected.`
+            : "Website anonymous view counting is starting.",
+          socialMetrics
+            ? `Channels (private, updated ${socialMetrics.updatedAt}): Instagram ${socialMetrics.instagram.handle} ${fmtCount(socialMetrics.instagram.views)} views (${socialMetrics.instagram.periodLabel}), ${fmtCount(socialMetrics.instagram.profileVisits)} profile visits, ${fmtCount(socialMetrics.instagram.followers)} followers. Facebook Page ${fmtCount(socialMetrics.facebookPage.views)} views (${socialMetrics.facebookPage.periodLabel}), ${fmtCount(socialMetrics.facebookPage.profileVisits)} profile visits, ${fmtCount(socialMetrics.facebookPage.followers)} followers. Marketplace ${fmtCount(socialMetrics.marketplace.activeListings)} active listings (listing view counts are not returned by Facebook's tool). YouTube ${socialMetrics.youtube.handle} ${fmtCount(socialMetrics.youtube.views)} views (${socialMetrics.youtube.periodLabel}), ${fmtCount(socialMetrics.youtube.subscribers)} subscribers. Periods differ per channel, so there is no single added-up total.`
+            : "Channel numbers are being updated.",
+        ].join(" ")
+      : null,
   };
 
   const statusFilter = STATUSES.some((s) => s.value === params.status)
@@ -907,7 +1019,7 @@ export default async function AdminPage({
               )}
             </div>
 
-            {seeViews ? <VisitsPanel metrics={socialMetrics} /> : null}
+            {seeViews ? <VisitsPanel metrics={socialMetrics} website={websiteViews} /> : null}
           </div>
         ) : null}
 
@@ -1138,9 +1250,17 @@ export default async function AdminPage({
                 hint={`of ${stats.uniqueCustomers} unique customers`}
               />
               <StatCard
-                label="Conversion rate"
-                value="—"
-                hint="Website visits are not tracked yet"
+                label="Conversion rate · 30 days"
+                value={
+                  websiteViews && websiteViews.visits30d > 0
+                    ? `${((stats.last30Orders / websiteViews.visits30d) * 100).toFixed(1)}%`
+                    : "—"
+                }
+                hint={
+                  websiteViews && websiteViews.visits30d > 0
+                    ? `${stats.last30Orders} orders ÷ ${fmtCount(websiteViews.visits30d)} anonymous website visits (last 30 days)`
+                    : "Needs anonymous website visits first (counting since Dec 20, 2026)"
+                }
               />
             </div>
 
@@ -1272,7 +1392,8 @@ export default async function AdminPage({
               </div>
             </div>
 
-            <VisitsPanel metrics={socialMetrics} />
+            <VisitsPanel metrics={socialMetrics} website={websiteViews} />
+            {websiteViews ? <WebsiteDailyChart website={websiteViews} /> : null}
           </div>
         ) : null}
 
