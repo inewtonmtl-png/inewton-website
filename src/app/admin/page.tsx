@@ -6,21 +6,28 @@ import Stripe from "stripe";
 import {
   ADMIN_COOKIE_NAME,
   ADMIN_ROLES,
+  DEPARTMENT_ROLES,
   ROLE_ACCESS_SUMMARY,
-  ROLE_ENV_VARS,
   ROLE_LABELS,
   anyPasswordConfigured,
   canEditShipping,
   canSeeRevenue,
   canSeeShipTo,
   canViewTab,
-  detectRoleForPassword,
-  getSessionRole,
+  isDepartmentRole,
   makeSessionValue,
-  roleConfigured,
   tabsForRole,
+  type AdminRole,
   type AdminTab,
 } from "@/lib/adminAuth";
+import {
+  authenticatePassword,
+  getSessionRoleAsync,
+  getStaffAccessStatus,
+  isOwnerSession,
+  removeDepartmentPassword,
+  setDepartmentPassword,
+} from "@/lib/staffAccess";
 import AdminAssistant, {
   type AssistantSummary,
 } from "@/components/AdminAssistant";
@@ -32,11 +39,13 @@ export const metadata = {
 
 export const dynamic = "force-dynamic";
 
-// Department access (Phase 1): one shared password per department, set by
-// the owner in Vercel env vars. Permissions are enforced here on the
-// server — a department never receives data it must not see (it is not
-// rendered at all, not merely hidden). HR never triggers a Stripe order
-// load. Named individual accounts need a database (Phase 2).
+// Department access: one shared password per department, set by the
+// owner right here in the Staff tab (hashed, stored via staffAccess.ts —
+// no Vercel step). Permissions are enforced here on the server — a
+// department never receives data it must not see (it is not rendered at
+// all, not merely hidden). HR never triggers a Stripe order load and
+// sees the Staff tab read-only. Named individual accounts need a
+// database (Phase 2).
 
 type OrderItem = { desc: string; qty: number; amountCents: number };
 
@@ -289,14 +298,17 @@ function computeStats(orders: OrderRow[], now: number) {
 async function login(formData: FormData) {
   "use server";
   const password = String(formData.get("password") ?? "");
-  if (!anyPasswordConfigured()) {
-    redirect("/admin?error=not-configured");
+  const auth = await authenticatePassword(password);
+  if (!auth) {
+    // Slow down password guessing.
+    await new Promise((resolve) => setTimeout(resolve, 800));
+    redirect(
+      anyPasswordConfigured()
+        ? "/admin?error=wrong-password"
+        : "/admin?error=not-configured",
+    );
   }
-  const role = detectRoleForPassword(password);
-  if (!role) {
-    redirect("/admin?error=wrong-password");
-  }
-  const { value, maxAge } = makeSessionValue(role);
+  const { value, maxAge } = makeSessionValue(auth.role, auth.version);
   const store = await cookies();
   store.set(ADMIN_COOKIE_NAME, value, {
     httpOnly: true,
@@ -326,7 +338,7 @@ async function logout() {
 async function updateOrder(formData: FormData) {
   "use server";
   const store = await cookies();
-  const role = getSessionRole(store.get(ADMIN_COOKIE_NAME)?.value);
+  const role = await getSessionRoleAsync(store.get(ADMIN_COOKIE_NAME)?.value);
   if (!role) {
     redirect("/admin");
   }
@@ -359,6 +371,87 @@ async function updateOrder(formData: FormData) {
   }
   revalidatePath("/admin");
   redirect("/admin?tab=orders");
+}
+
+async function setStaffPassword(formData: FormData) {
+  "use server";
+  const store = await cookies();
+  // Server-enforced: only the owner may set department passwords.
+  if (!(await isOwnerSession(store.get(ADMIN_COOKIE_NAME)?.value))) {
+    redirect("/admin");
+  }
+  const role = String(formData.get("role") ?? "");
+  const password = String(formData.get("password") ?? "");
+  if (!isDepartmentRole(role)) {
+    redirect("/admin?tab=staff&notice=error-invalid");
+  }
+  const result = await setDepartmentPassword(role, password);
+  if (!result.ok) {
+    redirect(`/admin?tab=staff&notice=error-${result.reason}`);
+  }
+  revalidatePath("/admin");
+  redirect(`/admin?tab=staff&notice=saved-${role}`);
+}
+
+async function removeStaffPassword(formData: FormData) {
+  "use server";
+  const store = await cookies();
+  // Server-enforced: only the owner may remove department access.
+  if (!(await isOwnerSession(store.get(ADMIN_COOKIE_NAME)?.value))) {
+    redirect("/admin");
+  }
+  const role = String(formData.get("role") ?? "");
+  if (!isDepartmentRole(role)) {
+    redirect("/admin?tab=staff&notice=error-invalid");
+  }
+  const result = await removeDepartmentPassword(role);
+  if (!result.ok) {
+    redirect("/admin?tab=staff&notice=error-storage");
+  }
+  revalidatePath("/admin");
+  redirect(`/admin?tab=staff&notice=removed-${role}`);
+}
+
+const STAFF_NOTICES: Record<string, { ok: boolean; text: string }> = {
+  "error-too-short": {
+    ok: false,
+    text: "Password is too short — use at least 8 characters.",
+  },
+  "error-same-as-owner": {
+    ok: false,
+    text: "That is your owner password. Choose a different password for the department.",
+  },
+  "error-same-as-department": {
+    ok: false,
+    text: "That password is already used by another department. Choose a different one.",
+  },
+  "error-storage": {
+    ok: false,
+    text: "Saving is unavailable right now. Please try again in a few minutes.",
+  },
+  "error-invalid": { ok: false, text: "Something went wrong. Please try again." },
+};
+
+function staffNotice(notice: string | undefined): { ok: boolean; text: string } | null {
+  if (!notice) return null;
+  if (STAFF_NOTICES[notice]) return STAFF_NOTICES[notice];
+  for (const prefix of ["saved-", "removed-"] as const) {
+    if (notice.startsWith(prefix)) {
+      const role = notice.slice(prefix.length);
+      if (isDepartmentRole(role)) {
+        return prefix === "saved-"
+          ? {
+              ok: true,
+              text: `${ROLE_LABELS[role]} password saved. They can sign in at /admin with it right away — share it only with ${ROLE_LABELS[role]}.`,
+            }
+          : {
+              ok: true,
+              text: `${ROLE_LABELS[role]} access removed. Their password no longer works.`,
+            };
+      }
+    }
+  }
+  return null;
 }
 
 const cardStyle: CSSProperties = {
@@ -450,11 +543,12 @@ export default async function AdminPage({
     tab?: string;
     status?: string;
     q?: string;
+    notice?: string;
   }>;
 }) {
   const params = await searchParams;
   const store = await cookies();
-  const role = getSessionRole(store.get(ADMIN_COOKIE_NAME)?.value);
+  const role = await getSessionRoleAsync(store.get(ADMIN_COOKIE_NAME)?.value);
 
   if (!role) {
     const configured = anyPasswordConfigured();
@@ -467,11 +561,8 @@ export default async function AdminPage({
           </p>
           {!configured ? (
             <div className="note">
-              <b>Not set up yet.</b> Add an <b>ADMIN_PASSWORD</b> variable in
-              Vercel (project Settings → Environment Variables, Production)
-              with a password only you know, then redeploy. After that, sign
-              in here with it and set up department passwords from the Staff
-              page.
+              <b>Not set up yet.</b> The owner password has not been
+              configured for this site yet.
             </div>
           ) : (
             <form action={login} style={{ display: "grid", gap: 12 }}>
@@ -482,8 +573,8 @@ export default async function AdminPage({
               ) : null}
               {params.error === "not-configured" ? (
                 <div className="note">
-                  <b>Admin password is not set yet.</b> Add ADMIN_PASSWORD in
-                  Vercel first.
+                  <b>Admin is not set up yet.</b> The owner password has not
+                  been configured for this site yet.
                 </div>
               ) : null}
               <input
@@ -521,7 +612,16 @@ export default async function AdminPage({
     ? await getOrders()
     : { orders: [] as OrderRow[], error: null };
   const stats = computeStats(orders, now);
-  const configured = roleConfigured();
+  // Department access status is only needed by owner/HR (Staff tab and
+  // the assistant summary); other roles never trigger the lookup.
+  const staffStatus =
+    role === "owner" || role === "hr" ? await getStaffAccessStatus() : null;
+  const configured: Record<AdminRole, boolean> = Object.fromEntries(
+    ADMIN_ROLES.map((r) => [
+      r,
+      !!(staffStatus && (staffStatus.stored[r] || staffStatus.env[r])),
+    ]),
+  ) as Record<AdminRole, boolean>;
   const seeRevenue = canSeeRevenue(role);
   const seeShipTo = canSeeShipTo(role);
   const editShipping = canEditShipping(role);
@@ -1160,28 +1260,56 @@ export default async function AdminPage({
           <div>
             <div style={{ ...cardStyle, marginTop: 16 }}>
               <h3 style={{ marginTop: 0 }}>Staff &amp; Departments</h3>
+              {(() => {
+                const notice = staffNotice(params.notice);
+                return notice ? (
+                  <div
+                    className="note"
+                    style={{
+                      marginTop: 0,
+                      marginBottom: 16,
+                      ...(notice.ok
+                        ? { borderColor: "#1e7d32", background: "#eef7ee" }
+                        : { borderColor: "#c0392b", background: "#fdf0ee" }),
+                    }}
+                  >
+                    {notice.text}
+                  </div>
+                ) : null;
+              })()}
               <p style={{ fontSize: 14, lineHeight: 1.55 }}>
                 Each department signs in at <b>/admin</b> with its own
                 password and only sees its own part of the store.
                 {role === "owner"
-                  ? " To give a department access: in Vercel go to the project → Settings → Environment Variables → Production, add that department's variable below with a password, redeploy, then share that password only with that department. To remove access, change or delete that variable and redeploy — existing sign-ins for that department stop working right away."
-                  : " This page is read-only for HR. The owner sets or changes department passwords in Vercel."}
+                  ? " To give a department access, type a password for them below and tap Save — they can sign in right away. Share each password only with that department. To change a password, type a new one and Save. To remove access, tap Remove access. Changing or removing a password signs that department out everywhere."
+                  : " This page is read-only for HR. The owner sets or changes department passwords here."}
               </p>
               {role === "owner" ? (
                 <p style={{ fontSize: 14, lineHeight: 1.55 }}>
                   <b>Use a different password for every department</b> — and
-                  different from your owner password. If two passwords are the
-                  same, that password signs in with the higher access.
+                  different from your owner password. At least 8 characters;
+                  a mix of letters and numbers is stronger. Passwords are
+                  never shown back here.
                 </p>
               ) : null}
+              {role === "owner" && staffStatus && !staffStatus.storageAvailable ? (
+                <div
+                  className="note"
+                  style={{ borderColor: "#c0392b", background: "#fdf0ee" }}
+                >
+                  <b>Saving is unavailable right now.</b> Department
+                  passwords cannot be saved or changed at the moment — please
+                  try again in a few minutes. Your owner sign-in is not
+                  affected.
+                </div>
+              ) : null}
               <div style={{ overflowX: "auto" }}>
-                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, minWidth: 640 }}>
+                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, minWidth: 520 }}>
                   <thead>
                     <tr style={{ textAlign: "left", color: "#6f6a61" }}>
                       <th style={{ padding: "6px 8px" }}>Department</th>
                       <th style={{ padding: "6px 8px" }}>Access</th>
                       <th style={{ padding: "6px 8px" }}>Can see / do</th>
-                      <th style={{ padding: "6px 8px" }}>Vercel variable</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1204,19 +1332,114 @@ export default async function AdminPage({
                         <td style={{ padding: "8px" }}>
                           {ROLE_ACCESS_SUMMARY[r]}
                         </td>
-                        <td style={{ padding: "8px" }}>
-                          <code>{ROLE_ENV_VARS[r]}</code>
-                        </td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
               {role === "owner" ? (
+                <div style={{ marginTop: 20, display: "grid", gap: 16 }}>
+                  {DEPARTMENT_ROLES.map((r) => {
+                    const hasStored = !!staffStatus?.stored[r];
+                    const hasEnv = !!staffStatus?.env[r];
+                    return (
+                      <div
+                        key={r}
+                        style={{
+                          border: "1px solid #e7e0d3",
+                          borderRadius: 8,
+                          padding: 14,
+                        }}
+                      >
+                        <div
+                          style={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                            gap: 12,
+                            flexWrap: "wrap",
+                            alignItems: "center",
+                          }}
+                        >
+                          <b>{ROLE_LABELS[r]}</b>
+                          <span style={{ fontSize: 13 }}>
+                            {configured[r] ? (
+                              <span style={{ color: "#1e7d32", fontWeight: 600 }}>
+                                Configured
+                              </span>
+                            ) : (
+                              <span style={{ color: "#6f6a61" }}>
+                                Not set up yet
+                              </span>
+                            )}
+                          </span>
+                        </div>
+                        <form
+                          action={setStaffPassword}
+                          style={{
+                            display: "grid",
+                            gap: 10,
+                            marginTop: 10,
+                          }}
+                        >
+                          <input type="hidden" name="role" value={r} />
+                          <label style={{ fontSize: 13, color: "#6f6a61" }}>
+                            {hasStored
+                              ? `New password for ${ROLE_LABELS[r]}`
+                              : `Password for ${ROLE_LABELS[r]}`}
+                            <input
+                              type="password"
+                              name="password"
+                              required
+                              minLength={8}
+                              autoComplete="new-password"
+                              placeholder="At least 8 characters — letters + numbers is stronger"
+                              style={{ ...inputStyle, marginTop: 4 }}
+                            />
+                          </label>
+                          <div
+                            style={{
+                              display: "flex",
+                              gap: 10,
+                              flexWrap: "wrap",
+                            }}
+                          >
+                            <button type="submit" className="btn btn-gold">
+                              {hasStored ? "Change password" : "Save password"}
+                            </button>
+                          </div>
+                        </form>
+                        {hasStored ? (
+                          <form action={removeStaffPassword} style={{ marginTop: 10 }}>
+                            <input type="hidden" name="role" value={r} />
+                            <button type="submit" className="btn btn-outline">
+                              Remove access
+                            </button>
+                          </form>
+                        ) : null}
+                        {hasEnv ? (
+                          <p
+                            style={{
+                              color: "#6f6a61",
+                              fontSize: 13,
+                              lineHeight: 1.55,
+                              marginBottom: 0,
+                            }}
+                          >
+                            Note: a password for {ROLE_LABELS[r]} was also set
+                            outside this page and will still work. Saving a
+                            password here adds the one you choose above.
+                          </p>
+                        ) : null}
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : null}
+              {role === "owner" ? (
                 <p style={{ color: "#6f6a61", fontSize: 13, lineHeight: 1.55 }}>
-                  Phase 1 uses one shared password per department. Individual
-                  named staff accounts (each person with their own login)
-                  need a database — that is a Phase 2 upgrade.
+                  One shared password per department. Individual named staff
+                  accounts (each person with their own login) need a
+                  database — that is a Phase 2 upgrade.
                 </p>
               ) : null}
             </div>

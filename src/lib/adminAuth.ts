@@ -1,20 +1,30 @@
 import { createHmac, timingSafeEqual } from "crypto";
 
-// Department sign-in for /admin (Phase 1, 2026-12-20).
+// Department sign-in for /admin (2026-12-20).
 //
-// There is no database: each department has ONE shared password, stored in
-// its own Vercel env var (Production) and never in the repo. The login form
-// has a single password field; the role is auto-detected from which env var
-// the password matches. Owner is checked first, so if two passwords are
-// accidentally set to the same value, that password signs in as owner —
-// the Staff page warns the owner to use a different password per department.
+// The owner password lives in the ADMIN_PASSWORD env var. Department
+// passwords are set by the owner INSIDE the admin Staff tab (no Vercel
+// step): only salted scrypt hashes are stored, in the metadata of a
+// dedicated internal Stripe product — see src/lib/staffAccess.ts for why
+// (there is no database yet; a Phase 2 database would replace that store).
+// Department env vars (ACCOUNTING_PASSWORD etc.) still work as an optional
+// fallback if they were ever set. The login form has a single password
+// field; the role is auto-detected. Owner is checked first, so if two
+// passwords are accidentally the same, that password signs in as owner —
+// the Staff page warns the owner to use a different password per department
+// and rejects a department password equal to the owner's or another
+// department's.
 //
-// The session cookie carries role + expiry, HMAC-signed with that role's
-// current password, so changing (or deleting) a department password in
-// Vercel and redeploying immediately invalidates that department's existing
-// sessions. Old-format cookies (expiry.signature, signed with
-// ADMIN_PASSWORD) are still accepted as owner, so the owner's existing
-// sign-in keeps working.
+// Sessions (v3) carry role + expiry + password-version, HMAC-signed with
+// the owner secret. Changing or removing a department password bumps /
+// clears its version, so that department's existing sessions stop working.
+// Env-password sessions use version "env". Older cookies still work: v2
+// (role + expiry signed with that role's env password) and the original
+// owner-only format (expiry.signature signed with ADMIN_PASSWORD).
+// NOTE: getSessionRole() below is synchronous and therefore only resolves
+// old-format and v2 cookies. v3 cookies must go through the async
+// getSessionRoleAsync() in staffAccess.ts, which checks the current
+// password version — never accept a v3 cookie without that check.
 
 export const ADMIN_COOKIE_NAME = "inewton_admin";
 const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60; // 30 days
@@ -44,6 +54,19 @@ export const ADMIN_ROLES: AdminRole[] = [
   "shipping",
   "support",
 ];
+
+/** Departments the owner can set a password for in the Staff tab. */
+export const DEPARTMENT_ROLES: AdminRole[] = [
+  "accounting",
+  "hr",
+  "graphics",
+  "shipping",
+  "support",
+];
+
+export function isDepartmentRole(value: string): value is AdminRole {
+  return DEPARTMENT_ROLES.includes(value as AdminRole);
+}
 
 export const ROLE_LABELS: Record<AdminRole, string> = {
   owner: "Owner",
@@ -174,20 +197,54 @@ export function detectRoleForPassword(input: string): AdminRole | null {
   return matched;
 }
 
-function sign(role: AdminRole, expiry: number): string {
+function signV2(role: AdminRole, expiry: number): string {
   const password = passwordForRole(role) as string;
   return createHmac("sha256", password)
     .update(`inewton-admin:v2:${role}:${expiry}`)
     .digest("hex");
 }
 
-export function makeSessionValue(role: AdminRole = "owner"): {
+/**
+ * Secret used to sign v3 sessions. The owner password is the natural
+ * choice; the Stripe secret is only a fallback so department sign-in
+ * still works on a deployment where ADMIN_PASSWORD was never set.
+ * Never sent to the client.
+ */
+function signingSecret(): string | undefined {
+  return passwordForRole("owner") ?? process.env.STRIPE_SECRET_KEY ?? undefined;
+}
+
+function signV3(role: AdminRole, expiry: number, version: string): string {
+  const secret = signingSecret() as string;
+  return createHmac("sha256", secret)
+    .update(`inewton-admin:v3:${role}:${expiry}:${version}`)
+    .digest("hex");
+}
+
+/**
+ * Issue a session for a role. `version` is the department password
+ * version the sign-in used ("env" for env-var passwords, otherwise the
+ * stored record's version id) so a later password change/removal can
+ * invalidate this session. Falls back to the v2 format only when there
+ * is no signing secret at all (department env password set but neither
+ * ADMIN_PASSWORD nor STRIPE_SECRET_KEY present).
+ */
+export function makeSessionValue(
+  role: AdminRole = "owner",
+  version = "env",
+): {
   value: string;
   maxAge: number;
 } {
   const expiry = Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS;
+  if (signingSecret()) {
+    return {
+      value: `v3.${role}.${expiry}.${version}.${signV3(role, expiry, version)}`,
+      maxAge: SESSION_TTL_SECONDS,
+    };
+  }
   return {
-    value: `v2.${role}.${expiry}.${sign(role, expiry)}`,
+    value: `v2.${role}.${expiry}.${signV2(role, expiry)}`,
     maxAge: SESSION_TTL_SECONDS,
   };
 }
@@ -198,15 +255,34 @@ function signatureMatches(sig: string, expected: string): boolean {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
+export type ParsedSession =
+  | { kind: "owner-legacy" }
+  | { kind: "v2"; role: AdminRole }
+  | { kind: "v3"; role: AdminRole; version: string };
+
 /**
- * Resolve a session cookie to its role, or null if invalid/expired.
- * Accepts the new v2 format (role in the cookie, signed with that role's
- * password) and the old owner-only format (expiry.signature).
+ * Verify a session cookie's signature and expiry (no storage lookup).
+ * For v3 cookies this only proves the cookie was issued by us and has
+ * not expired — the caller must still check that `version` is current
+ * (staffAccess.getSessionRoleAsync does that).
  */
-export function getSessionRole(value: string | undefined): AdminRole | null {
+export function parseSession(value: string | undefined): ParsedSession | null {
   if (!value) return null;
   const now = Math.floor(Date.now() / 1000);
   const parts = value.split(".");
+
+  if (parts[0] === "v3" && parts.length === 5) {
+    const role = parts[1] as AdminRole;
+    const expiry = Number(parts[2]);
+    const version = parts[3];
+    const sig = parts[4];
+    if (!ADMIN_ROLES.includes(role)) return null;
+    if (!signingSecret()) return null;
+    if (!expiry || !version || !sig || expiry < now) return null;
+    return signatureMatches(sig, signV3(role, expiry, version))
+      ? { kind: "v3", role, version }
+      : null;
+  }
 
   if (parts[0] === "v2" && parts.length === 4) {
     const role = parts[1] as AdminRole;
@@ -215,7 +291,9 @@ export function getSessionRole(value: string | undefined): AdminRole | null {
     if (!ADMIN_ROLES.includes(role)) return null;
     if (!passwordForRole(role)) return null;
     if (!expiry || !sig || expiry < now) return null;
-    return signatureMatches(sig, sign(role, expiry)) ? role : null;
+    return signatureMatches(sig, signV2(role, expiry))
+      ? { kind: "v2", role }
+      : null;
   }
 
   // Old format: "<expiry>.<sig>" signed with ADMIN_PASSWORD => owner.
@@ -228,12 +306,30 @@ export function getSessionRole(value: string | undefined): AdminRole | null {
     const expected = createHmac("sha256", password)
       .update(`inewton-admin:${expiry}`)
       .digest("hex");
-    return signatureMatches(sig, expected) ? "owner" : null;
+    return signatureMatches(sig, expected) ? { kind: "owner-legacy" } : null;
   }
 
   return null;
 }
 
+/**
+ * Synchronous role resolution for old-format and v2 cookies only.
+ * Returns null for v3 cookies — use getSessionRoleAsync() from
+ * staffAccess.ts, which also checks the password version is current.
+ */
+export function getSessionRole(value: string | undefined): AdminRole | null {
+  const parsed = parseSession(value);
+  if (!parsed) return null;
+  if (parsed.kind === "owner-legacy") return "owner";
+  if (parsed.kind === "v2") return parsed.role;
+  return null;
+}
+
 export function verifySessionValue(value: string | undefined): boolean {
   return getSessionRole(value) !== null;
+}
+
+/** Env-var password present for this role? (Boolean only.) */
+export function roleEnvConfigured(role: AdminRole): boolean {
+  return !!passwordForRole(role);
 }
