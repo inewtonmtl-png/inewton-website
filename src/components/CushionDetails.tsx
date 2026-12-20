@@ -60,7 +60,7 @@ export default function CushionDetails({ cushion }: { cushion: Cushion }) {
 
         <div className="note">
           <b>Only two sizes:</b> 16 × 16 in and 18 × 18 in. Both include the insert.
-          Two cushions together pass $75 for free shipping when ordering opens.
+          Two cushions together reach $75+ for free shipping when ordering opens.
         </div>
 
         <p style={{ fontSize: 14, color: "#6f6a61", marginTop: 18 }}>

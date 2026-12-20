@@ -17,11 +17,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.inewton.ca/" },
   title: "iNewton — Canvas Wall Art",
   description:
-    "Canvas wall art prints, gallery-wrapped on wood frames, ready to hang. Free shipping over $75 in Canada and the US. Use code ART10 for 10% off.",
+    "Canvas wall art prints, gallery-wrapped on wood frames, ready to hang. Free shipping on orders $75+ in Canada and the US. Use code ART10 for 10% off.",
   openGraph: {
     title: "iNewton — Canvas Wall Art",
     description:
-      "Canvas wall art prints, gallery-wrapped on wood frames, ready to hang. Free shipping over $75 in Canada and the US. Use code ART10 for 10% off.",
+      "Canvas wall art prints, gallery-wrapped on wood frames, ready to hang. Free shipping on orders $75+ in Canada and the US. Use code ART10 for 10% off.",
     url: "https://www.inewton.ca",
     siteName: "iNewton",
     images: [{ url: "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/mockup_fox.jpg?v=1791677462", alt: "iNewton canvas wall art — Red Fox Portrait in a living room" }],
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     images: ["https://cdn.shopify.com/s/files/1/0950/7622/1175/files/mockup_fox.jpg?v=1791677462"],
     title: "iNewton — Canvas Wall Art",
     description:
-      "Canvas wall art prints, gallery-wrapped on wood frames, ready to hang. Free shipping over $75 in Canada and the US. Use code ART10 for 10% off.",
+      "Canvas wall art prints, gallery-wrapped on wood frames, ready to hang. Free shipping on orders $75+ in Canada and the US. Use code ART10 for 10% off.",
   },
   // Site icons use the original iNewton dotted-circle logo: PNG first for Google Search, SVG for browsers.
   icons: {

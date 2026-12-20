@@ -21,7 +21,7 @@ export default function HomePage() {
           <h1 style={{ marginTop: 14 }}>Canvas wall art that makes a room feel like home.</h1>
           <p>
             Gallery-wrapped canvas prints on solid wood frames — ready to hang, made to last.
-            {` ${total.toLocaleString()} designs, from $35 CAD, with free shipping over $75.`}
+            {` ${total.toLocaleString()} designs, from $35 CAD, with free shipping on orders $75+.`}
           </p>
           <Link href="/shop" className="btn btn-gold">Shop all art</Link>{" "}
           <Link href="/shop?cat=Diwali" className="btn btn-outline">Diwali collection</Link>
@@ -189,7 +189,7 @@ export default function HomePage() {
         <h2>Why iNewton</h2>
         <p className="sub">
           Printed in true-to-life detail on fade-resistant canvas, hand-stretched over solid pine,
-          and shipped ready to hang — no extra hardware needed. Free shipping over $75 in Canada
+          and shipped ready to hang — no extra hardware needed. Free shipping on orders $75+ in Canada
           and the US, otherwise $9.99. Shipping only, no local pickup. Montreal, Canada.
         </p>
       </section>

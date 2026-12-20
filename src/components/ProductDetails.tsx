@@ -288,7 +288,7 @@ export default function ProductDetails({ product }: { product: Product }) {
         </p>
 
         <div className="note">
-          <b>Shipping:</b> free over $75, otherwise $9.99. Shipping only, no local pickup.
+          <b>Shipping:</b> free on orders $75+, otherwise $9.99. Shipping only, no local pickup.
           Based in Montreal, Canada. Canvas print on a wood gallery-wrapped frame, ready to hang.
           {estimate && <> Order today for estimated delivery <b>{estimate}</b>.</>}
         </div>

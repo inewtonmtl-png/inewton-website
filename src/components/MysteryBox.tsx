@@ -274,7 +274,7 @@ export default function MysteryBox() {
                 </div>
                 <div className="mb-note">
                   {combined === 0
-                    ? "🚚 Free shipping on orders over $75"
+                    ? "🚚 Free shipping on orders $75+"
                     : toFree > 0
                       ? `Add ${money(toFree)} more for FREE shipping 🚚`
                       : "🎉 FREE shipping unlocked!"}

@@ -56,9 +56,9 @@ export default function Header() {
     <header>
       <div className="announce">
         {banner ? (
-          <>{banner} &nbsp;·&nbsp; <b>ART10</b> 10% off &nbsp;·&nbsp; Free shipping over $75</>
+          <>{banner} &nbsp;·&nbsp; <b>ART10</b> 10% off &nbsp;·&nbsp; Free shipping $75+</>
         ) : (
-          <><b>ART10</b> — 10% off your first order &nbsp;·&nbsp; Free shipping over $75</>
+          <><b>ART10</b> — 10% off your first order &nbsp;·&nbsp; Free shipping $75+</>
         )}
       </div>
       <div className="site-header">
