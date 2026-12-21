@@ -115,6 +115,40 @@ export default function HomePage() {
       </section>
 
       <section className="section">
+        <h2>
+          iNewton Phone Covers{" "}
+          <span style={{ background: "#b03a2e", color: "#fff", fontSize: 12, fontWeight: 800, letterSpacing: ".07em", borderRadius: 99, padding: "3px 11px", verticalAlign: "middle" }}>
+            COMING SOON
+          </span>
+        </h2>
+        <p className="sub">
+          Upload your own image or choose iNewton artwork — custom covers for Apple iPhone,
+          Samsung Galaxy and Google Pixel, in Clear, Black, White, Navy and Pink, gloss or matte.
+          Clear $29.99 · Tough $39.99 · MagSafe Tough $44.99 CAD. Preview your exact model today.
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 16 }}>
+          {[
+            { name: "Red Fox Portrait", detail: "iPhone · Black · Tough", img: "/phone-case-scenes/red-fox-iphone.svg", alt: "Red Fox Portrait artwork on a black iPhone cover held in hand" },
+            { name: "Starry Night Sky", detail: "Samsung Galaxy · Tough", img: "/phone-case-scenes/starry-night-samsung.svg", alt: "Starry night sky artwork on a Samsung Galaxy cover" },
+            { name: "Peacock", detail: "Google Pixel · Clear", img: "/phone-case-scenes/peacock-pixel.svg", alt: "Peacock artwork on a clear Google Pixel cover held in hand" },
+            { name: "Moon over Water", detail: "iPhone · Navy · Tough", img: "/phone-case-scenes/moon-iphone.svg", alt: "Moon over water artwork on a navy iPhone cover" },
+          ].map((c) => (
+            <Link key={c.name} href="/phone-covers" style={{ textDecoration: "none", color: "inherit", border: "1px solid var(--line)", borderRadius: 16, padding: 12, background: "#fff", textAlign: "center" }}>
+              <span style={{ position: "relative", display: "block" }}>
+                <Image src={c.img} alt={c.alt} width={584} height={880} loading="lazy" style={{ width: "100%", height: "auto", aspectRatio: "584 / 880", objectFit: "cover", borderRadius: 12, display: "block" }} />
+                <span style={{ position: "absolute", top: 10, left: 10, background: "#b03a2e", color: "#fff", fontSize: 10, fontWeight: 800, letterSpacing: ".07em", borderRadius: 99, padding: "3px 10px" }}>COMING SOON</span>
+              </span>
+              <div style={{ fontWeight: 800, marginTop: 10 }}>{c.name} Phone Cover</div>
+              <div style={{ fontSize: 13, color: "#6f6a61" }}>{c.detail} · from $29.99 CAD</div>
+            </Link>
+          ))}
+        </div>
+        <p style={{ marginTop: 18 }}>
+          <Link href="/phone-covers" className="btn btn-gold">Preview your phone cover</Link>
+        </p>
+      </section>
+
+      <section className="section">
         <h2>Shop by category</h2>
         <p className="sub">Find the right piece for every wall.</p>
         <div className="cat-grid">

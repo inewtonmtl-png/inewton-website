@@ -17,7 +17,7 @@ const fr: PolicyLang = {
     S("2. Vos droits légaux", "Rien ici ne renonce ni ne limite les droits impératifs conférés notamment par la Loi sur la protection du consommateur du Québec (contrats conclus à distance, garantie légale de qualité et de durabilité), les lois canadiennes et provinciales applicables et, pour les clients américains, les lois de leur État. En cas de conflit, la loi prévaut et le reste demeure en vigueur."),
     S("3. Produits et variations normales", "Chaque toile est imprimée sur commande, tendue à la main sur cadre de bois (galerie enveloppante), prête à accrocher. Les tailles dépendent de l'orientation de l'œuvre et figurent sur chaque page produit : vérifiez la vôtre avant de payer.",
       "Photos et maquettes (aperçu sur votre mur, cadres flottants) sont illustratives. Légères différences de couleur, luminosité, recadrage aux bordures, texture et dimensions (tolérance habituelle) sont normales et ne sont pas un défaut; les écrans ne rendent pas les couleurs à l'identique. Si la couleur exacte est critique, écrivez-nous avant de commander.",
-      "T-shirts, coussins et cadres flottants « Bientôt » sont des aperçus seulement : non commandables, prix et disponibilité sujets à changement, aucune commande acceptée avant leur mise en vente."),
+      "T-shirts, coussins, coques de téléphone et cadres flottants « Bientôt » sont des aperçus seulement : non commandables, prix et disponibilité sujets à changement, aucune commande acceptée avant leur mise en vente."),
     S("4. Prix, monnaie, taxes, erreurs", "Prix en dollars canadiens (CAD), paiement en CAD. Les montants USD affichés sont approximatifs (taux indicatif); votre banque applique son taux et peut facturer la conversion.",
       "Les taxes applicables, s'il y en a, sont calculées et affichées avant le paiement; le total au paiement est le montant facturé, hors droits de douane éventuels (section 9). Expédition affichée avant paiement : gratuite dès 75 $ CAD de marchandises, sinon 9,99 $ CAD forfaitaires.",
       "Erreur évidente (ex. 3,50 $ au lieu de 35 $) : nous pouvons annuler avant expédition avec remboursement intégral, ou proposer le prix correct, que vous n'êtes jamais tenu d'accepter. Une variation de prix après votre achat n'est pas une erreur."),
@@ -59,7 +59,7 @@ const en: PolicyLang = {
     S("2. Your legal rights", "Nothing here waives or limits mandatory rights under, among others, Quebec's Consumer Protection Act (distance contracts, legal warranty of quality and durability), applicable Canadian and provincial law, and, for US customers, their state's laws. If a clause conflicts with such law, the law prevails and the rest stands."),
     S("3. Products and normal variation", "Each canvas is printed to order and hand-stretched over a wood gallery-wrapped frame, ready to hang. Sizes depend on the artwork's orientation and appear on each product page — check yours before paying.",
       "Photos and mockups (wall preview, floating frames) are illustrative. Slight differences in colour, brightness, edge cropping, texture and dimensions (normal tolerance) are expected, not defects; screens do not render colour identically. If exact colour is critical, email us before ordering.",
-      "“Coming Soon” T-shirts, cushions and floating frames are previews only: not orderable, prices/availability may change, no order accepted until they go on sale."),
+      "“Coming Soon” T-shirts, cushions, phone covers and floating frames are previews only: not orderable, prices/availability may change, no order accepted until they go on sale."),
     S("4. Prices, currency, taxes, errors", "Prices in Canadian dollars (CAD); checkout in CAD. USD amounts shown are approximate (indicative rate); your bank applies its own rate and may charge for conversion.",
       "Applicable taxes, if any, are calculated and shown before payment; the checkout total is what you are charged, apart from any import duties (section 9). Shipping shown before payment: free on merchandise subtotals of $75 CAD or more, otherwise flat $9.99 CAD.",
       "Obvious error (e.g. $3.50 instead of $35): we may cancel before shipping with a full refund, or offer the correct price, which you never have to accept. A price change after your purchase is not an error."),
@@ -93,5 +93,5 @@ const en: PolicyLang = {
 };
 
 export default function TermsPage() {
-  return <PolicyPage fr={fr} en={en} />;
+  return <PolicyPage fr={fr} en={en} updatedFr="20 décembre 2026" updatedEn="December 20, 2026" />;
 }
