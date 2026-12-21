@@ -88,27 +88,28 @@ function Lens({ size = 30, style }: { size?: number; style?: React.CSSProperties
   return (
     <span style={{ width: size, height: size, borderRadius: "50%", display: "block", flex: "none",
       background: "radial-gradient(circle at 38% 34%, #7d8ea3 0 18%, #232b36 42%, #05070a 72%)",
-      boxShadow: "0 0 0 3px rgba(210,218,226,.85), 0 2px 6px rgba(0,0,0,.45)", ...style }} />
+      boxShadow: "0 0 0 3px rgba(228,235,242,.95), 0 0 0 5px rgba(10,12,16,.45), 0 3px 8px rgba(0,0,0,.5)", ...style }} />
   );
 }
 
 function CameraModule({ family }: { family: Family }) {
   const plate: React.CSSProperties = {
-    position: "absolute", zIndex: 3, background: "rgba(240,243,246,.92)",
-    boxShadow: "inset 0 0 0 1px rgba(0,0,0,.14), 0 3px 10px rgba(0,0,0,.28)",
+    position: "absolute", zIndex: 6, background: "rgba(240,243,246,.96)",
+    boxShadow: "inset 0 0 0 2px rgba(15,18,24,.32), 0 4px 14px rgba(0,0,0,.42)",
   };
   switch (family) {
     case "iphone-pro":
       return (
-        <div style={{ ...plate, top: 16, left: 16, width: 96, height: 96, borderRadius: 28 }}>
-          <Lens style={{ position: "absolute", top: 10, left: 10 }} />
-          <Lens style={{ position: "absolute", top: 10, right: 10 }} />
-          <Lens style={{ position: "absolute", bottom: 10, left: 10 }} />
-          <span style={{ position: "absolute", bottom: 16, right: 16, width: 13, height: 13, borderRadius: "50%", background: "#f6e7b8", boxShadow: "0 0 0 2px rgba(0,0,0,.12)" }} />
+        <div style={{ ...plate, top: 15, left: 15, width: 110, height: 110, borderRadius: 32 }}>
+          <Lens size={36} style={{ position: "absolute", top: 11, left: 11 }} />
+          <Lens size={36} style={{ position: "absolute", bottom: 11, left: 11 }} />
+          <Lens size={36} style={{ position: "absolute", top: 37, right: 11 }} />
+          <span style={{ position: "absolute", top: 13, right: 17, width: 14, height: 14, borderRadius: "50%", background: "#f6e7b8", boxShadow: "0 0 0 2px rgba(15,18,24,.35)" }} />
+          <span style={{ position: "absolute", bottom: 14, right: 18, width: 12, height: 12, borderRadius: "50%", background: "#2a313c", boxShadow: "0 0 0 2px rgba(15,18,24,.35)" }} />
         </div>
       );
     case "iphone-se":
-      return <div style={{ position: "absolute", top: 18, left: 18, zIndex: 3 }}><Lens size={34} /></div>;
+      return <div style={{ position: "absolute", top: 18, left: 18, zIndex: 6 }}><Lens size={34} /></div>;
     case "iphone-air":
       return (
         <div style={{ ...plate, top: 14, left: 14, right: 14, height: 52, borderRadius: 26, display: "flex", alignItems: "center", padding: "0 12px", gap: 10 }}>
@@ -124,7 +125,7 @@ function CameraModule({ family }: { family: Family }) {
       );
     case "samsung-ultra":
       return (
-        <div style={{ position: "absolute", top: 18, left: 18, zIndex: 3, display: "flex", gap: 12 }}>
+        <div style={{ position: "absolute", top: 18, left: 18, zIndex: 6, display: "flex", gap: 12 }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}><Lens size={34} /><Lens size={34} /><Lens size={34} /></div>
           <div style={{ display: "flex", flexDirection: "column", gap: 16, paddingTop: 8 }}><Lens size={22} /><Lens size={22} /></div>
         </div>
@@ -136,7 +137,7 @@ function CameraModule({ family }: { family: Family }) {
             <Lens size={36} /><Lens size={36} />
             <span style={{ color: "#cfd8e6", fontSize: 12, fontWeight: 700, marginLeft: 4 }}>Cover<br />screen</span>
           </div>
-          <div style={{ position: "absolute", left: 0, right: 0, top: "50%", height: 3, background: "rgba(0,0,0,.28)", zIndex: 2 }} />
+          <div style={{ position: "absolute", left: 0, right: 0, top: "50%", height: 3, background: "rgba(0,0,0,.28)", zIndex: 5 }} />
         </>
       );
     case "samsung-fold":
@@ -145,7 +146,7 @@ function CameraModule({ family }: { family: Family }) {
           <div style={{ ...plate, top: 16, left: 16, width: 58, height: 132, borderRadius: 29, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "space-evenly" }}>
             <Lens size={30} /><Lens size={30} /><Lens size={30} />
           </div>
-          <div style={{ position: "absolute", top: 0, bottom: 0, left: "50%", width: 3, background: "rgba(0,0,0,.22)", zIndex: 2 }} />
+          <div style={{ position: "absolute", top: 0, bottom: 0, left: "50%", width: 3, background: "rgba(0,0,0,.22)", zIndex: 5 }} />
         </>
       );
     case "pixel":
@@ -158,7 +159,7 @@ function CameraModule({ family }: { family: Family }) {
       );
     default: /* samsung */
       return (
-        <div style={{ position: "absolute", top: 18, left: 18, zIndex: 3, display: "flex", flexDirection: "column", gap: 12 }}>
+        <div style={{ position: "absolute", top: 18, left: 18, zIndex: 6, display: "flex", flexDirection: "column", gap: 12 }}>
           <Lens size={34} /><Lens size={34} /><Lens size={34} />
         </div>
       );
@@ -240,7 +241,7 @@ export default function PhoneCoverCustomizer() {
             src={artSrc} alt="" draggable={false}
             style={{
               position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover",
-              opacity: colour.name === "Clear" ? 0.94 : 1,
+              opacity: colour.name === "Clear" ? 0.94 : 1, backgroundColor: "#e6dfd0",
               transform: `translate(${pos.x}px,${pos.y}px) scale(${zoom})`,
               filter: finish === "Matte" ? "saturate(.88) contrast(.96)" : "saturate(1.05)",
               pointerEvents: "none",
@@ -252,9 +253,9 @@ export default function PhoneCoverCustomizer() {
           <CameraModule family={model.family} />
           <div style={{ position: "absolute", inset: 0, zIndex: 4, pointerEvents: "none",
             background: finish === "Gloss"
-              ? "linear-gradient(115deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.08) 34%, rgba(255,255,255,0) 55%)"
-              : "linear-gradient(115deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,0) 45%)" }} />
-          <span style={{ position: "absolute", zIndex: 5, right: 12, bottom: 12, background: "#b03a2e", color: "#fff", fontSize: 10, fontWeight: 800, letterSpacing: ".07em", borderRadius: 99, padding: "3px 10px" }}>
+              ? "linear-gradient(115deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.04) 34%, rgba(255,255,255,0) 55%)"
+              : "linear-gradient(115deg, rgba(255,255,255,.06) 0%, rgba(255,255,255,0) 45%)" }} />
+          <span style={{ position: "absolute", zIndex: 7, right: 12, bottom: 12, background: "#b03a2e", color: "#fff", fontSize: 10, fontWeight: 800, letterSpacing: ".07em", borderRadius: 99, padding: "3px 10px" }}>
             COMING SOON
           </span>
         </div>
