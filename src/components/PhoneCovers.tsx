@@ -9,9 +9,9 @@ import { useMemo, useRef, useState } from "react";
 
 type Brand = "iphone" | "samsung" | "pixel";
 type Family =
-  | "iphone-pro" | "iphone" | "iphone-mini" | "iphone-air" | "iphone-se"
+  | "iphone-pro" | "iphone" | "iphone-mini" | "iphone-air" | "iphone-se" | "iphone-e"
   | "samsung" | "samsung-ultra" | "samsung-flip" | "samsung-fold"
-  | "pixel" | "pixel-fold";
+  | "pixel" | "pixel-dual" | "pixel-fold";
 
 interface PhoneModel { name: string; family: Family; w: number; h: number }
 
@@ -24,8 +24,8 @@ const IPHONES: PhoneModel[] = [
   m("iPhone 13 mini", "iphone-mini", 232, 482), m("iPhone 13", "iphone"), m("iPhone 13 Pro", "iphone-pro"), m("iPhone 13 Pro Max", "iphone-pro", 268),
   m("iPhone 14", "iphone"), m("iPhone 14 Plus", "iphone", 268), m("iPhone 14 Pro", "iphone-pro"), m("iPhone 14 Pro Max", "iphone-pro", 268),
   m("iPhone 15", "iphone"), m("iPhone 15 Plus", "iphone", 268), m("iPhone 15 Pro", "iphone-pro"), m("iPhone 15 Pro Max", "iphone-pro", 268),
-  m("iPhone 16", "iphone"), m("iPhone 16 Plus", "iphone", 268), m("iPhone 16 Pro", "iphone-pro"), m("iPhone 16 Pro Max", "iphone-pro", 268), m("iPhone 16e", "iphone"),
-  m("iPhone 17", "iphone"), m("iPhone 17e", "iphone"), m("iPhone Air", "iphone-air", 256, 528), m("iPhone 17 Pro", "iphone-pro"), m("iPhone 17 Pro Max", "iphone-pro", 268),
+  m("iPhone 16", "iphone"), m("iPhone 16 Plus", "iphone", 268), m("iPhone 16 Pro", "iphone-pro"), m("iPhone 16 Pro Max", "iphone-pro", 268), m("iPhone 16e", "iphone-e"),
+  m("iPhone 17", "iphone"), m("iPhone 17e", "iphone-e"), m("iPhone Air", "iphone-air", 256, 528), m("iPhone 17 Pro", "iphone-pro"), m("iPhone 17 Pro Max", "iphone-pro", 268),
   m("iPhone 18", "iphone"), m("iPhone 18 Plus", "iphone", 268), m("iPhone 18 Air", "iphone-air", 256, 528), m("iPhone 18 Pro", "iphone-pro"), m("iPhone 18 Pro Max", "iphone-pro", 268),
 ];
 
@@ -41,10 +41,10 @@ const SAMSUNGS: PhoneModel[] = [
 ];
 
 const PIXELS: PhoneModel[] = [
-  m("Pixel 6", "pixel"), m("Pixel 6 Pro", "pixel", 262), m("Pixel 6a", "pixel", 246, 508),
-  m("Pixel 7", "pixel"), m("Pixel 7 Pro", "pixel", 262), m("Pixel 7a", "pixel", 246, 508),
-  m("Pixel 8", "pixel", 248, 512), m("Pixel 8 Pro", "pixel", 262), m("Pixel 8a", "pixel", 246, 508),
-  m("Pixel 9", "pixel"), m("Pixel 9 Pro", "pixel"), m("Pixel 9 Pro XL", "pixel", 268), m("Pixel 9 Pro Fold", "pixel-fold", 332, 498), m("Pixel 9a", "pixel", 246, 508),
+  m("Pixel 6", "pixel-dual"), m("Pixel 6 Pro", "pixel", 262), m("Pixel 6a", "pixel-dual", 246, 508),
+  m("Pixel 7", "pixel-dual"), m("Pixel 7 Pro", "pixel", 262), m("Pixel 7a", "pixel-dual", 246, 508),
+  m("Pixel 8", "pixel-dual", 248, 512), m("Pixel 8 Pro", "pixel", 262), m("Pixel 8a", "pixel-dual", 246, 508),
+  m("Pixel 9", "pixel-dual"), m("Pixel 9 Pro", "pixel"), m("Pixel 9 Pro XL", "pixel", 268), m("Pixel 9 Pro Fold", "pixel-fold", 332, 498), m("Pixel 9a", "pixel-dual", 246, 508),
   m("Pixel 10", "pixel"), m("Pixel 10 Pro", "pixel"), m("Pixel 10 Pro XL", "pixel", 268), m("Pixel 10 Pro Fold", "pixel-fold", 332, 498), m("Pixel 10a", "pixel", 246, 508),
   m("Pixel 11", "pixel"), m("Pixel 11 Pro", "pixel"), m("Pixel 11 Pro XL", "pixel", 268), m("Pixel 11 Pro Fold", "pixel-fold", 332, 498),
 ];
@@ -80,6 +80,7 @@ const PRESETS = [
 
 function magSafeEligible(brand: Brand, model: PhoneModel): boolean {
   if (brand !== "iphone") return false;
+  if (model.name === "iPhone 16e") return false; // 16e has no MagSafe (17e does)
   const gen = Number(model.name.match(/iPhone (\d+)/)?.[1] ?? 0);
   return gen >= 12;
 }
@@ -116,6 +117,12 @@ function CameraModule({ family }: { family: Family }) {
           <Lens size={32} /><span style={{ width: 13, height: 13, borderRadius: "50%", background: "#f6e7b8" }} />
         </div>
       );
+    case "iphone-e":
+      return (
+        <div style={{ ...plate, top: 16, left: 16, width: 62, height: 62, borderRadius: 20, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <Lens size={34} />
+        </div>
+      );
     case "iphone":
     case "iphone-mini":
       return (
@@ -148,6 +155,13 @@ function CameraModule({ family }: { family: Family }) {
           </div>
           <div style={{ position: "absolute", top: 0, bottom: 0, left: "50%", width: 3, background: "rgba(0,0,0,.22)", zIndex: 5 }} />
         </>
+      );
+    case "pixel-dual":
+      return (
+        <div style={{ ...plate, top: 20, left: 14, right: 14, height: 56, borderRadius: 28, background: "rgba(20,22,28,.95)", display: "flex", alignItems: "center", gap: 12, padding: "0 18px" }}>
+          <Lens size={32} /><Lens size={32} />
+          <span style={{ marginLeft: "auto", width: 13, height: 13, borderRadius: "50%", background: "#f6e7b8" }} />
+        </div>
       );
     case "pixel":
     case "pixel-fold":
@@ -321,7 +335,7 @@ export default function PhoneCoverCustomizer() {
                   style={{ ...btn(caseType === c.id), textAlign: "left", opacity: disabled ? 0.45 : 1, cursor: disabled ? "not-allowed" : "pointer" }}>
                   {c.name} — ${c.price.toFixed(2)} CAD
                   <span style={{ display: "block", fontWeight: 500, fontSize: 12, color: "#6f6a61" }}>
-                    {disabled ? "MagSafe is for iPhone 12 and newer only." : c.note}
+                    {disabled ? (model.name === "iPhone 16e" ? "iPhone 16e does not support MagSafe." : "MagSafe is for iPhone 12 and newer only.") : c.note}
                   </span>
                 </button>
               );
