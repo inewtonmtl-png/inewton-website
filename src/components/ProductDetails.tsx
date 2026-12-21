@@ -7,6 +7,7 @@ import { useCart } from "@/lib/cart";
 import { type Product } from "@/lib/catalog";
 import { useCurrency } from "@/lib/currency";
 import WallPreview from "@/components/WallPreview";
+import ProductReviews from "@/components/ProductReviews";
 
 const GROUP_LABEL: Record<string, string> = {
   square: "Square",
@@ -293,6 +294,8 @@ export default function ProductDetails({ product }: { product: Product }) {
           {estimate && <> Order today for estimated delivery <b>{estimate}</b>.</>}
         </div>
       </div>
+
+      <ProductReviews handle={product.handle} title={product.title} />
 
       <style>{`
         .pd-sticky{display:none}

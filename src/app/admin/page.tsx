@@ -39,6 +39,11 @@ import {
   readWebsiteViews,
   type WebsiteViewSummary,
 } from "@/lib/websiteViews";
+import {
+  moderateReview,
+  readAllReviews,
+  type ProductReview,
+} from "@/lib/reviews";
 
 export const metadata = {
   title: "Store manager | iNewton",
@@ -424,6 +429,24 @@ async function removeStaffPassword(formData: FormData) {
   redirect(`/admin?tab=staff&notice=removed-${role}`);
 }
 
+async function moderateReviewAction(formData: FormData) {
+  "use server";
+  const store = await cookies();
+  // Server-enforced: only the owner approves/rejects/deletes reviews.
+  // Customer Support can view the Reviews tab but never moderate.
+  if (!(await isOwnerSession(store.get(ADMIN_COOKIE_NAME)?.value))) {
+    redirect("/admin");
+  }
+  const id = String(formData.get("id") ?? "");
+  const action = String(formData.get("action") ?? "");
+  if (action !== "approve" && action !== "reject" && action !== "delete") {
+    redirect("/admin?tab=reviews");
+  }
+  await moderateReview(id, action);
+  revalidatePath("/admin");
+  redirect("/admin?tab=reviews");
+}
+
 const STAFF_NOTICES: Record<string, { ok: boolean; text: string }> = {
   "error-too-short": {
     ok: false,
@@ -793,6 +816,51 @@ export default async function AdminPage({
   const seeCustomers =
     role === "owner" || role === "accounting" || role === "support";
   const seeReviews = canViewTab(role, "reviews");
+  // Site product reviews (pending + approved). Only loaded for roles
+  // that may see the Reviews tab; storage failure shows an honest note.
+  let siteReviews: ProductReview[] = [];
+  let siteReviewsError = false;
+  if (seeReviews) {
+    try {
+      siteReviews = await readAllReviews();
+    } catch {
+      siteReviewsError = true;
+    }
+  }
+  const pendingReviews = siteReviews.filter((r) => r.status === "pending");
+  const approvedSiteReviews = siteReviews.filter(
+    (r) => r.status === "approved",
+  );
+  // Aggregate cards combine order-metadata ratings (legacy) with real
+  // approved site reviews. Pending reviews never count.
+  const combinedReviewsTotal = stats.reviewsTotal + approvedSiteReviews.length;
+  const combinedFiveStar =
+    stats.fiveStarCount +
+    approvedSiteReviews.filter((r) => r.stars === 5).length;
+  const combinedAverage =
+    combinedReviewsTotal > 0
+      ? ((stats.averageRating ?? 0) * stats.reviewsTotal +
+          approvedSiteReviews.reduce((sum, r) => sum + r.stars, 0)) /
+        combinedReviewsTotal
+      : null;
+  const combinedByProductMap = new Map(
+    stats.reviewsByProduct.map((r) => [r.product, { ...r }]),
+  );
+  for (const r of approvedSiteReviews) {
+    const stat = combinedByProductMap.get(r.title) ?? {
+      product: r.title,
+      count: 0,
+      fiveStar: 0,
+      ratingSum: 0,
+    };
+    stat.count += 1;
+    if (r.stars === 5) stat.fiveStar += 1;
+    stat.ratingSum += r.stars;
+    combinedByProductMap.set(r.title, stat);
+  }
+  const combinedByProduct = [...combinedByProductMap.values()].sort(
+    (a, b) => b.count - a.count,
+  );
   // Visits & Views are private: Owner + Accounting only.
   const seeViews = role === "owner" || role === "accounting";
   const socialMetrics = seeViews ? await readSocialMetrics() : null;
@@ -827,11 +895,11 @@ export default async function AdminPage({
       role === "hr" || role === "graphics" ? null : stats.lateDelivery,
     topProduct: role === "hr" ? null : (topProduct?.name ?? null),
     topProductUnits: role === "hr" ? null : (topProduct?.units ?? null),
-    reviewsTotal: seeReviews ? stats.reviewsTotal : null,
-    reviewsFiveStar: seeReviews ? stats.fiveStarCount : null,
+    reviewsTotal: seeReviews ? combinedReviewsTotal : null,
+    reviewsFiveStar: seeReviews ? combinedFiveStar : null,
     reviewsAverage:
-      seeReviews && stats.averageRating !== null
-        ? `${stats.averageRating.toFixed(1)} / 5`
+      seeReviews && combinedAverage !== null
+        ? `${combinedAverage.toFixed(1)} / 5`
         : null,
     staffAccess: staffAccessSummary,
     viewsSummary: seeViews
@@ -952,11 +1020,13 @@ export default async function AdminPage({
               {seeReviews ? (
                 <StatCard
                   label="5-star reviews"
-                  value={String(stats.fiveStarCount)}
+                  value={String(combinedFiveStar)}
                   hint={
-                    stats.reviewsTotal
-                      ? `of ${stats.reviewsTotal} reviews`
-                      : "No reviews collected yet"
+                    combinedReviewsTotal
+                      ? `of ${combinedReviewsTotal} reviews`
+                      : pendingReviews.length
+                        ? `${pendingReviews.length} waiting for approval`
+                        : "No reviews yet"
                   }
                 />
               ) : null}
@@ -1644,24 +1714,182 @@ export default async function AdminPage({
         {tab === "reviews" ? (
           <div>
             <div style={statGridStyle}>
-              <StatCard label="Total reviews" value={String(stats.reviewsTotal)} />
-              <StatCard label="5-star reviews" value={String(stats.fiveStarCount)} />
+              <StatCard label="Total reviews" value={String(combinedReviewsTotal)} />
+              <StatCard label="5-star reviews" value={String(combinedFiveStar)} />
               <StatCard
                 label="Average rating"
                 value={
-                  stats.averageRating !== null
-                    ? `${stats.averageRating.toFixed(1)} / 5`
+                  combinedAverage !== null
+                    ? `${combinedAverage.toFixed(1)} / 5`
                     : "—"
                 }
               />
+              <StatCard
+                label="Waiting for approval"
+                value={String(pendingReviews.length)}
+                highlight={pendingReviews.length > 0}
+              />
+            </div>
+            {siteReviewsError ? (
+              <div style={{ ...cardStyle, marginTop: 16 }}>
+                <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55 }}>
+                  Site reviews could not be loaded right now — please refresh
+                  in a few minutes. Nothing was changed.
+                </p>
+              </div>
+            ) : null}
+            <div style={{ ...cardStyle, marginTop: 16 }}>
+              <h3 style={{ marginTop: 0 }}>
+                Waiting for approval ({pendingReviews.length})
+              </h3>
+              <p style={{ fontSize: 13, color: "#6f6a61", lineHeight: 1.55 }}>
+                New reviews from product pages appear here first. Nothing is
+                published until you approve it. Rejecting deletes the review.
+              </p>
+              {pendingReviews.length === 0 ? (
+                <p style={{ margin: 0, fontSize: 14 }}>No reviews waiting.</p>
+              ) : (
+                <div style={{ display: "grid", gap: 12 }}>
+                  {pendingReviews.map((r) => (
+                    <div
+                      key={r.id}
+                      style={{
+                        border: "1px solid #e7e0d3",
+                        borderRadius: 10,
+                        padding: "12px 14px",
+                      }}
+                    >
+                      <div style={{ color: "#c9a86a", letterSpacing: 2 }}>
+                        {"★".repeat(r.stars)}
+                        <span style={{ color: "#ddd5c4" }}>
+                          {"★".repeat(5 - r.stars)}
+                        </span>
+                      </div>
+                      <p style={{ margin: "6px 0", fontSize: 14, lineHeight: 1.55 }}>
+                        {r.comment}
+                      </p>
+                      <p style={{ margin: "0 0 10px", fontSize: 13, color: "#6f6a61" }}>
+                        {r.name} · {r.title} ·{" "}
+                        {new Date(r.ts).toLocaleDateString("en-CA")}
+                      </p>
+                      {role === "owner" ? (
+                        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                          <form action={moderateReviewAction}>
+                            <input type="hidden" name="id" value={r.id} />
+                            <input type="hidden" name="action" value="approve" />
+                            <button
+                              type="submit"
+                              style={{
+                                padding: "10px 18px",
+                                borderRadius: 10,
+                                border: "none",
+                                background: "#2e7d32",
+                                color: "#fff",
+                                fontWeight: 700,
+                                cursor: "pointer",
+                                minHeight: 44,
+                              }}
+                            >
+                              Approve ✓
+                            </button>
+                          </form>
+                          <form action={moderateReviewAction}>
+                            <input type="hidden" name="id" value={r.id} />
+                            <input type="hidden" name="action" value="reject" />
+                            <button
+                              type="submit"
+                              style={{
+                                padding: "10px 18px",
+                                borderRadius: 10,
+                                border: "1px solid #c9b8a3",
+                                background: "#fff",
+                                color: "#a33",
+                                fontWeight: 700,
+                                cursor: "pointer",
+                                minHeight: 44,
+                              }}
+                            >
+                              Reject
+                            </button>
+                          </form>
+                        </div>
+                      ) : (
+                        <p style={{ margin: 0, fontSize: 13, color: "#6f6a61" }}>
+                          Only the owner can approve or reject reviews.
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div style={{ ...cardStyle, marginTop: 16 }}>
+              <h3 style={{ marginTop: 0 }}>
+                Published on site ({approvedSiteReviews.length})
+              </h3>
+              {approvedSiteReviews.length === 0 ? (
+                <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55 }}>
+                  No published reviews yet. Customers can leave a review
+                  under every canvas product — approved reviews show here and
+                  under the product. We never show fake reviews.
+                </p>
+              ) : (
+                <div style={{ display: "grid", gap: 12 }}>
+                  {approvedSiteReviews.map((r) => (
+                    <div
+                      key={r.id}
+                      style={{
+                        border: "1px solid #e7e0d3",
+                        borderRadius: 10,
+                        padding: "12px 14px",
+                      }}
+                    >
+                      <div style={{ color: "#c9a86a", letterSpacing: 2 }}>
+                        {"★".repeat(r.stars)}
+                        <span style={{ color: "#ddd5c4" }}>
+                          {"★".repeat(5 - r.stars)}
+                        </span>
+                      </div>
+                      <p style={{ margin: "6px 0", fontSize: 14, lineHeight: 1.55 }}>
+                        {r.comment}
+                      </p>
+                      <p style={{ margin: "0 0 10px", fontSize: 13, color: "#6f6a61" }}>
+                        {r.name} · {r.title} ·{" "}
+                        {new Date(r.ts).toLocaleDateString("en-CA")}
+                      </p>
+                      {role === "owner" ? (
+                        <form action={moderateReviewAction}>
+                          <input type="hidden" name="id" value={r.id} />
+                          <input type="hidden" name="action" value="delete" />
+                          <button
+                            type="submit"
+                            style={{
+                              padding: "10px 18px",
+                              borderRadius: 10,
+                              border: "1px solid #c9b8a3",
+                              background: "#fff",
+                              color: "#a33",
+                              fontWeight: 700,
+                              cursor: "pointer",
+                              minHeight: 44,
+                            }}
+                          >
+                            Delete
+                          </button>
+                        </form>
+                      ) : null}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
             <div style={{ ...cardStyle, marginTop: 16 }}>
               <h3 style={{ marginTop: 0 }}>Reviews per product</h3>
-              {stats.reviewsByProduct.length === 0 ? (
+              {combinedByProduct.length === 0 ? (
                 <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55 }}>
                   No reviews collected yet — reviews will appear here per
-                  product once review collection is turned on. We never show
-                  fake reviews.
+                  product once customers leave them and you approve them. We
+                  never show fake reviews.
                 </p>
               ) : (
                 <div style={{ overflowX: "auto" }}>
@@ -1675,7 +1903,7 @@ export default async function AdminPage({
                       </tr>
                     </thead>
                     <tbody>
-                      {stats.reviewsByProduct.map((r) => (
+                      {combinedByProduct.map((r) => (
                         <tr key={r.product} style={{ borderTop: "1px solid #e7e0d3" }}>
                           <td style={{ padding: "8px" }}>{r.product}</td>
                           <td style={{ padding: "8px" }}>{r.count}</td>
