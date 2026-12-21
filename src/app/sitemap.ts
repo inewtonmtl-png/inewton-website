@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: `${BASE}/cushions`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: `${BASE}/phone-covers`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${BASE}/fridge-magnets`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     ...(cushionsData as { handle: string }[]).map((c) => ({
       url: `${BASE}/cushions/${c.handle}`,
       lastModified: now,

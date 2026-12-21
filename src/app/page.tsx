@@ -149,6 +149,40 @@ export default function HomePage() {
       </section>
 
       <section className="section">
+        <h2>
+          iNewton Fridge Magnets{" "}
+          <span style={{ background: "#b03a2e", color: "#fff", fontSize: 12, fontWeight: 800, letterSpacing: ".07em", borderRadius: 99, padding: "3px 11px", verticalAlign: "middle" }}>
+            COMING SOON
+          </span>
+        </h2>
+        <p className="sub">
+          Your photo or iNewton artwork on glossy fridge magnets — protective gloss laminate
+          layer, rounded corners. 2×2, 3×3 and 4×6 in, packs of 3, 6, 9 or 12, from $19.99 CAD.
+          Family, pet and wedding photos, or match the canvas on your wall.
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 16 }}>
+          {[
+            { name: "Red Fox Portrait", detail: "2×2 · 3×3 · 4×6 in", img: "/magnet-scenes/red-fox-magnet.svg", alt: "Red Fox Portrait glossy fridge magnet on a stainless fridge door" },
+            { name: "Starry Night Sky", detail: "2×2 · 3×3 · 4×6 in", img: "/magnet-scenes/starry-night-magnet.svg", alt: "Starry night sky glossy fridge magnet on a stainless fridge door" },
+            { name: "Peacock", detail: "2×2 · 3×3 · 4×6 in", img: "/magnet-scenes/peacock-magnet.svg", alt: "Peacock feather glossy fridge magnet on a stainless fridge door" },
+            { name: "Your Photo", detail: "Upload your own photo", img: "/magnet-scenes/your-photo-magnet.svg", alt: "Family and dog photo glossy fridge magnet on a stainless fridge door" },
+          ].map((c) => (
+            <Link key={c.name} href="/fridge-magnets" style={{ textDecoration: "none", color: "inherit", border: "1px solid var(--line)", borderRadius: 16, padding: 12, background: "#fff", textAlign: "center" }}>
+              <span style={{ position: "relative", display: "block" }}>
+                <Image src={c.img} alt={c.alt} width={430} height={500} loading="lazy" style={{ width: "100%", height: "auto", aspectRatio: "430 / 500", objectFit: "cover", borderRadius: 12, display: "block" }} />
+                <span style={{ position: "absolute", top: 10, left: 10, background: "#b03a2e", color: "#fff", fontSize: 10, fontWeight: 800, letterSpacing: ".07em", borderRadius: 99, padding: "3px 10px" }}>COMING SOON</span>
+              </span>
+              <div style={{ fontWeight: 800, marginTop: 10 }}>{c.name} Fridge Magnet</div>
+              <div style={{ fontSize: 13, color: "#6f6a61" }}>{c.detail} · from $19.99 CAD</div>
+            </Link>
+          ))}
+        </div>
+        <p style={{ marginTop: 18 }}>
+          <Link href="/fridge-magnets" className="btn btn-gold">Preview your fridge magnet</Link>
+        </p>
+      </section>
+
+      <section className="section">
         <h2>Shop by category</h2>
         <p className="sub">Find the right piece for every wall.</p>
         <div className="cat-grid">

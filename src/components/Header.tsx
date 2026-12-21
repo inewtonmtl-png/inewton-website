@@ -76,6 +76,7 @@ export default function Header() {
             <Link href="/tshirts">T-Shirts 🔜</Link>
             <Link href="/cushions">Cushions 🔜</Link>
             <Link href="/phone-covers">Phone Covers 🔜</Link>
+            <Link href="/fridge-magnets">Fridge Magnets 🔜</Link>
           </nav>
           <div className="header-right">
             <span
