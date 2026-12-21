@@ -17,15 +17,22 @@ export default function Footer() {
             </p>
           </div>
           <div>
-            <h3>Shop</h3>
+            <h3>Departments</h3>
+            <p style={{ margin: "0 0 6px" }}><Link href="/shop">🖼️ Canvas Wall Art</Link></p>
+            <p style={{ margin: "0 0 6px" }}><Link href="/tshirts">👕 T-Shirts — Coming soon</Link></p>
+            <p style={{ margin: "0 0 6px" }}><Link href="/cushions">🛋️ Cushions — Coming soon</Link></p>
+            <p style={{ margin: "0 0 6px" }}><Link href="/phone-covers">📱 Phone Covers — Coming soon</Link></p>
+            <p style={{ margin: "0 0 6px" }}><Link href="/fridge-magnets">🧲 Fridge Magnets — Coming soon</Link></p>
+            <p style={{ margin: "0 0 6px" }}><Link href="/#floating-frames">Floating Frames — Coming soon</Link></p>
+            <p style={{ margin: 0 }}><Link href="/#duo-trio-sets">🎁 Duo &amp; Trio Sets</Link></p>
+          </div>
+          <div>
+            <h3>Canvas categories</h3>
             <p style={{ margin: "0 0 6px" }}><Link href="/shop">All canvas art</Link></p>
-            <p style={{ margin: "0 0 6px" }}><Link href="/tshirts">T-Shirts — Coming soon</Link></p>
-            <p style={{ margin: "0 0 6px" }}><Link href="/cushions">Cushions — Coming soon</Link></p>
-            <p style={{ margin: "0 0 6px" }}><Link href="/phone-covers">Phone Covers — Coming soon</Link></p>
-            <p style={{ margin: "0 0 6px" }}><Link href="/fridge-magnets">Fridge Magnets — Coming soon</Link></p>
             <p style={{ margin: "0 0 6px" }}><Link href="/shop?cat=Diwali">Diwali collection</Link></p>
             <p style={{ margin: "0 0 6px" }}><Link href="/shop?cat=Christmas">Christmas</Link></p>
-            <p style={{ margin: 0 }}><Link href="/shop?cat=Religious%20%26%20Spiritual">Religious &amp; spiritual</Link></p>
+            <p style={{ margin: "0 0 6px" }}><Link href="/shop?cat=Religious%20%26%20Spiritual">Religious &amp; spiritual</Link></p>
+            <p style={{ margin: 0 }}><Link href="/shop?cat=Animals%20%26%20Wildlife">Animals &amp; wildlife</Link></p>
           </div>
           <div>
             <h3>Help</h3>

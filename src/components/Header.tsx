@@ -66,17 +66,14 @@ export default function Header() {
           <Link href="/" className="logo" aria-label="iNewton — home">
             <Image src="/logo.png" alt="iNewton" width={977} height={268} priority />
           </Link>
-          <nav className="nav">
-            <Link href="/">Home</Link>
-            <Link href="/shop">Shop All</Link>
-            <Link href="/shop?cat=Diwali">Diwali</Link>
-            <Link href="/shop?cat=Christmas">Christmas</Link>
-            <Link href="/shop?cat=Religious%20%26%20Spiritual">Religious</Link>
-            <Link href="/shop?cat=Animals%20%26%20Wildlife">Animals</Link>
-            <Link href="/tshirts">T-Shirts 🔜</Link>
-            <Link href="/cushions">Cushions 🔜</Link>
-            <Link href="/phone-covers">Phone Covers 🔜</Link>
-            <Link href="/fridge-magnets">Fridge Magnets 🔜</Link>
+          <nav className="nav" aria-label="Shop by department">
+            <Link href="/shop">🖼️ Canvas Wall Art</Link>
+            <Link href="/tshirts">👕 T-Shirts 🔜</Link>
+            <Link href="/cushions">🛋️ Cushions 🔜</Link>
+            <Link href="/phone-covers">📱 Phone Covers 🔜</Link>
+            <Link href="/fridge-magnets">🧲 Fridge Magnets 🔜</Link>
+            <Link href="/#floating-frames">Floating Frames 🔜</Link>
+            <Link href="/#duo-trio-sets">🎁 Duo &amp; Trio Sets</Link>
           </nav>
           <div className="header-right">
             <span

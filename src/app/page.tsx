@@ -12,10 +12,12 @@ export default function HomePage() {
   const home = getHomeData();
   const best = home.bestSellers.map((h) => getProduct(h)).filter((p): p is NonNullable<typeof p> => !!p);
   const total = getAllProducts().length;
+  const foxTee = (teesData as Tee[]).find((t) => t.handle === "red-fox-portrait-canvas-wall-art");
+  const foxCushion = (cushionsData as Cushion[])[0];
 
   return (
     <div className="container">
-      <section className="hero">
+<section className="hero">
         <div>
           <span className="badge-art10">ART10 — 10% OFF</span>
           <h1 style={{ marginTop: 14 }}>Canvas wall art that makes a room feel like home.</h1>
@@ -24,7 +26,7 @@ export default function HomePage() {
             {` ${total.toLocaleString()} designs, from $35 CAD, with free shipping on orders $75+.`}
           </p>
           <Link href="/shop" className="btn btn-gold">Shop all art</Link>{" "}
-          <Link href="/shop?cat=Diwali" className="btn btn-outline">Diwali collection</Link>
+          <Link href="/#departments" className="btn btn-outline">Shop by department</Link>
         </div>
         <div>
           <Image
@@ -38,7 +40,85 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" id="departments">
+        <h2>Shop by Department</h2>
+        <p className="sub">Every iNewton product line has its own department — canvas ready to order today, new lines previewing soon.</p>
+        <div className="dept-grid">
+          <Link href="/shop" className="dept-card featured">
+            <Image src={home.hero.image} alt="Canvas wall art in a living room" width={1320} height={495} loading="lazy" className="dept-img" />
+            <div className="label">
+              <b>🖼️ Canvas Wall Art</b>
+              <span>{total.toLocaleString()} designs · gallery-wrapped, ready to hang · from $35 CAD</span>
+              <span className="dept-cta">Shop canvas →</span>
+            </div>
+          </Link>
+          <Link href="/tshirts" className="dept-card">
+            <span className="dept-badge">COMING SOON</span>
+            {foxTee && (
+              <span className="dept-mock"><TeeMockup tee={foxTee} colorHex="#161616" /></span>
+            )}
+            <div className="label">
+              <b>👕 T-Shirts</b>
+              <span>100 designs · XS–3XL · from $34.99 CAD</span>
+              <span className="dept-cta">Preview T-Shirts →</span>
+            </div>
+          </Link>
+          <Link href="/cushions" className="dept-card">
+            <span className="dept-badge">COMING SOON</span>
+            {foxCushion && (
+              <span className="dept-mock"><CushionMockup cushion={foxCushion} size={{ label: "18 × 18 in", inches: 18, price: 49.99 }} /></span>
+            )}
+            <div className="label">
+              <b>🛋️ Cushions</b>
+              <span>50 designs · 16×16 &amp; 18×18 in · from $44.99 CAD</span>
+              <span className="dept-cta">Preview Cushions →</span>
+            </div>
+          </Link>
+          <Link href="/phone-covers" className="dept-card">
+            <span className="dept-badge">COMING SOON</span>
+            <Image src="/phone-case-scenes/red-fox-iphone.svg" alt="Red Fox Portrait artwork on a black iPhone cover" width={584} height={438} loading="lazy" className="dept-img" />
+            <div className="label">
+              <b>📱 Phone Covers</b>
+              <span>iPhone · Samsung · Pixel · from $29.99 CAD</span>
+              <span className="dept-cta">Preview your cover →</span>
+            </div>
+          </Link>
+          <Link href="/fridge-magnets" className="dept-card">
+            <span className="dept-badge">COMING SOON</span>
+            <Image src="/magnet-scenes/red-fox-magnet.svg" alt="Red Fox Portrait glossy fridge magnet on a stainless fridge door" width={430} height={323} loading="lazy" className="dept-img" />
+            <div className="label">
+              <b>🧲 Fridge Magnets</b>
+              <span>Your photo or artwork · packs of 3–12 · from $19.99 CAD</span>
+              <span className="dept-cta">Preview your magnet →</span>
+            </div>
+          </Link>
+          <Link href="/#floating-frames" className="dept-card">
+            <span className="dept-badge">COMING SOON</span>
+            <span className="dept-mock" style={{ background: "#efe9db" }}>
+              <span style={{ display: "inline-block", lineHeight: 0, padding: 8, background: "#111", boxShadow: "0 14px 30px rgba(0,0,0,.3)" }}>
+                <Image src="https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN100_front.jpg?v=1791677914" alt="Red Fox Portrait canvas in a black floating frame" width={396} height={660} loading="lazy" style={{ width: 110, height: "auto", aspectRatio: "12 / 20", objectFit: "cover", display: "block" }} />
+              </span>
+            </span>
+            <div className="label">
+              <b>Floating Frames</b>
+              <span>Black · White · Gold · preview on any canvas</span>
+              <span className="dept-cta">Preview frames →</span>
+            </div>
+          </Link>
+          <Link href="/#duo-trio-sets" className="dept-card">
+            {home.bundles[0] && (
+              <Image src={home.bundles[0].image} alt="Duo and Trio canvas sets" width={600} height={450} loading="lazy" className="dept-img" />
+            )}
+            <div className="label">
+              <b>🎁 Duo &amp; Trio Sets</b>
+              <span>2 or 3 canvases together · from $59 CAD</span>
+              <span className="dept-cta">Shop sets →</span>
+            </div>
+          </Link>
+        </div>
+      </section>
+
+<section className="section">
         <h2>Best sellers</h2>
         <p className="sub">A varied pick from across the collection — wildlife, festive, spiritual and more.</p>
         <div className="grid">
@@ -51,140 +131,9 @@ export default function HomePage() {
         </div>
       </section>
 
-
-      <section className="section">
-        <h2>
-          iNewton T-Shirts{" "}
-          <span style={{ background: "#b03a2e", color: "#fff", fontSize: 12, fontWeight: 800, letterSpacing: ".07em", borderRadius: 99, padding: "3px 11px", verticalAlign: "middle" }}>
-            COMING SOON
-          </span>
-        </h2>
-        <p className="sub">
-          100 subject-only artworks on premium Bella+Canvas tees — buttery-soft Airlume cotton, subject cut out and printed center
-          chest, no background. Logo and size inside the neck. Black, White, Navy, Heather Grey
-          and Maroon, XS to 3XL, from $34.99 CAD.
-        </p>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 16 }}>
-          {[
-            { handle: "red-fox-portrait-canvas-wall-art", color: "#161616" },
-            { handle: "african-elephant-canvas-wall-art", color: "#5e1f24" },
-            { handle: "angry-panda-canvas-wall-art", color: "#1d2a4a" },
-            { handle: "armored-war-horse-canvas-wall-art", color: "#f7f7f7" },
-          ].map((pick) => {
-            const tee = (teesData as Tee[]).find((t) => t.handle === pick.handle);
-            if (!tee) return null;
-            return (
-              <Link key={tee.handle} href={`/tshirts/${tee.handle}`} style={{ textDecoration: "none", color: "inherit", border: "1px solid var(--line)", borderRadius: 16, padding: 12, background: "#fff", textAlign: "center" }}>
-                <TeeMockup tee={tee} colorHex={pick.color} />
-                <div style={{ fontWeight: 800, marginTop: 10 }}>{tee.name} T-Shirt</div>
-                <div style={{ fontSize: 13, color: "#6f6a61" }}>XS–3XL · 5 colors · from $34.99 CAD</div>
-              </Link>
-            );
-          })}
-        </div>
-        <p style={{ marginTop: 18 }}>
-          <Link href="/tshirts" className="btn btn-gold">Preview all 100 T-shirt designs</Link>
-        </p>
-      </section>
-
-
-      <section className="section">
-        <h2>
-          iNewton Cushions{" "}
-          <span style={{ background: "#b03a2e", color: "#fff", fontSize: 12, fontWeight: 800, letterSpacing: ".07em", borderRadius: 99, padding: "3px 11px", verticalAlign: "middle" }}>
-            COMING SOON
-          </span>
-        </h2>
-        <p className="sub">
-          50 favorite artworks on soft square cushions — insert included, hidden zipper.
-          Only two sizes: 16 × 16 in for $44.99 CAD and 18 × 18 in for $49.99 CAD.
-          Match your canvas on the wall with a cushion on the sofa.
-        </p>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 16 }}>
-          {(cushionsData as Cushion[]).slice(0, 4).map((c) => (
-            <Link key={c.handle} href={`/cushions/${c.handle}`} style={{ textDecoration: "none", color: "inherit", border: "1px solid var(--line)", borderRadius: 16, padding: 12, background: "#fff", textAlign: "center" }}>
-              <CushionMockup cushion={c} size={{ label: "18 × 18 in", inches: 18, price: 49.99 }} />
-              <div style={{ fontWeight: 800, marginTop: 10 }}>{c.name} Cushion</div>
-              <div style={{ fontSize: 13, color: "#6f6a61" }}>16×16 · 18×18 in · from $44.99 CAD</div>
-            </Link>
-          ))}
-        </div>
-        <p style={{ marginTop: 18 }}>
-          <Link href="/cushions" className="btn btn-gold">Preview all 50 cushion designs</Link>
-        </p>
-      </section>
-
-      <section className="section">
-        <h2>
-          iNewton Phone Covers{" "}
-          <span style={{ background: "#b03a2e", color: "#fff", fontSize: 12, fontWeight: 800, letterSpacing: ".07em", borderRadius: 99, padding: "3px 11px", verticalAlign: "middle" }}>
-            COMING SOON
-          </span>
-        </h2>
-        <p className="sub">
-          Upload your own image or choose iNewton artwork — custom covers for Apple iPhone,
-          Samsung Galaxy and Google Pixel, in Clear, Black, White, Navy and Pink, gloss or matte.
-          Clear $29.99 · Tough $39.99 · MagSafe Tough $44.99 CAD. Preview your exact model today.
-        </p>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 16 }}>
-          {[
-            { name: "Red Fox Portrait", detail: "iPhone · Black · Tough", img: "/phone-case-scenes/red-fox-iphone.svg", alt: "Red Fox Portrait artwork on a black iPhone cover held in hand" },
-            { name: "Starry Night Sky", detail: "Samsung Galaxy · Tough", img: "/phone-case-scenes/starry-night-samsung.svg", alt: "Starry night sky artwork on a Samsung Galaxy cover" },
-            { name: "Peacock", detail: "Google Pixel · Clear", img: "/phone-case-scenes/peacock-pixel.svg", alt: "Peacock artwork on a clear Google Pixel cover held in hand" },
-            { name: "Moon over Water", detail: "iPhone · Navy · Tough", img: "/phone-case-scenes/moon-iphone.svg", alt: "Moon over water artwork on a navy iPhone cover" },
-          ].map((c) => (
-            <Link key={c.name} href="/phone-covers" style={{ textDecoration: "none", color: "inherit", border: "1px solid var(--line)", borderRadius: 16, padding: 12, background: "#fff", textAlign: "center" }}>
-              <span style={{ position: "relative", display: "block" }}>
-                <Image src={c.img} alt={c.alt} width={584} height={880} loading="lazy" style={{ width: "100%", height: "auto", aspectRatio: "584 / 880", objectFit: "cover", borderRadius: 12, display: "block" }} />
-                <span style={{ position: "absolute", top: 10, left: 10, background: "#b03a2e", color: "#fff", fontSize: 10, fontWeight: 800, letterSpacing: ".07em", borderRadius: 99, padding: "3px 10px" }}>COMING SOON</span>
-              </span>
-              <div style={{ fontWeight: 800, marginTop: 10 }}>{c.name} Phone Cover</div>
-              <div style={{ fontSize: 13, color: "#6f6a61" }}>{c.detail} · from $29.99 CAD</div>
-            </Link>
-          ))}
-        </div>
-        <p style={{ marginTop: 18 }}>
-          <Link href="/phone-covers" className="btn btn-gold">Preview your phone cover</Link>
-        </p>
-      </section>
-
-      <section className="section">
-        <h2>
-          iNewton Fridge Magnets{" "}
-          <span style={{ background: "#b03a2e", color: "#fff", fontSize: 12, fontWeight: 800, letterSpacing: ".07em", borderRadius: 99, padding: "3px 11px", verticalAlign: "middle" }}>
-            COMING SOON
-          </span>
-        </h2>
-        <p className="sub">
-          Your photo or iNewton artwork on glossy fridge magnets — protective gloss laminate
-          layer, rounded corners. 2×2, 3×3 and 4×6 in, packs of 3, 6, 9 or 12, from $19.99 CAD.
-          Family, pet and wedding photos, or match the canvas on your wall.
-        </p>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 16 }}>
-          {[
-            { name: "Red Fox Portrait", detail: "2×2 · 3×3 · 4×6 in", img: "/magnet-scenes/red-fox-magnet.svg", alt: "Red Fox Portrait glossy fridge magnet on a stainless fridge door" },
-            { name: "Starry Night Sky", detail: "2×2 · 3×3 · 4×6 in", img: "/magnet-scenes/starry-night-magnet.svg", alt: "Starry night sky glossy fridge magnet on a stainless fridge door" },
-            { name: "Peacock", detail: "2×2 · 3×3 · 4×6 in", img: "/magnet-scenes/peacock-magnet.svg", alt: "Peacock feather glossy fridge magnet on a stainless fridge door" },
-            { name: "Your Photo", detail: "Upload your own photo", img: "/magnet-scenes/your-photo-magnet.svg", alt: "Family and dog photo glossy fridge magnet on a stainless fridge door" },
-          ].map((c) => (
-            <Link key={c.name} href="/fridge-magnets" style={{ textDecoration: "none", color: "inherit", border: "1px solid var(--line)", borderRadius: 16, padding: 12, background: "#fff", textAlign: "center" }}>
-              <span style={{ position: "relative", display: "block" }}>
-                <Image src={c.img} alt={c.alt} width={430} height={500} loading="lazy" style={{ width: "100%", height: "auto", aspectRatio: "430 / 500", objectFit: "cover", borderRadius: 12, display: "block" }} />
-                <span style={{ position: "absolute", top: 10, left: 10, background: "#b03a2e", color: "#fff", fontSize: 10, fontWeight: 800, letterSpacing: ".07em", borderRadius: 99, padding: "3px 10px" }}>COMING SOON</span>
-              </span>
-              <div style={{ fontWeight: 800, marginTop: 10 }}>{c.name} Fridge Magnet</div>
-              <div style={{ fontSize: 13, color: "#6f6a61" }}>{c.detail} · from $19.99 CAD</div>
-            </Link>
-          ))}
-        </div>
-        <p style={{ marginTop: 18 }}>
-          <Link href="/fridge-magnets" className="btn btn-gold">Preview your fridge magnet</Link>
-        </p>
-      </section>
-
-      <section className="section">
-        <h2>Shop by category</h2>
-        <p className="sub">Find the right piece for every wall.</p>
+<section className="section">
+        <h2>Canvas by category</h2>
+        <p className="sub">Find the right canvas piece for every wall.</p>
         <div className="cat-grid">
           {home.categories.map((c) => (
             <Link key={c.name} href={`/shop?cat=${encodeURIComponent(c.name)}`} className="cat-card">
@@ -198,7 +147,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section">
+<section className="section" id="duo-trio-sets">
         <h2>Duo &amp; Trio sets</h2>
         <p className="sub">
           Two or three separate gallery-wrapped canvases, sold together at a set price.
@@ -223,8 +172,7 @@ export default function HomePage() {
         </div>
       </section>
 
-
-      <section className="section">
+<section className="section" id="floating-frames">
         <h2>
           Floating frames{" "}
           <span style={{ background: "#b03a2e", color: "#fff", fontSize: 12, fontWeight: 800, letterSpacing: ".07em", borderRadius: 99, padding: "3px 11px", verticalAlign: "middle" }}>
@@ -253,7 +201,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section">
+<section className="section">
         <h2>Why iNewton</h2>
         <p className="sub">
           Printed in true-to-life detail on fade-resistant canvas, hand-stretched over solid pine,
