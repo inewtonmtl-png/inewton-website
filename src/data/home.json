@@ -63,6 +63,24 @@
       "count": 252,
       "image": "https://cdn.shopify.com/s/files/1/0950/7622/1175/files/iN577_living_room.jpg?v=1791115369",
       "handle": "african-queen-canvas-wall-art"
+    },
+    {
+      "name": "Cities & Travel",
+      "count": 40,
+      "image": "/art/iN1092_scene.svg",
+      "handle": "montreal-skyline-sunset-canvas-wall-art"
+    },
+    {
+      "name": "Cars & Bikes",
+      "count": 40,
+      "image": "/art/iN1094_scene.svg",
+      "handle": "red-classic-sports-car-canvas-wall-art"
+    },
+    {
+      "name": "Famous Art",
+      "count": 20,
+      "image": "/art/iN1095_scene.svg",
+      "handle": "starry-night-village-canvas-wall-art"
     }
   ],
   "bundles": [
