@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { getAllProducts } from "@/lib/catalog";
+
+const DESIGN_COUNT = getAllProducts().length.toLocaleString("en-CA");
 
 export default function NotFound() {
   return (
@@ -6,7 +9,7 @@ export default function NotFound() {
       <div style={{ fontSize: 64 }}>🖼️</div>
       <h2>This wall is blank</h2>
       <p className="sub">
-        The page you&apos;re looking for doesn&apos;t exist — but 1,095 canvases do.
+        The page you&apos;re looking for doesn&apos;t exist — but {DESIGN_COUNT} canvases do.
       </p>
       <p>
         <Link href="/shop" className="btn btn-gold">Shop all art</Link>{" "}

@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getAllProducts } from "@/lib/catalog";
+
+const DESIGN_COUNT = getAllProducts().length.toLocaleString("en-CA");
 
 export const metadata: Metadata = {
   title: "About iNewton — Canvas Wall Art Made in Montreal | iNewton",
   description:
-    "iNewton is a Montreal canvas wall art studio: 1,095 designs printed in true-to-life colour, hand-stretched over solid wood frames, gallery-wrapped and ready to hang.",
+    `iNewton is a Montreal canvas wall art studio: ${DESIGN_COUNT} designs printed in true-to-life colour, hand-stretched over solid wood frames, gallery-wrapped and ready to hang.`,
   alternates: { canonical: "https://www.inewton.ca/about" },
 };
 
@@ -16,7 +19,7 @@ export default function AboutPage() {
       <p>
         iNewton is a small canvas wall art studio based in <b>Montreal, Canada</b>. We believe
         a blank wall is a missed opportunity — so we built a collection of{" "}
-        <b>1,095 designs</b> for every room and every taste: wildlife and nature, spiritual and
+        <b>{DESIGN_COUNT} designs</b> for every room and every taste: wildlife and nature, spiritual and
         religious art, festive collections for Diwali and Christmas, abstracts, florals, and
         Duo &amp; Trio sets that turn one wall into a gallery.
       </p>
@@ -35,7 +38,7 @@ export default function AboutPage() {
         }}
       >
         {[
-          ["🎨", "1,095 designs", "From $35, in sizes up to 60 inches"],
+          ["🎨", `${DESIGN_COUNT} designs`, "From $35, in sizes up to 60 inches"],
           ["🇨🇦", "Made in Montreal", "Printed and stretched in Canada"],
           ["🖼️", "Ready to hang", "Gallery-wrapped on solid wood"],
           ["🚚", "Free shipping $75+", "Across Canada and the US"],
